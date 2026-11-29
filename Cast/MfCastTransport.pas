@@ -375,6 +375,7 @@ begin
 
   if (ACount >= Cardinal(Length(ATarget))) then
     begin
+
       SetLength(ATarget,
                 0);
       Exit;
@@ -396,6 +397,7 @@ begin
 
   if FHaveCtxtHandle then
     begin
+
       DeleteSecurityContext(FCtxtHandle);
       FillChar(FCtxtHandle,
                SizeOf(FCtxtHandle),
@@ -405,6 +407,7 @@ begin
 
   if FHaveCredHandle then
     begin
+
       FreeCredentialsHandle(FCredHandle);
       FillChar(FCredHandle,
                SizeOf(FCredHandle),
@@ -456,6 +459,7 @@ begin
   HostAnsi := AnsiString(Trim(AHost));
   if (HostAnsi = '') then
     begin
+
       Result := E_INVALIDARG;
       Exit;
     end;
@@ -463,6 +467,7 @@ begin
   AAddress.S_addr := inet_addr(PAnsiChar(HostAnsi));
   if (AAddress.S_addr <> u_long(INADDR_NONE)) then
     begin
+
       Result := S_OK;
       Exit;
     end;
@@ -470,6 +475,7 @@ begin
   HostEntry := gethostbyname(PAnsiChar(HostAnsi));
   if not Assigned(HostEntry) or not Assigned(HostEntry^.h_addr_list[0]) then
     begin
+
       Result := LastSocketError();
       Exit;
     end;
@@ -497,6 +503,7 @@ begin
   Cred.dwVersion := SCHANNEL_CRED_VERSION;
   if Assigned(FClientCertificate) then
     begin
+
       Cred.cCreds := 1;
       Cred.paCred := @FClientCertificate;
     end;
@@ -534,12 +541,14 @@ begin
 
   if (ABuffer = nil) and (ASize > 0) then
     begin
+
       Result := E_POINTER;
       Exit;
     end;
 
   if not IsConnected() then
     begin
+
       Result := E_UNEXPECTED;
       Exit;
     end;
@@ -549,6 +558,7 @@ begin
 
   while (TotalSent < ASize) do
     begin
+
       SentResult := send(FSocket,
                          Ptr[TotalSent],
                          ASize - TotalSent,
@@ -556,12 +566,14 @@ begin
 
       if (SentResult = SOCKET_ERROR) then
         begin
+
           Result := LastSocketError();
           Exit;
         end;
 
       if (SentResult = 0) then
         begin
+
           Result := E_FAIL;
           Exit;
         end;
@@ -585,12 +597,14 @@ begin
   ABytesRead := 0;
   if (ABuffer = nil) and (ABufferSize > 0) then
     begin
+
       Result := E_POINTER;
       Exit;
     end;
 
   if not IsConnected() then
     begin
+
       Result := E_UNEXPECTED;
       Exit;
     end;
@@ -601,6 +615,7 @@ begin
                     0);
   if (ReadCount = SOCKET_ERROR) then
     begin
+
       Result := LastSocketError();
       Exit;
     end;
@@ -648,6 +663,7 @@ begin
   // receiving more bytes. Status is assigned by SSPI on every iteration.
   while (True) do
     begin
+
       FillChar(OutBuffers,
                SizeOf(OutBuffers),
                0);
@@ -659,8 +675,10 @@ begin
 
       if HaveContext then
         begin
+
           if (Length(FEncryptedBuffer) = 0) then
             begin
+
               Result := RawReceiveBuffer(@Temp[0],
                                          SizeOf(Temp),
                                          BytesRead);
@@ -669,7 +687,8 @@ begin
 
               if (BytesRead = 0) then
                 begin
-                  Result := E_FAIL;
+
+                  Result := HRESULT($80070000 or DWORD(WSAECONNRESET));
                   Exit;
                 end;
 
@@ -709,6 +728,7 @@ begin
 
           if (Status = SEC_E_INCOMPLETE_MESSAGE) then
             begin
+
               Result := RawReceiveBuffer(@Temp[0],
                                          SizeOf(Temp),
                                          BytesRead);
@@ -718,7 +738,8 @@ begin
 
               if (BytesRead = 0) then
                 begin
-                  Result := E_FAIL;
+
+                  Result := HRESULT($80070000 or DWORD(WSAECONNRESET));
                   Exit;
                 end;
 
@@ -733,6 +754,7 @@ begin
 
           if (InBuffers[1].BufferType = SECBUFFER_EXTRA) then
             begin
+
               ExtraSize := InBuffers[1].cbBuffer;
 
               if (ExtraSize > 0) then
@@ -743,6 +765,7 @@ begin
         end
       else
         begin
+
           Status := InitializeSecurityContextA(@FCredHandle,
                                                nil,
                                                PAnsiChar(TargetName),
@@ -758,6 +781,7 @@ begin
 
           if (Status = SEC_E_OK) or (Status = SEC_I_CONTINUE_NEEDED) then
             begin
+
               FHaveCtxtHandle := True;
               HaveContext := True;
             end;
@@ -765,6 +789,7 @@ begin
 
       if Assigned(OutBuffers[0].pvBuffer) and (OutBuffers[0].cbBuffer > 0) then
         begin
+
           Result := RawSendBuffer(OutBuffers[0].pvBuffer,
                                   OutBuffers[0].cbBuffer);
 
@@ -775,6 +800,7 @@ begin
 
       if (Status <> SEC_E_OK) and (Status <> SEC_I_CONTINUE_NEEDED) then
         begin
+
           Result := Status;
           Exit;
         end;
@@ -785,6 +811,7 @@ begin
 
   if (Status <> SEC_E_OK) then
     begin
+
       Result := Status;
       Exit;
     end;
@@ -823,9 +850,11 @@ begin
 
   if not FWSAStarted then
     begin
+
       if (WSAStartup($0202,
         WsaData) <> 0) then
         begin
+
           Result := LastSocketError();
           Exit;
         end;
@@ -843,6 +872,7 @@ begin
 
   if (FSocket = INVALID_SOCKET) then
     begin
+
       Result := LastSocketError();
       Exit;
     end;
@@ -885,6 +915,7 @@ begin
         LongInt(FIONBIO),
         NonBlocking) = SOCKET_ERROR) then
         begin
+
           Result := LastSocketError();
           Disconnect();
           Exit;
@@ -895,12 +926,14 @@ begin
                                        SizeOf(Addr));
       if (ConnectResult = SOCKET_ERROR) then
         begin
+
           SocketError := WSAGetLastError();
 
           if (SocketError <> WSAEWOULDBLOCK) and
             (SocketError <> WSAEINPROGRESS) and
             (SocketError <> WSAEALREADY) then
             begin
+
               NonBlocking := 0;
 
               ioctlsocket(FSocket,
@@ -941,6 +974,7 @@ begin
             SocketError := WSAGetLastError()
           else
             begin
+
               SocketError := 0;
               SocketErrorLength := SizeOf(SocketError);
 
@@ -958,6 +992,7 @@ begin
             LongInt(FIONBIO),
             NonBlocking) = SOCKET_ERROR) then
             begin
+
               Result := LastSocketError();
               Disconnect();
               Exit;
@@ -965,6 +1000,7 @@ begin
 
           if (SocketError <> 0) then
             begin
+
               Result := HRESULT($80070000 or DWORD(SocketError));
               Disconnect();
               Exit;
@@ -972,12 +1008,14 @@ begin
         end
       else
         begin
+
           NonBlocking := 0;
 
           if (ioctlsocket(FSocket,
             LongInt(FIONBIO),
             NonBlocking) = SOCKET_ERROR) then
             begin
+
               Result := LastSocketError();
               Disconnect();
               Exit;
@@ -988,6 +1026,7 @@ begin
     TSockAddr(Addr),
     SizeOf(Addr)) = SOCKET_ERROR) then
     begin
+
       Result := LastSocketError();
       Disconnect();
       Exit;
@@ -1007,6 +1046,7 @@ begin
 
   if (FSocket <> INVALID_SOCKET) then
     begin
+
       shutdown(FSocket,
                2);
       WinSock.closesocket(FSocket);
@@ -1032,12 +1072,14 @@ begin
 
   if (ABuffer = nil) and (ASize > 0) then
     begin
+
       Result := E_POINTER;
       Exit;
     end;
 
   if not FTlsActive then
     begin
+
       Result := RawSendBuffer(ABuffer,
                               ASize);
       Exit;
@@ -1048,6 +1090,7 @@ begin
 
   while (Offset < ASize) do
     begin
+
       ChunkSize := ASize - Offset;
 
       if (FStreamSizes.cbMaximumMessage > 0) and
@@ -1120,8 +1163,10 @@ begin
 
   while not DataCopied do
     begin
+
       if (Length(FEncryptedBuffer) = 0) then
         begin
+
           Result := RawReceiveBuffer(@Temp[0],
                                      SizeOf(Temp),
                                      BytesRead);
@@ -1131,6 +1176,7 @@ begin
 
           if (BytesRead = 0) then
             begin
+
               Result := E_FAIL;
               Exit;
             end;
@@ -1166,6 +1212,7 @@ begin
 
       if (Result = SEC_E_INCOMPLETE_MESSAGE) then
         begin
+
           Result := RawReceiveBuffer(@Temp[0],
                                      SizeOf(Temp),
                                      BytesRead);
@@ -1175,6 +1222,7 @@ begin
 
           if (BytesRead = 0) then
             begin
+
               Result := E_FAIL;
               Exit;
             end;
@@ -1188,6 +1236,7 @@ begin
 
       if (Result = SEC_I_CONTEXT_EXPIRED) then
         begin
+
           Disconnect();
           Result := E_UNEXPECTED;
           Exit;
@@ -1195,6 +1244,7 @@ begin
 
       if (Result = SEC_I_RENEGOTIATE) then
         begin
+
           Result := E_NOTIMPL;
           Exit;
         end;
@@ -1207,10 +1257,12 @@ begin
 
       for I := 0 to 3 do
         begin
+
           if (Buffers[I].BufferType = SECBUFFER_DATA) and
             Assigned(Buffers[I].pvBuffer) and
             (Buffers[I].cbBuffer > 0) then
             begin
+
               AppendBytes(FPlainBuffer,
                           Buffers[I].pvBuffer,
                           Buffers[I].cbBuffer);
@@ -1241,12 +1293,14 @@ begin
 
   if (ABuffer = nil) and (ABufferSize > 0) then
     begin
+
       Result := E_POINTER;
       Exit;
     end;
 
   if not FTlsActive then
     begin
+
       Result := RawReceiveBuffer(ABuffer,
                                  ABufferSize,
                                  ABytesRead);
@@ -1255,6 +1309,7 @@ begin
 
   if (Length(FPlainBuffer) = 0) then
     begin
+
       Result := DecryptNextRecord();
 
       if FAILED(Result) then
@@ -1267,6 +1322,7 @@ begin
 
   if (ToCopy > 0) then
     begin
+
       Move(FPlainBuffer[0],
            ABuffer^,
            ToCopy);

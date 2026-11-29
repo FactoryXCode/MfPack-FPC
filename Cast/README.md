@@ -189,7 +189,15 @@ Error details identify the request method/path; redirect wording is reserved for
 All applications using the shared TMfCast controller try the normal Cast connection first.  
 After a retryable connection failure, a known receiver MAC address enables native Wake-on-LAN recovery,
 followed by bounded Cast connection retries.  
-Receivers that connect immediately, including always-available speakers, use the normal path without sending wake packets.  
+Receivers that connect immediately, including always-available speakers, use the normal path without sending wake packets.
+
+Startup connection resets and aborted connections use this same wake/retry path.
+TLS handshake EOF is reported as a connection reset rather than a generic failure.
+Certificate-validation and permission failures do not enter wake recovery.
+After a successful wake send, or a connection reset/abort while the service is
+starting, retries use a 45-second readiness window instead of six one-second
+retries. No retry starts after that window expires; an in-flight socket operation
+retains its configured timeout. Other connection failures retain normal retries.  
   
 The MAC address is learned from the Windows IPv4 neighbor table during discovery and after a successful connection.  
 Discover or connect once while the receiver is awake.  
@@ -274,6 +282,6 @@ Project location: MfPack-FPC
 https://github.com/FactoryXCode/MfPack-FPC  
   
 First release date: 02/08/2026  
-Final release date: 23/11/2026  
+Final release date: 29/11/2026  
   
-Copyright © FactoryX. All rights reserved.
+Copyright ï¿½ FactoryX. All rights reserved.

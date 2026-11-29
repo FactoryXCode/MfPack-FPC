@@ -316,6 +316,8 @@ type
     procedure Reset();
   end;
 
+  TMfCastCancellationCheck = function(): Boolean of object;
+
   TMfCastSimpleEvent = procedure of object;
   TMfCastDeviceEvent = procedure(const ADevice: TMfCastDevice) of object;
   TMfCastDeviceRemovedEvent = procedure(const ADeviceId: string) of object;
@@ -353,6 +355,7 @@ type
   end;
 
   TMfCastControllerCallbacks = record
+    OnConnectCancelRequested: TMfCastCancellationCheck;
     OnDeviceAdded: TMfCastDeviceEvent;
     OnDeviceUpdated: TMfCastDeviceEvent;
     OnDeviceRemoved: TMfCastDeviceRemovedEvent;
@@ -743,6 +746,7 @@ procedure TMfCastControllerCallbacks.Reset();
 
 begin
 
+  OnConnectCancelRequested := nil;
   OnDeviceAdded := nil;
   OnDeviceUpdated := nil;
   OnDeviceRemoved := nil;
@@ -1056,6 +1060,7 @@ begin
   Text := LowerCase(ExpandFileName(AFileName));
   for I := 1 to Length(Text) do
     begin
+
       Result := Result xor Ord(Text[I]);
       Result := Result * 16777619;
     end;

@@ -113,6 +113,7 @@ type
     FOnReceiverVolumeChanged: TMfCastReceiverVolumeEvent;
     FOnError: TMfCastErrorEvent;
     FOnLog: TMfCastLogEvent;
+    FOnConnectCancelRequested: TMfCastCancellationCheck;
 
     procedure ControllerDeviceAdded(const ADevice: TMfCastDevice);
     procedure ControllerDeviceUpdated(const ADevice: TMfCastDevice);
@@ -124,6 +125,7 @@ type
     procedure ControllerReceiverVolumeChanged(const AStatus: TMfCastReceiverVolumeStatus);
     procedure ControllerMediaStatus(const AStatus: TMfCastMediaStatus);
     procedure ControllerError(const AError: TMfCastErrorInfo);
+    function ControllerConnectCancelled(): Boolean;
 
     procedure DispatchLog(const ALevel: TMfCastLogLevel;
                           const ASource: string;
@@ -253,6 +255,8 @@ type
     property OnReceiverVolumeChanged: TMfCastReceiverVolumeEvent read FOnReceiverVolumeChanged write FOnReceiverVolumeChanged;
     property OnMediaStatus: TMfCastMediaStatusEvent read FOnMediaStatus write FOnMediaStatus;
     property OnError: TMfCastErrorEvent read FOnError write FOnError;
+    // Queried on the connecting thread; the handler must be thread-safe.
+    property OnConnectCancelRequested: TMfCastCancellationCheck read FOnConnectCancelRequested write FOnConnectCancelRequested;
     property OnLog: TMfCastLogEvent read FOnLog write FOnLog;
     property LoggingEnabled: Boolean read GetLoggingEnabled write SetLoggingEnabled;
   end;
@@ -381,6 +385,7 @@ begin
 
   if AEnableTranscoding then
     begin
+
       Components.SegmentPublisher := TMfCastSegmentPublisher.Create(Components.HttpServer);
       Components.DesktopPublisher := TMfCastSegmentPublisher.Create(Components.DesktopHttpServer,
                                                                     'desktop.mp4',
@@ -397,6 +402,7 @@ begin
   FController.SetLogger(FLogger);
 
   Callbacks.Reset();
+  Callbacks.OnConnectCancelRequested := ControllerConnectCancelled;
   Callbacks.OnDeviceAdded := ControllerDeviceAdded;
   Callbacks.OnDeviceUpdated := ControllerDeviceUpdated;
   Callbacks.OnDeviceRemoved := ControllerDeviceRemoved;
@@ -422,6 +428,7 @@ begin
 
   if Assigned(FController) then
     begin
+
       Callbacks.Reset();
       FController.SetCallbacks(Callbacks);
       FController.SetLogger(nil);
@@ -440,6 +447,7 @@ begin
 
   if FMediaFoundationStarted then
     begin
+
       MFShutdown();
       FMediaFoundationStarted := False;
     end;
@@ -571,6 +579,7 @@ begin
                                      ADetail);
   if Succeeded(Result) and RenameResult.Verified then
     begin
+
       ADevice.FriendlyName := RenameResult.Info.Name;
       for I := 0 to Length(ADevice.TxtEntries) - 1 do
         if SameText(ADevice.TxtEntries[I].Name, 'fn') then
@@ -612,6 +621,7 @@ begin
 
   if Assigned(FPreviewSink) then
     begin
+
       SinkResult := FPreviewSink.SetWindow(AWindow);
       if FAILED(SinkResult) or (Result = E_NOTIMPL) then
         Result := SinkResult;
@@ -776,22 +786,26 @@ begin
   // Explicit audio-only capture needs neither DXGI nor a hardware video encoder.
   if (Trim(ASettings.ArtworkSourceName) <> '') then
     begin
+
       ACapabilities.Reset();
 
       if ASettings.AudioOnly or (not ASettings.CaptureSystemAudio) then
         begin
+
           ACapabilities.SelectionReason := 'Audio with artwork requires system audio and a video track.';
           Exit(E_INVALIDARG);
         end;
 
       if MfCastDeviceIsAudioOnly(ADevice) then
         begin
+
           ACapabilities.SelectionReason := 'Audio with artwork requires a video-capable receiver.';
           Exit(E_INVALIDARG);
         end;
 
       if not FileExists(ASettings.ArtworkSourceName) then
         begin
+
           ACapabilities.SelectionReason := 'The selected artwork file does not exist.';
           Exit(HRESULT(DWORD($80070002)));
         end;
@@ -799,6 +813,7 @@ begin
 
   if ASettings.AudioOnly then
     begin
+
       ACapabilities.Reset();
       ACapabilities.AudioOnly := True;
       ACapabilities.SelectionReason :=
@@ -813,6 +828,7 @@ begin
   if SUCCEEDED(Result) and ACapabilities.AudioOnly and
     (not ASettings.CaptureSystemAudio) then
     begin
+
       ACapabilities.SelectionReason :=
         'Audio-only capture requires system-audio capture to be enabled.';
       Result := E_INVALIDARG;
@@ -923,8 +939,8 @@ begin
 
   AStatus.Reset();
   if Supports(FController,
-               IMfCastReceiverVolume,
-               ReceiverVolume) then
+    IMfCastReceiverVolume,
+    ReceiverVolume) then
     Result := ReceiverVolume.GetReceiverVolume(AStatus)
   else
     Result := E_NOINTERFACE;
@@ -938,8 +954,8 @@ var
 begin
 
   if Supports(FController,
-               IMfCastReceiverVolume,
-               ReceiverVolume) then
+    IMfCastReceiverVolume,
+    ReceiverVolume) then
     Result := ReceiverVolume.SetReceiverVolume(AVolume)
   else
     Result := E_NOINTERFACE;
@@ -953,8 +969,8 @@ var
 begin
 
   if Supports(FController,
-               IMfCastReceiverVolume,
-               ReceiverVolume) then
+    IMfCastReceiverVolume,
+    ReceiverVolume) then
     Result := ReceiverVolume.SetReceiverMuted(AMuted)
   else
     Result := E_NOINTERFACE;
@@ -968,8 +984,8 @@ var
 begin
 
   if Supports(FController,
-               IMfCastReceiverVolume,
-               ReceiverVolume) then
+    IMfCastReceiverVolume,
+    ReceiverVolume) then
     Result := ReceiverVolume.RequestReceiverVolumeStatus()
   else
     Result := E_NOINTERFACE;
@@ -1152,6 +1168,14 @@ begin
 
   if Assigned(FOnMediaStatus) then
     FOnMediaStatus(AStatus);
+end;
+
+
+function TMfCast.ControllerConnectCancelled(): Boolean;
+
+begin
+
+  Result := Assigned(FOnConnectCancelRequested) and FOnConnectCancelRequested();
 end;
 
 
