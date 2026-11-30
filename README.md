@@ -47,7 +47,7 @@ Those you can buy from Microsoft Store or download elsewhere.
 Demonstrates how to use the source reader to get video thumbnail images.  
 For indepth information see the [VideoThumbNails example and documentation.](https://learn.microsoft.com/en-us/windows/win32/medfound/videothumbnail-sample)
   
-*This sample app needs the D2D1 Api. If your Delphi version doesn't have the D2D1 API, May 2019 update or later, use the D2D1 MfPack version.*
+*This sample app needs the D2D1 Api. If your current D2D1 API version doesn't have the May 2019 update or later, use the D2D1 MfPack version.*
   
 ![](Pic/VideoThumbNailsSample.jpg)
   
@@ -194,8 +194,8 @@ There are 4 samples in 4 project degrees.
   Added MP4 export and Chromecast/Android TV/Google TV streaming support.  
   The Player also demonstrates how Media Foundation playback, timed text,  
   MFT processing, Source Reader/Sink Writer transcoding, IMFByteStream,  
-  mDNS, TLS, MfPack Cast V2 messages, and a local HTTP server can work together  
-  inside a Delphi application, without using 3th party components.  
+  mDNS, TLS, MfPack Cast V2.2 messages, and a local HTTP server can work together  
+  inside a FPC application, without using 3th party components.  
   
 ![](Pic/MfMediaPlayer_X.jfif)
 
@@ -233,7 +233,7 @@ It also projects a default artwork, when no artwork has been found in the audiof
 This sample demonstrates playback of clear and protected media with Microsoft Media Foundation and the Protected Media Path (PMP).
 It is a close FPC/Lazarus translation of Microsoft's `ProtectedPlayback` C++ sample and uses the Media Foundation declarations supplied by MfPack.  
   
-The translation of this Microsoft sample preserves the structure, class names, method names, and control flow of the original sample wherever Delphi permits them. 
+The translation of this Microsoft sample preserves the structure, class names, method names, and control flow of the original sample wherever FPC permits them. 
 The sample includes the original C++ code for references.  
 
 ![](Pic/MfProtectedPlayback.png)
