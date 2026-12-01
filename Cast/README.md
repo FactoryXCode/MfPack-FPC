@@ -280,6 +280,6 @@ Project location: MfPack-FPC
 https://github.com/FactoryXCode/MfPack-FPC  
   
 First release date: 02/08/2026  
-Final release date: 29/11/2026  
+Final release date: 01/12/2026  
   
 Copyright � FactoryX. All rights reserved.
