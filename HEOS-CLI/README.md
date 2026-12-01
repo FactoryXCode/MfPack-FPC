@@ -1,8 +1,13 @@
 # HEOS CLI samples for FPC and Lazarus
 
-HEOS is a sidekick implementation inside MfPack. This Windows x64 port lives at \MfPack\HEOS-CLI; it does not require a separate HEOS source checkout. The Delphi originals remain in FactoryX-HEOS-CLI.
+HEOS is a sidekick implementation inside MfPack.  
+This Windows x64 port lives at \MfPack\HEOS-CLI; it does not require a separate HEOS source checkout.  
+The Delphi originals remain in FactoryX-HEOS-CLI.
 
-Use Free Pascal 3.2.2 and Lazarus 4.8 on Windows 10 22H2 or newer. The HEOS/AVR APIs and console examples use native Windows sockets and the FPC libraries. The full remotes also use the containing MfPack's src units for Media Foundation and WASAPI. All application helpers and custom controls are included here.
+Use Free Pascal 3.2.2 and Lazarus 4.8 on Windows 10 22H2 or newer.  
+The HEOS/AVR APIs and console examples use native Windows sockets and the FPC libraries.  
+The full remotes also use the containing MfPack's src units for Media Foundation and WASAPI.  
+All application helpers and custom controls are included here.
 
 ## Applications
 

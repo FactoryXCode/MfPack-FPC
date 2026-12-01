@@ -165,6 +165,7 @@ type
     procedure Log(const ALevel: TMfCastLogLevel;
                   const AMessage: string);
 
+    procedure RefreshPreviewSubtitles();
     procedure CleanupCastAttempt(const AStopReceiver: Boolean = True);
     procedure CleanupMediaForLoad();
     procedure ReleaseResolvedSource();
@@ -1319,7 +1320,7 @@ begin
         begin
 
           Log(cllInfo,
-              Format('Receiver is unreachable; sending Wake-on-LAN to %s (%s) via %s.',
+              Format('Cast connection failed; sending Wake-on-LAN as a recovery attempt to %s (%s) via %s.',
                      [WakeTarget.Address, WakeTarget.MacAddress, WakeTarget.LocalAddress]));
 
           WakeResult := MfCastSendWakeOnLan(WakeTarget);
@@ -1364,11 +1365,11 @@ begin
       Inc(RetryIndex);
       if RecoveryWindow then
         Log(cllWarning,
-            Format('Receiver is not ready (HRESULT $%.8x); waiting %d ms before retry %d (%d ms elapsed in the %d ms recovery window).',
+            Format('Cast connection attempt failed (HRESULT $%.8x); waiting %d ms before retry %d (%d ms elapsed in the %d ms recovery window).',
                    [DWORD(Result), DelayMs, RetryIndex, Int64(ElapsedMs), MFCAST_CONNECT_RECOVERY_WINDOW_MS]))
       else
         Log(cllWarning,
-            Format('Receiver is not ready (HRESULT $%.8x); waiting %d ms before connection retry %d of %d.',
+            Format('Cast connection attempt failed (HRESULT $%.8x); waiting %d ms before connection retry %d of %d.',
                    [DWORD(Result), DelayMs, RetryIndex, RetryCount]));
       Sleep(DelayMs);
       if Cancelled() then
@@ -1386,7 +1387,7 @@ begin
     end;
   if RecoveryWindow and MfCastIsConnectRetryable(Result) then
     Log(cllWarning,
-        Format('The Cast control service did not become ready within the recovery window (%d ms; HRESULT $%.8x).',
+        Format('The Cast control connection could not be established within the recovery window (%d ms; HRESULT $%.8x).',
                [Int64(GetTickCount64() - RecoveryTick), DWORD(Result)]));
 
   if (Result = S_OK) and (RetryIndex > 0) then
@@ -1409,7 +1410,7 @@ begin
         end;
       Result := FailCastAttempt(Result,
                                 'Connect',
-                                'The Chromecast device could not be reached.');
+                                'The Chromecast control connection could not be established.');
       Exit;
     end;
 
@@ -3057,6 +3058,25 @@ begin
 end;
 
 
+procedure TMfCastController.RefreshPreviewSubtitles();
+var
+  Hr: HRESULT;
+
+begin
+
+  if (not Assigned(FComponents.DirectPreviewPlayer)) or
+    (not FComponents.DirectPreviewPlayer.IsActive()) then
+    Exit;
+
+  Hr := FComponents.DirectPreviewPlayer.ConfigureSubtitles(FActiveTranscodeRequest);
+
+  if FAILED(Hr) then
+    Log(cllWarning,
+        Format('Local EVR subtitle overlay could not be updated (HRESULT $%.8x).',
+               [DWORD(Hr)]));
+end;
+
+
 function TMfCastController.SelectSubtitle(const ASubtitle: TMfCastSubtitleAsset): HRESULT;
 
 begin
@@ -3098,6 +3118,9 @@ begin
                                                0,
                                                Length(ASubtitle.Data));
   Result := Seek(CurrentFilePosition100ns());
+
+  if (Result = S_OK) then
+    RefreshPreviewSubtitles();
 end;
 
 
@@ -3155,6 +3178,9 @@ begin
   SetLength(FActiveTranscodeRequest.SubtitleData,
             0);
   Result := Seek(CurrentFilePosition100ns());
+
+  if (Result = S_OK) then
+    RefreshPreviewSubtitles();
 end;
 
 
