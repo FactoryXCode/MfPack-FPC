@@ -1,16 +1,14 @@
 ## MfPack Cast API V2.2
   
 Version: 4.1.0 (Cast V2.2 wire protocol)
-
-`TMfCast.ApiVersion()` and `MFCAST_API_VERSION` report the public API release.
-Version 4.1.0 adds paired Android TV standby/power control through `TMfCast`.
   
-**NOTES:**
   
-- This release is updated for compiler version 17 up to 35.
-- SDK version: 10.0.28000.2705 (Win 11)
-- Requires Windows 10 22H2 or later.
-- Minimum supported MfPack version: 4.1.0
+NOTES:  
+  
+* This release is updated for compiler version 3.2.2 (64 bit).
+* SDK version: 10.0.28000.2705 (Win 11)
+* Requires Windows 10 22H2 or later.
+* Minimum supported MfPack version: 4.1.0
   
 ---
   
