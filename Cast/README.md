@@ -282,4 +282,4 @@ https://github.com/FactoryXCode/MfPack-FPC
 First release date: 02/08/2026  
 Final release date: 01/12/2026  
   
-Copyright � FactoryX. All rights reserved.
+Copyright (c) FactoryX. All rights reserved.
