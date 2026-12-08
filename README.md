@@ -656,7 +656,8 @@ At sample 7 a programmer should be able to build a simple registered MFT and how
 ## Complex Samples
   
 **RDJ Mixer sample**  
-This application demonstrates how to build an audio mixer, effects and how to implement IceCast/Caddy for internet broadcasting.  
+This application demonstrates how to build a multi channel audio mixer for live mixing.  
+The sample supports effects, EQ and IceCast/Caddy (for internet streaming).  
 The Mixer is fully adjustable for audio endpoint assignments, mixer decks and loopback decks.  
 All WASAPI and MFT sample code comes together in this sample.  
   
@@ -675,7 +676,7 @@ RDJ Pro still provides the familiar RDJ functions: channel decks, loopback decks
 tag editing, and local recording.  
   
 The Pro version expands this into an audio/video streaming application.  
-It can combine the live program audio with camera video or a static video source,  
+It can combine the live program audio with camera video or a static video source,
 encode the result with Microsoft Media Foundation, and publish it as a browser-playable stream.  
 The main technical difference is the broadcast pipeline.  
 MfRDJ Pro uses Media Foundation Sink Writer and the MPEG-4 media sink to create fragmented MP4.  
