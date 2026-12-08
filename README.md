@@ -35,8 +35,8 @@ SDK version: 10.0.28000.2705 (Windows 11).
   
 **Important note:**  
 The latest Windows 11 versions do not support Dolby AC-3 and H.265 (hvec) encoders.  
-Those you can buy from Microsoft Store or download elsewhere.
-    
+Those you can buy from Microsoft Store or download elsewhere.  
+To preserve Dolby AC-3 read [this](https://github.com/FactoryXCode/MfPack-FPC/blob/main/Docs/Dolby%20for%20Windows%2011.txt)   
   
 ---
   
@@ -192,9 +192,8 @@ There are 4 samples in 4 project degrees.
 - **MfPlayer X2** : This example is based on the MfPlayer X project, but replaces the floating subtitle overlay with a real video-frame subtitle pipeline.  
   Subtitles are now injected into the decoded video for local playback.  
   Added MP4 export and Chromecast/Android TV/Google TV streaming support.  
-  The Player also demonstrates how Media Foundation playback, timed text,  
-  MFT processing, Source Reader/Sink Writer transcoding, IMFByteStream,  
-  mDNS, TLS, MfPack Cast V2.2 messages, and a local HTTP server can work together  
+  The Player also demonstrates how Media Foundation playback, timed text, MFT processing, Source Reader/Sink Writer transcoding, IMFByteStream,
+  mDNS, TLS, MfPack Cast V2.2 messages, and a local HTTP server can work together
   inside a FPC application, without using 3th party components.  
   
 ![](Pic/MfMediaPlayer_X.jfif)
@@ -244,9 +243,8 @@ The sample includes the original C++ code for references.
   
 **Ducking Media Player**
   
-This sample implements a simple media player that responds to the "ducking"  
-feature in Windows 7 and later. It also implements a volume control which tracks  
-to the volume control in the volume mixer.  
+This sample implements a simple media player that responds to the "ducking" feature in Windows 7 and later.  
+It also implements a volume control which tracks to the volume control in the volume mixer.  
   
 ![](Pic/DuckingMediaPlayerSample.jpg)
   
@@ -254,9 +252,8 @@ to the volume control in the volume mixer.
   
 **Ducking Capture Sample**
   
-This sample implements a simple "Chat" that demonstrates the Windows audio  
-ducking feature. In capture mode, audio from the default communications  
-capture endpoint is routed to the default playback endpoint.  
+This sample implements a simple "Chat" that demonstrates the Windows audio ducking feature.  
+In capture mode, audio from the default communications capture endpoint is routed to the default playback endpoint.  
 Select 'Use default input device' in the application to hear the routed input.  
   
 ![](Pic/ChatDemo.jfif)
@@ -267,13 +264,9 @@ Select 'Use default input device' in the application to hear the routed input.
   
 **MfSimpleWebCamStreamer**
   
-This sample demonstrates how to capture from a webcam and  
-microphone with Microsoft Media Foundation, encoding the result as H.264  
-and AAC, and publishing the live stream directly to a web browser through  
-fragmented MP4 and Media Source Extensions (MSE).  
-It demonstrates the complete path from Media Foundation capture to a  
-browser-playable live stream without requiring another external  
-media server on a local network.
+This sample demonstrates how to capture from a webcam and microphone with Microsoft Media Foundation, encoding the result as H.264 and AAC,
+and publishing the live stream directly to a web browser through fragmented MP4 and Media Source Extensions (MSE).  
+It demonstrates the complete path from Media Foundation capture to a browser-playable live stream without requiring another external media server on a local network.
 
 ![](Pic/MfSimpleWebCamStreamer.png)
   
@@ -281,13 +274,12 @@ media server on a local network.
   
 **MfWebCamStreamer**
   
-This sample is the extended version of MfSimpleWebCamStreamer, that uses FxServe to  
-stream over the internet. Within the browser or installable PWA,  
-users can watch the video and are able to take snapshots or record the camera stream. 
+This sample is the extended version of MfSimpleWebCamStreamer, that uses FxServe to stream over the internet.  
+Within the browser or installable PWA, users can watch the video and are able to take snapshots or record the camera stream.  
 Note: The PWA operates like an app, that can be installed via the Install button in the browser.  
-There is no need to get the PWA from any "Store".
+There is no need to get the PWA from any "Store".  
   
-The browser player includes:
+The browser player includes:  
   
 - A live elapsed timer;
 - PNG snapshots of the current camera frame;
@@ -317,8 +309,8 @@ It shows how to implement the Media Foundation IMFExtendedCameraControl interfac
 - Casting a compatible local file through a built-in HTTP server.
 - Casting a directly reachable HTTP/HTTPS media URL.
 - Play, pause, stop, seek, volume, mute, and disconnect.
-- External subtitle files and embedded text-subtitle enumeration. External subtitle  
-  files are preferred when the same language exists in both sources.
+- External subtitle files and embedded text-subtitle enumeration.
+- External subtitle files are preferred when the same language exists in both sources.
 - Exact embedded-track selection and subtitle switching while casting.
   
 The sample enables the optional Media Foundation conversion stack.
@@ -500,8 +492,7 @@ It also has a pitch control.
   
 **XAudio2Player Sample 3**
   
-This sample demonstrates how to implement XAudio2 effects and  
-how to go forward or backward during playing with a progressbar and keeping up progress.  
+This sample demonstrates how to implement XAudio2 effects and how to go forward or backward during playing with a progressbar and keeping up progress.  
   
 It shows you how to implement events and methods instead of using messages from the XaudioEngine.  
 The sample uses the MfPeakMeter component. This requires that you install the MfComponents.  
@@ -515,10 +506,8 @@ In your projectsettings you have to add ..MfPack\Samples\MfComponents in the pro
   
 This sample demonstrates a Media Foundation–based streaming audio player built on top of XAudio2.  
   
-Audio files (WAV, MP3, FLAC, AAC, etc.) are decoded on-the-fly using the  
-Media Foundation Source Reader and rendered through XAudio2 using a multi-buffer* *streaming model.  
-Playback control (Play, Pause, Stop, Replay, Seek) is fully thread-safe and  
-handled by a dedicated worker thread, avoiding UI blocking and audio glitches.  
+Audio files (WAV, MP3, FLAC, AAC, etc.) are decoded on-the-fly using the Media Foundation Source Reader and rendered through XAudio2 using a multi-buffer* *streaming model.  
+Playback control (Play, Pause, Stop, Replay, Seek) is fully thread-safe and handled by a dedicated worker thread, avoiding UI blocking and audio glitches.  
   
 *The sample also shows how to:*
   
@@ -529,8 +518,7 @@ handled by a dedicated worker thread, avoiding UI blocking and audio glitches.
 ⦁	*Track real-time audio levels using the MfPeakMeter component.*
   
 Unlike earlier samples, this version does not load the entire audio file into memory.  
-It uses Media Foundation streaming decode + multiple XAudio2 buffers,  
-making it suitable for large audio files (e.g. FLAC > 100 MB).  
+It uses Media Foundation streaming decode + multiple XAudio2 buffers, making it suitable for large audio files (e.g. FLAC > 100 MB).  
   
 ![](Pic/XAudio2_Sample4.png)
   
@@ -540,14 +528,11 @@ making it suitable for large audio files (e.g. FLAC > 100 MB).
   
 **Player Sample 1**
   
-This sample demonstrates how to use the IAudioClient to render different  
-audio formats like WAV, FLAC, MP3 etc.  
-using the IMFSourceReader to decode the format suitable for playing in  
-'s IAudioClient and renderer.  
+This sample demonstrates how to use the IAudioClient to render different audio formats like WAV, FLAC, MP3 etc.  
+using the IMFSourceReader to decode the format suitable for playing in 's IAudioClient and renderer.  
   
 The sample plays formats like WAV (pcm and floatingpoint), MP3 and FLAC.  
-It shows you the basics of using the IAudioClient, iAudioRenderer,  
-IAudioClock and IAudioStreamVolume interfaces.  
+It shows you the basics of using the IAudioClient, iAudioRenderer, IAudioClock and IAudioStreamVolume interfaces.  
 The sample uses the MfPeakMeter component. This requires that you install the MfComponents.  
 In your projectsettings you have to add ..MfPack\Samples\MfComponents in the project options searchpath.  
   
@@ -566,8 +551,7 @@ using threadsafe events and also uses a custom MFT for bass and treble control.
   
 **Player Sample 3**
   
-This sample is based on Sample 2, instead of a bass/treble MFT, this one is equiped with  
-a 3 band High, Mid(Peaking or Notch) and Low EQ MFT and a spectrum analizer.  
+This sample is based on Sample 2, instead of a bass/treble MFT, this one is equiped with a 3 band High, Mid(Peaking or Notch) and Low EQ MFT and a spectrum analizer.  
 It also stores and read back settings for the MFT.  
   
 ![](Pic/WasApiPlayer3.png)
@@ -635,13 +619,10 @@ This sample demonstrates how to capture from screen using your videocard GPU.
   
 **MfCaptureVideoFromGPU Sample 2**
   
-This sample demonstrates how to capture a selected monitor (screen)  
-connected with the graphics card GPU using DXGI Desktop Duplication,  
-optionally captures system audio via WASAPI loopback, shows a live preview,  
-and writes the result to a file (typically MP4 with H.264 video and AAC or FLAC audio).  
+This sample demonstrates how to capture a selected monitor (screen) connected with the graphics card GPU using DXGI Desktop Duplication,
+optionally captures system audio via WASAPI loopback, shows a live preview and writes the result to a file (typically MP4 with H.264 video and AAC or FLAC audio).  
   
-Audio-only recording can be done separately to WAV or FLAC using the  
-dedicated recorder unit.  
+Audio-only recording can be done separately to WAV or FLAC using the dedicated recorder unit.  
   
 **Note:**  
 You need good knowledge of Media Foundation, DirectX and GPU processing.  
@@ -652,8 +633,7 @@ You need good knowledge of Media Foundation, DirectX and GPU processing.
   
 **MfMftExplorer sample**
 
-This sample demonstrates how to discover Media Foundation Transforms (MFTs) installed on a  
-Windows system and their properties. 
+This sample demonstrates how to discover Media Foundation Transforms (MFTs) installed on a Windows system and their properties. 
 
 ![](Pic/MfMftExplorer.png)
   
@@ -662,11 +642,9 @@ Windows system and their properties.
 ***Educational samples***
   
 **MfCustomMFT samples**  
-Small, beginner-oriented examples that introduce custom Media Foundation  
-Transforms one step at a time.  
+Small, beginner-oriented examples that introduce custom Media Foundation Transforms one step at a time.  
 The project has 15 samples where each sample is lifted from the previous one.  
-At sample 7 a programmer should be able to build a simple registered MFT and  
-how to use it in Media Foundation.  
+At sample 7 a programmer should be able to build a simple registered MFT and how to use it in Media Foundation.  
   
 [Read about it in details](Samples/MfCustomMFT/Readme.md)
   
@@ -678,8 +656,7 @@ how to use it in Media Foundation.
 ## Complex Samples
   
 **RDJ Mixer sample**  
-This application demonstrates how to build an audio mixer,  
-effects and how to implement IceCast/Caddy for internet broadcasting.  
+This application demonstrates how to build an audio mixer, effects and how to implement IceCast/Caddy for internet broadcasting.  
 The Mixer is fully adjustable for audio endpoint assignments, mixer decks and loopback decks.  
 All WASAPI and MFT sample code comes together in this sample.  
   
@@ -693,10 +670,8 @@ All WASAPI and MFT sample code comes together in this sample.
 **RDJ Pro Mixer sample**  
 RDJ Pro is the extended version of RDJ.
   
-Where RDJ mainly demonstrates DJ-style audio playback and mixing with MfPack,  
-RDJ Pro adds a complete live broadcast layer around the mixer.  
-RDJ Pro still provides the familiar RDJ functions: channel decks,  
-loopback decks, microphone input, effects, PFL/cue monitoring, playlist editing,  
+Where RDJ mainly demonstrates DJ-style audio playback and mixing with MfPack, RDJ Pro adds a complete live broadcast layer around the mixer.  
+RDJ Pro still provides the familiar RDJ functions: channel decks, loopback decks, microphone input, effects, PFL/cue monitoring, playlist editing,
 tag editing, and local recording.  
   
 The Pro version expands this into an audio/video streaming application.  
@@ -704,18 +679,17 @@ It can combine the live program audio with camera video or a static video source
 encode the result with Microsoft Media Foundation, and publish it as a browser-playable stream.  
 The main technical difference is the broadcast pipeline.  
 MfRDJ Pro uses Media Foundation Sink Writer and the MPEG-4 media sink to create fragmented MP4.  
-MfRDJ Pro observes the generated MP4 byte stream, extracts and patches fMP4 fragments,  
-writes a rolling live.json manifest, and serves the result through FxServe or an alternative proxy server like Caddy.  
+MfRDJ Pro observes the generated MP4 byte stream, extracts and patches fMP4 fragments, writes a rolling live.json manifest and
+serves the result through FxServe or an alternative proxy server like Caddy.  
 Modern browsers can then play the stream using Media Source Extensions.  
-MfRDJ Pro also writes now-playing metadata, artwork links, on-air state, and  
+MfRDJ Pro also writes now-playing metadata, artwork links, on-air state and
 listener counts to JSON files for the web interface.  
-It includes safeguards for long-running broadcasts, such as bounded queues,  
+It includes safeguards for long-running broadcasts, such as bounded queues,
 fragment cleanup, FxServe mirroring, sleep prevention options, and clean shutdown handling.  
-MfRDJ Pro supports casting to Cromecast devices on your local network using the  
-MfPack Cast V2 protocols.  
+MfRDJ Pro supports casting to Cromecast devices on your local network using the MfPack Cast V2.2 protocols.  
   
 **Note:**  
-You have to know the principles of WASAPI, MFT's (see MFT samples), MfPack Cast V2, FxServe and audio manipulation.  
+You have to know the principles of WASAPI, MFT's (see MFT samples), MfPack Cast V2.2, FxServe and audio manipulation.  
 Before compiling this sample make sure, you have all needed components compiled and installed (see instructions). 
 
 ![](Pic/RDJPro_Interface_s.png)
@@ -729,35 +703,28 @@ Before compiling this sample make sure, you have all needed components compiled 
   
 FxServe is a light weight reverse proxy HTTP/HTTPS server for RDJ,  
 RDJ Pro or other apps that stream audio/video on LAN/WAN.  
-It serves web and local network players and generated media files and forwards the  
-small set of live endpoints, in the same way 3th party servers as Caddy do.  
+It serves web and local network players and generated media files and forwards the small set of live endpoints, in the same way 3th party servers as Caddy do.  
   
-FxServe can run interactively as a console application or as a native Windows  
-service. Its LAN listener remains on port 8080. An optional HTTP.sys front end  
-adds HTTPS on port 443 and redirects port 80 to HTTPS for WAN use. WAN mode is  
-disabled by default. When WAN HTTPS is enabled, FxServe obtains, installs,  
-renews, validates, and binds its certificate itself.  
-MfPack includes a Zip file that contains the necessary files that needs to be  
-copied to your server of local machine that should run the service,  
+FxServe can run interactively as a console application or as a native Windows service.  
+Its LAN listener remains on port 8080. An optional HTTP.sys front end adds HTTPS on port 443 and redirects port 80 to HTTPS for WAN use.  
+WAN mode is disabled by default. When WAN HTTPS is enabled, FxServe obtains, installs, renews, validates and binds its certificate itself.  
+MfPack includes a Zip file that contains the necessary files that needs to be copied to your server of local machine that should run the service,
 typically a remote server in your network. No installation app is needed.  
-FxServe has an FxServeAdmin app, to install, configure and control FxServe as  
-a Windows service.
+FxServe has an FxServeAdmin app, to install, configure and control FxServe as a Windows service.
   
 ***Caddy***
   
 Caddy is a 3th party proxy server with much more features than FxServe. Use this  
 app as a service, just like FxServe for LAN/WAN streaming.  
-The Caddy version in MfPack is packed in a zip file together with the needed files to run on a server or   
-local PC. The Caddy version also has a CaddyAdmin app, to install,  
-configure and control Caddy as a Windows service.  
+The Caddy version in MfPack is packed in a zip file together with the needed files to run on a server or local PC.  
+The Caddy version also has a CaddyAdmin app, to install, configure and control Caddy as a Windows service.  
   
 ---  
 
 ***MfCast V2.2***
   
 MfCast is an independent Chromecast subsystem for FPC/Lazarus.
-It handles device discovery, receiver control, local media serving,
-media preparation, subtitles, track selection,
+It handles device discovery, receiver control, local media serving, media preparation, subtitles, track selection,
 and optional remuxing/transcoding behind a small public API.
   
 MfCast can be used by:
@@ -810,7 +777,7 @@ Its controls and form layouts are included for editing in the Lazarus IDE.
 **HResult Lookup Tool Application**
   
 This tool can be used to determine HResult or Error codes returned by the Windows OS,  
-featuring a detailed build in "HResult Lookup tool", the "Windows System Error Code Lookup Tool" and  
+featuring a detailed build in "HResult Lookup tool", the "Windows System Error Code Lookup Tool" and
 the "System.SysUtils.SysErrorMessage" function, that provides the localized translation (language of your OS) of the HResult.  
   
 ![](Pic/HResultLookUpToolApp.png)
