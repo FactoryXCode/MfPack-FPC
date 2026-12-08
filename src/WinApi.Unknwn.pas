@@ -132,8 +132,6 @@ type
   // NOTE: Comment out this inteface, if you run in to clashes with System.IUnknown and
   //       IInterface.
   //
-  //  {$EXTERNALSYM IUnknown}
-  //  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IUnknown);'}
   //  IUnknown = interface
   //  ['{00000000-0000-0000-C000-000000000046}']
   //    function QueryInterface(const riid: REFIID;
@@ -170,7 +168,6 @@ type
   //    call Release on the pointer you are passing in before copying the out-value on top of it.
   //  end;
   //  IID_IUnknown = IUnknown;
-  //  {$EXTERNALSYM IID_IUnknown}
 
   // Interface AsyncIUnknown
   // =======================

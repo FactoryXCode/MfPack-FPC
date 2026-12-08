@@ -211,26 +211,21 @@ const
   REGCLS_SINGLEUSE = REGCLS(0);  // class object only generates one instance
 
   REGCLS_MULTIPLEUSE = REGCLS(1); // same class object genereates multiple inst.
-  {$EXTERNALSYM REGCLS_MULTIPLEUSE}
   // and local automatically goes into inproc tbl.
 
   REGCLS_MULTI_SEPARATE = REGCLS(2);    // multiple use, but separate control over each
-  {$EXTERNALSYM REGCLS_MULTI_SEPARATE}
   // context.
 
   REGCLS_SUSPENDED = REGCLS(4);  // register is as suspended, will be activated
-  {$EXTERNALSYM REGCLS_SUSPENDED}
   // when app calls CoResumeClassObjects
 
   REGCLS_SURROGATE = REGCLS(8);  // must be used when a surrogate process
-  {$EXTERNALSYM REGCLS_SURROGATE}
   // is registering a class object that will be
   // loaded in the surrogate
 
   //#if (NTDDI_VERSION >= NTDDI_WINTHRESHOLD)
 
   REGCLS_AGILE = REGCLS($10);  // Class object aggregates the free-threaded marshaler
-  {$EXTERNALSYM REGCLS_AGILE}
   // and will be made visible to all inproc apartments.
   // Can be used together with other flags - for example,
   // REGCLS_AGILE | REGCLS_MULTIPLEUSE to register a

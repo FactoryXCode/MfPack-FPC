@@ -3066,28 +3066,22 @@ const
   KS_COPYPROTECT_RestrictDuplication = $00000001; // duplication of this stream should be restricted
 
   KS_MPEG2_DoPanScan = $00000001; //if set, the MPEG-2 video decoder should crop output image
-  {$EXTERNALSYM KS_MPEG2_DoPanScan}
   // based on pan-scan vectors in picture_display_extension
   // and change the picture aspect ratio accordingly.
 
   KS_MPEG2_DVDLine21Field1 = $00000002;  //if set, the MPEG-2 decoder must be able to produce an output
-  {$EXTERNALSYM KS_MPEG2_DVDLine21Field1}
   // pin for DVD style closed caption data found in GOP layer of field 1
 
   KS_MPEG2_DVDLine21Field2 = $00000004; //if set, the MPEG-2 decoder must be able to produce an output
-  {$EXTERNALSYM KS_MPEG2_DVDLine21Field2}
   // pin for DVD style closed caption data found in GOP layer of field 2
 
   KS_MPEG2_SourceIsLetterboxed = $00000008;    //if set, indicates that black bars have been encoded in the top
-  {$EXTERNALSYM KS_MPEG2_SourceIsLetterboxed}
   // and bottom of the video.
 
   KS_MPEG2_FilmCameraMode = $00000010; //if set, indicates "film mode" used for 625/50 content.  If cleared,
-  {$EXTERNALSYM KS_MPEG2_FilmCameraMode}
   // indicates that "camera mode" was used.
 
   KS_MPEG2_LetterboxAnalogOut = $00000020;   //if set and this stream is sent to an analog output, it should
-  {$EXTERNALSYM KS_MPEG2_LetterboxAnalogOut}
   // be letterboxed. Streams sent to VGA should be letterboxed only by renderers.
 
   KS_MPEG2_DSS_UserData = $00000040; //if set, the MPEG-2 decoder must process DSS style user data
@@ -3097,12 +3091,10 @@ const
   KS_MPEG2_27MhzTimebase = $00000100; //if set, the PTS,DTS timestamps advance at 27MHz rather than 90KHz
 
   KS_MPEG2_WidescreenAnalogOut = $00000200;   //if set and this stream is sent to an analog output, it should
-  {$EXTERNALSYM KS_MPEG2_WidescreenAnalogOut}
   //  be in widescreen format (4x3 content should be centered on a 16x9 output).
   //  Streams sent to VGA should be widescreened only by renderers.
 
   KS_AMCONTROL_USED = $00000001; // Used to test if these flags are supported.  Set and test for AcceptMediaType.
-  {$EXTERNALSYM KS_AMCONTROL_USED}
   // If rejected, then you cannot use the AMCONTROL flags (send 0 for dwReserved1)
 
   KS_AMCONTROL_PAD_TO_4x3 = $00000002; // if set means display the image in a 4x3 area

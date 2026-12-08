@@ -74,7 +74,6 @@ unit System.Services.Avrt;
 
 {$I MfPack.Fpc.inc}
 
-{$HPPEMIT '#include "avrt.h"'}
 
 interface
 
@@ -102,11 +101,8 @@ type
                     AVRT_PRIORITY_HIGH = 1,
                     AVRT_PRIORITY_CRITICAL = 2
     );
-  {$EXTERNALSYM _AVRT_PRIORITY}
   AVRT_PRIORITY = _AVRT_PRIORITY;
-  {$EXTERNALSYM AVRT_PRIORITY}
   PAVRT_PRIORITY = ^_AVRT_PRIORITY;
-  {$EXTERNALSYM PAVRT_PRIORITY}
 
 const
 
@@ -115,7 +111,6 @@ const
   //
 
   THREAD_ORDER_GROUP_INFINITE_TIMEOUT = Int64(-1);
-  {$EXTERNALSYM THREAD_ORDER_GROUP_INFINITE_TIMEOUT}
 
 
 
@@ -123,49 +118,40 @@ const
 
 function AvSetMmThreadCharacteristicsA({_In_} TaskName: PAnsiChar;
   {_Inout_} TaskIndex: LPDWORD): THandle; stdcall;
-{$EXTERNALSYM AvSetMmThreadCharacteristicsA}
 
 
 function AvSetMmThreadCharacteristicsW({_In_} TaskName: PWideChar;
   {_Inout_} TaskIndex: LPDWORD): THandle; stdcall;
-{$EXTERNALSYM AvSetMmThreadCharacteristicsW}
 
 function AvSetMmThreadCharacteristics({_In_} TaskName: PWideChar;
   {_Inout_} TaskIndex: LPDWORD): THandle; stdcall;
-{$EXTERNALSYM AvSetMmThreadCharacteristics}
 
 
 function AvSetMmMaxThreadCharacteristicsA({_In_} FirstTask: PAnsiChar;
   {_In_} SecondTask: PAnsiChar;
   {_Inout_} TaskIndex: LPDWORD): THandle; stdcall;
-{$EXTERNALSYM AvSetMmMaxThreadCharacteristicsA}
 
 function AvSetMmMaxThreadCharacteristicsW({_In_} FirstTask: PWideChar;
   {_In_} SecondTask: PWideChar;
   {_Inout_} TaskIndex: LPDWORD): THandle; stdcall;
-{$EXTERNALSYM AvSetMmMaxThreadCharacteristicsW}
 
 function AvSetMmMaxThreadCharacteristics({_In_} FirstTask: PWideChar;
   {_In_} SecondTask: PWideChar;
   {_Inout_} TaskIndex: LPDWORD): THandle; stdcall;
-{$EXTERNALSYM AvSetMmMaxThreadCharacteristics}
 
 
 // Returns False if failed
 function AvRevertMmThreadCharacteristics({_In_} AvrtHandle: THandle): Bool; stdcall;
-{$EXTERNALSYM AvRevertMmThreadCharacteristics}
 
 // Returns False if failed
 function AvSetMmThreadPriority({_In_} AvrtHandle: THandle;
   {_In_} Priority: AVRT_PRIORITY): Bool; stdcall;
-{$EXTERNALSYM AvSetMmThreadPriority}
 
 // Returns False if failed
 function AvRtCreateThreadOrderingGroup({_Out_} out Context: THandle;
   {_In_} Period: PLargeInteger;
   {_Inout_} ThreadOrderingGuid: PGUID;
   {_In_opt_} Timeout: PLargeInteger): Bool; stdcall;
-{$EXTERNALSYM AvRtCreateThreadOrderingGroup}
 
 // Returns False if failed
 function AvRtCreateThreadOrderingGroupExA({_Out_} out Context: THandle;
@@ -173,7 +159,6 @@ function AvRtCreateThreadOrderingGroupExA({_Out_} out Context: THandle;
   {_Inout_} ThreadOrderingGuid: PGUID;
   {_In_opt_} Timeout: PLargeInteger;
   {_In_} TaskName: PAnsiChar): Bool; stdcall;
-{$EXTERNALSYM AvRtCreateThreadOrderingGroupExA}
 
 // Returns False if failed
 function AvRtCreateThreadOrderingGroupExW({_Out_} out Context: THandle;
@@ -181,7 +166,6 @@ function AvRtCreateThreadOrderingGroupExW({_Out_} out Context: THandle;
   {_Inout_} ThreadOrderingGuid: PGUID;
   {_In_opt_} Timeout: PLargeInteger;
   {_In_} TaskName: PWideChar): Bool; stdcall;
-{$EXTERNALSYM AvRtCreateThreadOrderingGroupExW}
 
 // Returns False if failed
 function AvRtCreateThreadOrderingGroupEx({_Out_} out Context: THandle;
@@ -189,30 +173,24 @@ function AvRtCreateThreadOrderingGroupEx({_Out_} out Context: THandle;
   {_Inout_} ThreadOrderingGuid: PGUID;
   {_In_opt_} Timeout: PLargeInteger;
   {_In_} TaskName: PWideChar): Bool; stdcall;
-{$EXTERNALSYM AvRtCreateThreadOrderingGroupEx}
 
 // Returns False if failed
 function AvRtJoinThreadOrderingGroup({_Out_} out Context: THandle;
   {_In_} const ThreadOrderingGuid: TGUID;
   {_In_} Before: BOOL): Bool; stdcall;
-{$EXTERNALSYM AvRtJoinThreadOrderingGroup}
 
 // Returns False if failed
 function AvRtWaitOnThreadOrderingGroup({_In_} Context: THandle): Bool; stdcall;
-{$EXTERNALSYM AvRtWaitOnThreadOrderingGroup}
 
 // Returns False if failed
 function AvRtLeaveThreadOrderingGroup({_In_} Context: THandle): Bool; stdcall;
-{$EXTERNALSYM AvRtLeaveThreadOrderingGroup}
 
 // Returns False if failed
 function AvRtDeleteThreadOrderingGroup({_In_} Context: THandle): Bool; stdcall;
-{$EXTERNALSYM AvRtDeleteThreadOrderingGroup}
 
 // Returns False if failed
 function AvQuerySystemResponsiveness({_In_} Context: THandle;
   {_Out_} out SystemResponsivenessValue: ULONG): Bool; stdcall;
-{$EXTERNALSYM AvQuerySystemResponsiveness}
 
 
 // Additional Prototypes for ALL interfaces

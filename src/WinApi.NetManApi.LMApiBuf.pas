@@ -84,19 +84,15 @@ uses
 
 function NetApiBufferAllocate(ByteCount: DWORD;
                               var Buffer: LPVOID): NET_API_STATUS; stdcall;
-{$EXTERNALSYM NetApiBufferAllocate}
 
 function NetApiBufferFree(Buffer: LPVOID): NET_API_STATUS; stdcall;
-{$EXTERNALSYM NetApiBufferFree}
 
 function NetApiBufferReallocate(OldBuffer: LPVOID;
                                 NewByteCount: DWORD;
                                 var NewBuffer: LPVOID): NET_API_STATUS; stdcall;
-{$EXTERNALSYM NetApiBufferReallocate}
 
 function NetApiBufferSize(Buffer: LPVOID;
                           ByteCount: LPDWORD): NET_API_STATUS; stdcall;
-{$EXTERNALSYM NetApiBufferSize}
 
 
 //
@@ -105,7 +101,6 @@ function NetApiBufferSize(Buffer: LPVOID;
 //
 function NetapipBufferAllocate(ByteCount: DWORD;     // Internal Function
   var Buffer: LPVOID): NET_API_STATUS; stdcall;
-{$EXTERNALSYM NetapipBufferAllocate}
 
 
 

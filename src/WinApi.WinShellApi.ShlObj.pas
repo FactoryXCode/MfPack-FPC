@@ -763,7 +763,6 @@ function ImportPrivacySettings(pszFilename: PCWSTR;
 //                      pszUrl: PCWSTR;
 //                      pPrivacyEnum: IEnumPrivacyRecords;
 //                      fReportAllSites: BOOL): HRESULT; stdcall;
-//{$EXTERNALSYM DoPrivacyDlg}
 
 {$IFDEF UNICODE}
 function SHOpenPropSheet(pszCaption: LPCWSTR;

@@ -89,7 +89,6 @@ uses
   WinApi.DirectX.D3DCommon;
 
 
-  {$WEAKPACKAGEUNIT}
 
   {$PACKENUM 4}
 

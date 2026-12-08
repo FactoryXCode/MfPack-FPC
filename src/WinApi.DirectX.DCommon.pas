@@ -386,7 +386,6 @@ type
   //    1: (struct2: D2D_MATRIX_3X2_F_Struct2);
   //    2: (m: array [0..2, 0..1] of FLOAT);
   //  end;
-  //  {$EXTERNALSYM D2D_MATRIX_3X2_F}
   //
 
 

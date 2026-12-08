@@ -102,20 +102,17 @@ type
   CameraUIControlMode = (Browse = 0,
                          Linear = (Browse + 1)
     );
-  {$EXTERNALSYM CameraUIControlMode}
 
   PCameraUIControlLinearSelectionMode = ^CameraUIControlLinearSelectionMode;
   CameraUIControlLinearSelectionMode = (Single = 0,
                                         Multiple = (Single + 1)
     );
-  {$EXTERNALSYM CameraUIControlLinearSelectionMode}
 
   PCameraUIControlCaptureMode = ^CameraUIControlCaptureMode;
   CameraUIControlCaptureMode = (PhotoOrVideo = 0,
                                 Photo = (PhotoOrVideo + 1),
                                 Video = (Photo + 1)
     );
-  {$EXTERNALSYM CameraUIControlCaptureMode}
 
 
   PCameraUIControlPhotoFormat = ^CameraUIControlPhotoFormat;
@@ -123,23 +120,18 @@ type
                                 Png = (Jpeg + 1),
                                 JpegXR = (Png + 1)
     );
-  {$EXTERNALSYM CameraUIControlPhotoFormat}
 
   PCameraUIControlVideoFormat = ^CameraUIControlVideoFormat;
   CameraUIControlVideoFormat = (Mp4 = 0,
                                 Wmv = (Mp4 + 1)
     );
-  {$EXTERNALSYM CameraUIControlVideoFormat}
 
   PCameraUIControlViewType = ^CameraUIControlViewType;
   CameraUIControlViewType = (SingleItem = 0,
                              ItemList = (SingleItem + 1)
     );
-  {$EXTERNALSYM CameraUIControlViewType}
 
 
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(ICameraUIControlEventCallback);'}
-  {$EXTERNALSYM ICameraUIControlEventCallback}
   ICameraUIControlEventCallback = interface(IUnknown)
     ['{1BFA0C2C-FBCD-4776-BDA4-88BF974E74F4}']
 
@@ -156,8 +148,6 @@ type
   end;
 
 
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(ICameraUIControl);'}
-  {$EXTERNALSYM ICameraUIControl}
   ICameraUIControl = interface(IUnknown)
     ['{B8733ADF-3D68-4b8f-BB08-E28A0BED0376}']
 

@@ -124,23 +124,19 @@ const
   // The DEVICE_STATE_XXX constants indicate the current state of an audio endpoint device.
 
   DEVICE_STATE_ACTIVE = DWORD($00000001);  // The audio endpoint device is active.
-  {$EXTERNALSYM DEVICE_STATE_ACTIVE}
   // That is, the audio adapter that connects to the endpoint device is present and enabled.
   // In addition, if the endpoint device plugs into a jack on the adapter,
   // then the endpoint device is plugged in.
 
   DEVICE_STATE_DISABLED = DWORD($00000002);  // The audio endpoint device is disabled.
-  {$EXTERNALSYM DEVICE_STATE_DISABLED}
   // The user has disabled the device in the Windows multimedia control panel,
   // Mmsys.cpl.
 
   DEVICE_STATE_NOTPRESENT = DWORD($00000004);  // The audio endpoint device is not present because the audio adapter that connects to
-  {$EXTERNALSYM DEVICE_STATE_NOTPRESENT}
   // the endpoint device has been removed from the system,
   // or the user has disabled the adapter device in Device Manager.
 
   DEVICE_STATE_UNPLUGGED = DWORD($00000008);  // The audio endpoint device is unplugged.
-  {$EXTERNALSYM DEVICE_STATE_UNPLUGGED}
   // The audio adapter that contains the jack for the endpoint device is present and enabled,
   // but the endpoint device is not plugged into the jack.
   // Only a device with jack-presence detection can be in this state.
@@ -328,7 +324,6 @@ const
   //                fmtid: (D1:$a45c254e; D2:$df1c; D3:$4efd;
   //                D4: ($80, $20, $67, $d1, $46, $a8, $50, $e0));
   //                pid: 14);
-  //  {$EXTERNALSYM PKEY_Device_FriendlyName}
 
 
   //PKEY_AudioEndpoint_XXX

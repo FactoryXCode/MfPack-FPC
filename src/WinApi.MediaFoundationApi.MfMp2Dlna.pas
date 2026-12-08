@@ -92,32 +92,26 @@ uses
 const
 
   CLSID_MPEG2DLNASink: TGUID = '{fa5fe7c5-6a1d-4b11-b41f-f959d6c76500}';
-  {$EXTERNALSYM CLSID_MPEG2DLNASink}
   // Class ID for MPEG-2 media sink object
   // fa5fe7c5-6a1d-4b11-b41f-f959d6c76500
 
   MF_MP2DLNA_USE_MMCSS: TGUID = '{54f3e2ee-a2a2-497d-9834-973afde521eb}';
-  {$EXTERNALSYM MF_MP2DLNA_USE_MMCSS}
   // Attribute to set realtime priority - UINT32 (BOOL)
   // 54f3e2ee-a2a2-497d-9834-973afde521eb
 
   MF_MP2DLNA_VIDEO_BIT_RATE: TGUID = '{E88548DE-73B4-42d7-9C75-ADFA0A2A6E4C}';
-  {$EXTERNALSYM MF_MP2DLNA_VIDEO_BIT_RATE}
   // Target video bit rate - UINT32
   // E88548DE-73B4-42d7-9C75-ADFA0A2A6E4C
 
   MF_MP2DLNA_AUDIO_BIT_RATE: TGUID = '{2d1c070e-2b5f-4ab3-a7e6-8d943ba8d00a}';
-  {$EXTERNALSYM MF_MP2DLNA_AUDIO_BIT_RATE}
   // Target audio bit rate - UINT32
   // 2d1c070e-2b5f-4ab3-a7e6-8d943ba8d00a
 
   MF_MP2DLNA_ENCODE_QUALITY: TGUID = '{b52379d7-1d46-4fb6-a317-a4a5f60959f8}';
-  {$EXTERNALSYM MF_MP2DLNA_ENCODE_QUALITY}
   // Encode quality - 0 = fastest, 18 = highest quality - default 9
   // b52379d7-1d46-4fb6-a317-a4a5f60959f8
 
   MF_MP2DLNA_STATISTICS: TGUID = '{75e488a3-d5ad-4898-85e0-bcce24a722d7}';
-  {$EXTERNALSYM MF_MP2DLNA_STATISTICS}
   // Attribute to get stats - format MFMPEG2DLNASINKSTATS - type BLOB
   // 75e488a3-d5ad-4898-85e0-bcce24a722d7
 
@@ -131,8 +125,6 @@ type
   // The DLNA media sink exposes this interface.
   // To get a pointer to this interface, call CoCreateInstance. The CLSID is CLSID_MPEG2DLNASink.
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFDLNASinkInit);'}
-  {$EXTERNALSYM IMFDLNASinkInit}
   IMFDLNASinkInit = interface(IUnknown)
     ['{0c012799-1b61-4c10-bda9-04445be5f561}']
 
@@ -148,7 +140,6 @@ type
   end;
   // IMFDLNASinkInit
   IID_IMFDLNASinkInit = IMFDLNASinkInit;
-  {$EXTERNALSYM IID_IMFDLNASinkInit}
 
 
   PMfmpeg2dlnasinkstats = ^MFMPEG2DLNASINKSTATS;
@@ -169,9 +160,7 @@ type
     cAudioBytesReceived: DWORDLONG;
     cAudioFramesEncoded: DWORDLONG
   end;
-  {$EXTERNALSYM _MFMPEG2DLNASINKSTATS}
   MFMPEG2DLNASINKSTATS = _MFMPEG2DLNASINKSTATS;
-  {$EXTERNALSYM MFMPEG2DLNASINKSTATS}
 
 
   // Additional Prototypes for ALL interfaces

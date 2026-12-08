@@ -83,20 +83,15 @@ uses
 
 const
   CATDESC_MAX = 128;
-  {$EXTERNALSYM CATDESC_MAX}
 
 type
   CATID = TGUID;
-  {$EXTERNALSYM CATID}
   PCATID = ^CATID;
-  {$EXTERNALSYM PCATID}
 
   REFCATID = PGUID;
-  {$EXTERNALSYM REFCATID}
 
 const
   CATID_NULL: TGUID = '{00000000-0000-0000-0000-000000000000}';
-  {$EXTERNALSYM CATID_NULL}
 
 type
   IEnumGUID = interface;
@@ -105,40 +100,28 @@ type
   ICatInformation = interface;
 
   LPENUMGUID = IEnumGUID;
-  {$EXTERNALSYM LPENUMGUID}
   IEnumCLSID = IEnumGUID;
-  {$EXTERNALSYM IEnumCLSID}
   LPENUMCLSID = IEnumGUID;
-  {$EXTERNALSYM LPENUMCLSID}
   IEnumCATID = IEnumGUID;
-  {$EXTERNALSYM IEnumCATID}
 
   LPENUMCATEGORYINFO = IEnumCATEGORYINFO;
-  {$EXTERNALSYM LPENUMCATEGORYINFO}
   LPCATREGISTER = ICatRegister;
-  {$EXTERNALSYM LPCATREGISTER}
   LPCATINFORMATION = ICatInformation;
-  {$EXTERNALSYM LPCATINFORMATION}
 
   PCATEGORYINFO = ^CATEGORYINFO;
   LPCATEGORYINFO = PCATEGORYINFO;
-  {$EXTERNALSYM LPCATEGORYINFO}
   tagCATEGORYINFO = record
     catid: CATID;
     lcid: LCID;
     szDescription: array[0..CATDESC_MAX - 1] of OLECHAR;
   end;
-  {$EXTERNALSYM tagCATEGORYINFO}
   CATEGORYINFO = tagCATEGORYINFO;
-  {$EXTERNALSYM CATEGORYINFO}
 
 
 
   // Interface IEnumGUID
   // ===================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IEnumGUID);'}
-  {$EXTERNALSYM IEnumGUID}
   IEnumGUID = interface(IUnknown)
     ['{0002E000-0000-0000-C000-000000000046}']
 
@@ -154,15 +137,12 @@ type
   end;
 
   IID_IEnumGUID = IEnumGUID;
-  {$EXTERNALSYM IID_IEnumGUID}
 
 
 
   // Interface IEnumCATEGORYINFO
   // ===========================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IEnumCATEGORYINFO);'}
-  {$EXTERNALSYM IEnumCATEGORYINFO}
   IEnumCATEGORYINFO = interface(IUnknown)
     ['{0002E011-0000-0000-C000-000000000046}']
 
@@ -178,15 +158,12 @@ type
   end;
 
   IID_IEnumCATEGORYINFO = IEnumCATEGORYINFO;
-  {$EXTERNALSYM IID_IEnumCATEGORYINFO}
 
 
 
   // Interface ICatRegister
   // ======================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(ICatRegister);'}
-  {$EXTERNALSYM ICatRegister}
   ICatRegister = interface(IUnknown)
     ['{0002E012-0000-0000-C000-000000000046}']
 
@@ -214,15 +191,12 @@ type
   end;
 
   IID_ICatRegister = ICatRegister;
-  {$EXTERNALSYM IID_ICatRegister}
 
 
 
   // Interface ICatInformation
   // =========================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(ICatInformation);'}
-  {$EXTERNALSYM ICatInformation}
   ICatInformation = interface(IUnknown)
     ['{0002E013-0000-0000-C000-000000000046}']
 
@@ -253,49 +227,30 @@ type
   end;
 
   IID_ICatInformation = ICatInformation;
-  {$EXTERNALSYM IID_ICatInformation}
 
 function IsEqualCATID(const rcatid1: CATID;
                       const rcatid2: CATID): BOOL; inline;
 
 const
   CLSID_StdComponentCategoriesMgr: TGUID = '{0002E005-0000-0000-C000-000000000046}';
-  {$EXTERNALSYM CLSID_StdComponentCategoriesMgr}
 
   CATID_Insertable: TGUID = '{40FC6ED3-2438-11CF-A3DB-080036F12502}';
-  {$EXTERNALSYM CATID_Insertable}
   CATID_Control: TGUID = '{40FC6ED4-2438-11CF-A3DB-080036F12502}';
-  {$EXTERNALSYM CATID_Control}
   CATID_Programmable: TGUID = '{40FC6ED5-2438-11CF-A3DB-080036F12502}';
-  {$EXTERNALSYM CATID_Programmable}
   CATID_IsShortcut: TGUID = '{40FC6ED6-2438-11CF-A3DB-080036F12502}';
-  {$EXTERNALSYM CATID_IsShortcut}
   CATID_NeverShowExt: TGUID = '{40FC6ED7-2438-11CF-A3DB-080036F12502}';
-  {$EXTERNALSYM CATID_NeverShowExt}
   CATID_DocObject: TGUID = '{40FC6ED8-2438-11CF-A3DB-080036F12502}';
-  {$EXTERNALSYM CATID_DocObject}
   CATID_Printable: TGUID = '{40FC6ED9-2438-11CF-A3DB-080036F12502}';
-  {$EXTERNALSYM CATID_Printable}
   CATID_RequiresDataPathHost: TGUID = '{0DE86A50-2BAA-11CF-A229-00AA003D7352}';
-  {$EXTERNALSYM CATID_RequiresDataPathHost}
   CATID_PersistsToMoniker: TGUID = '{0DE86A51-2BAA-11CF-A229-00AA003D7352}';
-  {$EXTERNALSYM CATID_PersistsToMoniker}
   CATID_PersistsToStorage: TGUID = '{0DE86A52-2BAA-11CF-A229-00AA003D7352}';
-  {$EXTERNALSYM CATID_PersistsToStorage}
   CATID_PersistsToStreamInit: TGUID = '{0DE86A53-2BAA-11CF-A229-00AA003D7352}';
-  {$EXTERNALSYM CATID_PersistsToStreamInit}
   CATID_PersistsToStream: TGUID = '{0DE86A54-2BAA-11CF-A229-00AA003D7352}';
-  {$EXTERNALSYM CATID_PersistsToStream}
   CATID_PersistsToMemory: TGUID = '{0DE86A55-2BAA-11CF-A229-00AA003D7352}';
-  {$EXTERNALSYM CATID_PersistsToMemory}
   CATID_PersistsToFile: TGUID = '{0DE86A56-2BAA-11CF-A229-00AA003D7352}';
-  {$EXTERNALSYM CATID_PersistsToFile}
   CATID_PersistsToPropertyBag: TGUID = '{0DE86A57-2BAA-11CF-A229-00AA003D7352}';
-  {$EXTERNALSYM CATID_PersistsToPropertyBag}
   CATID_InternetAware: TGUID = '{0DE86A58-2BAA-11CF-A229-00AA003D7352}';
-  {$EXTERNALSYM CATID_InternetAware}
   CATID_DesignTimeUIActivatableControl: TGUID = '{F2BB56D1-DB07-11D1-AA6B-006097DB9539}';
-  {$EXTERNALSYM CATID_DesignTimeUIActivatableControl}
 
 implementation
 

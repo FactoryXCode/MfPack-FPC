@@ -69,7 +69,6 @@ unit WinApi.MediaFoundationApi.MfSpatialAudio;
 
 {$I MfPack.Fpc.inc}
 
-{$HPPEMIT '#include "mfspatialaudio.h"'}
 
 interface
 
@@ -109,8 +108,6 @@ type
   //	   Lock() and Unlock() methods.
   // </summary>
   PIMFSpatialAudioObjectBuffer = ^IMFSpatialAudioObjectBuffer;
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFSpatialAudioObjectBuffer);'}
-  {$EXTERNALSYM IMFSpatialAudioObjectBuffer}
   IMFSpatialAudioObjectBuffer = interface(IMFMediaBuffer)
     ['{d396ec8c-605e-4249-978d-72ad1c312872}']
 
@@ -177,7 +174,6 @@ type
   end;
 
   IID_IMFSpatialAudioObjectBuffer = IMFSpatialAudioObjectBuffer;
-  {$EXTERNALSYM IID_IMFSpatialAudioObjectBuffer}
 
   // Interface IMFSpatialAudioSample
   // ===============================
@@ -188,8 +184,6 @@ type
   //     or more IMFSpatialAudioObjectBuffer objects.
   // </summary>
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFSpatialAudioSample);'}
-  {$EXTERNALSYM IMFSpatialAudioSample}
   IMFSpatialAudioSample = interface(IMFSample)
     ['{abf28a9B-3393-4290-ba79-5ffc46d986b2}']
 
@@ -229,7 +223,6 @@ type
   end;
 
   IID_IMFSpatialAudioSample = IMFSpatialAudioSample;
-  {$EXTERNALSYM IID_IMFSpatialAudioSample}
 
 
   // Additional Prototypes for ALL interfaces

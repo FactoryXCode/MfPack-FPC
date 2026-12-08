@@ -90,7 +90,6 @@ uses
   WinApi.DirectX.D3D11_2,
   WinApi.DirectX.DXGIFormat;
 
-  {$WEAKPACKAGEUNIT ON}
   {$ALIGN ON}
   {$PACKENUM 4}
 

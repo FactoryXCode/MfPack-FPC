@@ -4222,8 +4222,6 @@ type
   // Interface ID3D12Object
   // ======================
   //
-  //  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(ID3D12Object);'}
-  //  {$EXTERNALSYM ID3D12Object}
   //  ID3D12Object = interface(IUnknown)
   //    ['{C4FEC28F-7966-4E95-9F94-F431CB56C3B8}']
 
@@ -4242,14 +4240,11 @@ type
 
   //  end;
   //  IID_ID3D12Object = ID3D12Object;
-  //  {$EXTERNALSYM IID_ID3D12Object}
 
 
   // Interface ID3D12DeviceChild
   // ============================
   //
-  //  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(ID3D12DeviceChild);'}
-  //  {$EXTERNALSYM ID3D12DeviceChild}
   //  ID3D12DeviceChild = Interface(ID3D12Object)
   //    ['{905db94b-a00c-4140-9df5-2b64ca9ea357}']
 
@@ -4258,7 +4253,6 @@ type
 
   //  end;
   //  IID_ID3D12DeviceChild = ID3D12DeviceChild;
-  //  {$EXTERNALSYM IID_ID3D12DeviceChild}
 
   {$ENDREGION}
 

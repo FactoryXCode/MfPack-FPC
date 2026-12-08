@@ -72,7 +72,6 @@ unit System.Services.AtlThunk;
 
 {$I MfPack.Fpc.inc}
 
-{$HPPEMIT '#include "atlthunk.h"'}
 
 interface
 
@@ -96,26 +95,21 @@ type
   PAtlThunkData_t = ^AtlThunkData_t;
   AtlThunkData_t = record
   end;
-  {$NODEFINE AtlThunkData_t}
 
 
 // Allocates space in memory for an ATL thunk.
 function AtlThunk_AllocateData(): PAtlThunkData_t; stdcall;
-{$EXTERNALSYM AtlThunk_AllocateData}
 
 // Initializes an ATL thunk.
 procedure AtlThunk_InitData(Thunk: PAtlThunkData_t;
                             Proc: Pointer;
                             FirstParameter: SIZE_T); stdcall;
-{$EXTERNALSYM AtlThunk_InitData}
 
 // Returns an executable function corresponding to the AtlThunkData_t parameter.
 function AtlThunk_DataToCode(unnamedParam1: PAtlThunkData_t): Pointer; stdcall;
-{$EXTERNALSYM AtlThunk_DataToCode}
 
 // Frees memory associated with an ATL thunk.
 procedure AtlThunk_FreeData(Thunk: PAtlThunkData_t); stdcall;
-{$EXTERNALSYM AtlThunk_FreeData}
 
 
 // Additional Prototypes for ALL interfaces

@@ -89,8 +89,6 @@ type
   // Interface IObjectArray
   // ======================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IObjectArray);'}
-  {$EXTERNALSYM IObjectArray}
   IObjectArray = interface(IUnknown)
     ['{92CA9DCD-5622-4BBA-A805-5E9F541BD8C9}']
 
@@ -102,15 +100,12 @@ type
   end;
 
   IID_IObjectArray = IObjectArray;
-  {$EXTERNALSYM IID_IObjectArray}
 
 
 
   // Interface IObjectCollection
   // ===========================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IObjectCollection);'}
-  {$EXTERNALSYM IObjectCollection}
   IObjectCollection = interface(IObjectArray)
     ['{5632B1A4-E38A-400A-928A-D4CD63230295}']
 
@@ -124,7 +119,6 @@ type
   end;
 
   IID_IObjectCollection = IObjectCollection;
-  {$EXTERNALSYM IID_IObjectCollection}
 
 implementation
 

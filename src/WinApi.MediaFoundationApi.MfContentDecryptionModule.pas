@@ -106,8 +106,6 @@ uses
 
 type
 
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFContentDecryptionModuleSession);'}
-  {$EXTERNALSYM IMFContentDecryptionModuleSession}
   IMFContentDecryptionModuleSession = interface(IUnknown)
     ['{4e233efd-1dd2-49e8-b577-d63eee4c0d33}']
 
@@ -162,14 +160,11 @@ type
   end;
 
   IID_IMFContentDecryptionModuleSession = IMFContentDecryptionModuleSession;
-  {$EXTERNALSYM IID_IMFContentDecryptionModuleSession}
 
 
   // IMFContentDecryptionModuleSessionCallbacks is designed based on EME keystatuseschange event:
   // https://www.w3.org/TR/2017/REC-encrypted-media-20170918/#dom-evt-keystatuseschange
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFContentDecryptionModuleSessionCallbacks);'}
-  {$EXTERNALSYM IMFContentDecryptionModuleSessionCallbacks}
   IMFContentDecryptionModuleSessionCallbacks = interface(IUnknown)
     ['{3f96ee40-ad81-4096-8470-59a4b770f89a}']
 
@@ -185,11 +180,8 @@ type
   end;
 
   IID_IMFContentDecryptionModuleSessionCallbacks = IMFContentDecryptionModuleSessionCallbacks;
-  {$EXTERNALSYM IID_IMFContentDecryptionModuleSessionCallbacks}
 
 
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFContentDecryptionModule);'}
-  {$EXTERNALSYM IMFContentDecryptionModule}
   IMFContentDecryptionModule = interface(IUnknown)
     ['{87be986c-10be-4943-bf48-4b54ce1983a2}']
 
@@ -237,14 +229,11 @@ type
   end;
 
   IID_IMFContentDecryptionModule = IMFContentDecryptionModule;
-  {$EXTERNALSYM IID_IMFContentDecryptionModule}
 
 
   // IMFContentDecryptionModuleAccess is designed based on MediaKeySystemAccess:
   // https://www.w3.org/TR/2017/REC-encrypted-media-20170918/#mediakeysystemaccess-interface
 
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFContentDecryptionModuleAccess);'}
-  {$EXTERNALSYM IMFContentDecryptionModuleAccess}
   IMFContentDecryptionModuleAccess = interface(IUnknown)
     ['{a853d1f4-e2a0-4303-9edc-f1a68ee43136}']
 
@@ -266,7 +255,6 @@ type
   end;
 
   IID_IMFContentDecryptionModuleAccess = IMFContentDecryptionModuleAccess;
-  {$EXTERNALSYM IID_IMFContentDecryptionModuleAccess}
 
 
 const
@@ -325,8 +313,6 @@ const
 
 type
 
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFContentDecryptionModuleFactory);'}
-  {$EXTERNALSYM IMFContentDecryptionModuleFactory}
   IMFContentDecryptionModuleFactory = interface(IUnknown)
     ['{7d5abf16-4cbb-4e08-b977-9ba59049943e}']
 
@@ -346,7 +332,6 @@ type
   end;
 
   IID_IMFContentDecryptionModuleFactory = IMFContentDecryptionModuleFactory;
-  {$EXTERNALSYM IID_IMFContentDecryptionModuleFactory}
 
 
 const
@@ -361,11 +346,8 @@ const
 
   { 10.0.28000.0  }
   MF_ENCRYPTEDMEDIAEXTENSIONS_ACTIVATE: TGUID = '{2DF7B51E-797B-4D06-BE71-D14A52CF8421}';
-  {$EXTERNALSYM MF_ENCRYPTEDMEDIAEXTENSIONS_ACTIVATE}
   MF_ENCRYPTEDMEDIAEXTENSIONS_ACTIVATABLE_CLASS_ID: TGUID = '{77631A31-E5E7-4785-BF17-20F57B224802}';
-  {$EXTERNALSYM MF_ENCRYPTEDMEDIAEXTENSIONS_ACTIVATABLE_CLASS_ID}
   MF_ENCRYPTEDMEDIAEXTENSIONS_INITIALIZATION_DATA: TGUID = '{3E73735C-E6C0-481D-8260-EE5DB1343B5F}';
-  {$EXTERNALSYM MF_ENCRYPTEDMEDIAEXTENSIONS_INITIALIZATION_DATA}
 
 
 /// <summary>

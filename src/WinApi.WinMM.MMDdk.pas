@@ -719,7 +719,6 @@ type
                            lParam1: LONG;
                            lParam2: LONG): DWORD; cdecl;
   LPJOYDEVMSGPROC = JOYDEVMSGPROC;
-  {$EXTERNALSYM LPJOYDEVMSGPROC}
 
 const
 
@@ -855,7 +854,6 @@ const
   // typedef VOID (TASKCALLBACK) (dwInst: DWORD_PTR);
 
   // LPTASKCALLBACK = ^TASKCALLBACK;
-  // {$EXTERNALSYM LPTASKCALLBACK}
 
   // The mmTaskCreate function is deprecated. Applications should not use this function.
   // function mmTaskCreate(lpfn: LPTASKCALLBACK;

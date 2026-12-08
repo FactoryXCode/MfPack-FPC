@@ -88,7 +88,6 @@ uses
   WinApi.DirectX.D3D11_3,
   WinApi.DirectX.DXGI1_5;
 
-  {$WEAKPACKAGEUNIT ON}
   {$ALIGN ON}
   {$PACKENUM 4}
 

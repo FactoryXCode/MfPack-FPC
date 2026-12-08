@@ -98,8 +98,6 @@ type
   // This interface is used to set advanced MediaCapture Initialization settings on
   // MediaCapture object.
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IAdvancedMediaCaptureInitializationSettings);'}
-  {$EXTERNALSYM IAdvancedMediaCaptureInitializationSettings}
   IAdvancedMediaCaptureInitializationSettings = interface(IUnknown)
     ['{3DE21209-8BA6-4f2a-A577-2819B56FF14D}']
 
@@ -111,15 +109,12 @@ type
   end;
 
   IID_IAdvancedMediaCaptureInitializationSettings = IAdvancedMediaCaptureInitializationSettings;
-  {$EXTERNALSYM IID_IAdvancedMediaCaptureInitializationSettings}
 
 
   // IAdvancedMediaCaptureSettings Interface
   // =======================================
   // This interface is used to set/get advanced MediaCapture object settings
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IAdvancedMediaCaptureSettings);'}
-  {$EXTERNALSYM IAdvancedMediaCaptureSettings}
   IAdvancedMediaCaptureSettings = interface(IUnknown)
     ['{24E0485F-A33E-4aa1-B564-6019B1D14F65}']
 
@@ -131,14 +126,11 @@ type
   end;
 
   IID_IAdvancedMediaCaptureSettings = IAdvancedMediaCaptureSettings;
-  {$EXTERNALSYM IID_IAdvancedMediaCaptureSettings}
 
 
   // Interface IAdvancedMediaCapture
   // ===============================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IAdvancedMediaCapture);'}
-  {$EXTERNALSYM IAdvancedMediaCapture}
   IAdvancedMediaCapture = interface(IUnknown)
     ['{D0751585-D216-4344-B5BF-463B68F977BB}']
 
@@ -147,7 +139,6 @@ type
   end;
 
   IID_IAdvancedMediaCapture = IAdvancedMediaCapture;
-  {$EXTERNALSYM IID_IAdvancedMediaCapture}
 
 
   // Additional Prototypes for ALL interfaces

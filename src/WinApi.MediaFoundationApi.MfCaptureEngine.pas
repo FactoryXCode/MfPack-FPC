@@ -69,7 +69,6 @@ unit WinApi.MediaFoundationApi.MfCaptureEngine;
 
 {$I MfPack.Fpc.inc}
 
-{$HPPEMIT '#include "mfcaptureengine.h"'}
 
 interface
 
@@ -107,7 +106,6 @@ type
   MF_CAPTURE_ENGINE_DEVICE_TYPE = (MF_CAPTURE_ENGINE_DEVICE_TYPE_AUDIO = $00000000,  // Audio device which is a microphone
     MF_CAPTURE_ENGINE_DEVICE_TYPE_VIDEO = $00000001   // Video device which is a webcam
     );
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_DEVICE_TYPE}
 
 
   //////////////////////////////////////////////////////////////////////////////
@@ -122,7 +120,6 @@ type
     MF_CAPTURE_ENGINE_SINK_TYPE_PREVIEW = $1, // A preview sink, for previewing live audio or video.
     MF_CAPTURE_ENGINE_SINK_TYPE_PHOTO = $2  // A photo sink, for capturing still images.
     );
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_SINK_TYPE}
 
 
 const
@@ -132,19 +129,13 @@ const
   MF_CAPTURE_ENGINE_FIRST_SOURCE_AUDIO_STREAM = DWord($FFFFFFFD);
 
   MF_CAPTURE_ENGINE_PREFERRED_SOURCE_STREAM_FOR_VIDEO_PREVIEW = DWord($fffffffa); // The preferred stream for previewing video
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_PREFERRED_SOURCE_STREAM_FOR_VIDEO_PREVIEW}
   MF_CAPTURE_ENGINE_PREFERRED_SOURCE_STREAM_FOR_VIDEO_RECORD = DWord($fffffff9); // The preferred stream for recording video
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_PREFERRED_SOURCE_STREAM_FOR_VIDEO_RECORD}
   MF_CAPTURE_ENGINE_PREFERRED_SOURCE_STREAM_FOR_PHOTO = DWord($fffffff8); // The first independent photo stream if present, or else the same stream choosen by MF_CAPTURE_ENGINE_PREFERRED_SOURCE_STREAM_FOR_VIDEO_PREVIEW
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_PREFERRED_SOURCE_STREAM_FOR_PHOTO}
   MF_CAPTURE_ENGINE_PREFERRED_SOURCE_STREAM_FOR_AUDIO = DWord($fffffff7); // The first available audio stream
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_PREFERRED_SOURCE_STREAM_FOR_AUDIO}
   {NTDDI_VERSION > NTDDI_WIN10_FE}
   MF_CAPTURE_ENGINE_PREFERRED_SOURCE_STREAM_FOR_METADATA = DWord($fffffff6); // The first available metadata stream
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_PREFERRED_SOURCE_STREAM_FOR_METADATA}
   {END NTDDI_VERSION}
   MF_CAPTURE_ENGINE_MEDIASOURCE = DWord($ffffffff);
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_MEDIASOURCE}
 
 type
   //////////////////////////////////////////////////////////////////////////////
@@ -156,7 +147,6 @@ type
   // Defines the source stream category
   PMF_CAPTURE_ENGINE_STREAM_CATEGORY = ^MF_CAPTURE_ENGINE_STREAM_CATEGORY;
   MF_CAPTURE_ENGINE_STREAM_CATEGORY = DWord;
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_STREAM_CATEGORY}
 
 const
   MF_CAPTURE_ENGINE_STREAM_CATEGORY_VIDEO_PREVIEW = MF_CAPTURE_ENGINE_STREAM_CATEGORY($00000000); // Video Preview stream
@@ -188,7 +178,6 @@ type
     MF_CAPTURE_ENGINE_MEDIA_CATEGORY_TYPE_UNIFORMSPEECH = 6,  // Consistent speech processing for the captured Audio. Used for Machine Learning
     MF_CAPTURE_ENGINE_MEDIA_CATEGORY_TYPE_VOICETYPING = 7   // Capture Audio with the intent of enabling dictation or typing by voice
     );
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_MEDIA_CATEGORY_TYPE}
 
 
   //////////////////////////////////////////////////////////////////////////////
@@ -202,7 +191,6 @@ type
   MF_CAPTURE_ENGINE_AUDIO_PROCESSING_MODE = (MF_CAPTURE_ENGINE_AUDIO_PROCESSING_DEFAULT = 0, // Normal audio signal processing.
     MF_CAPTURE_ENGINE_AUDIO_PROCESSING_RAW = 1  // Minimal audio signal processing.
     );
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_AUDIO_PROCESSING_MODE}
 
 
 const
@@ -215,80 +203,67 @@ const
   // MF_CAPTURE_ENGINE_INITIALIZED
   // Signals capture engine was initialized in response to IMFCaptureEngine.Initialize
   MF_CAPTURE_ENGINE_INITIALIZED: TGUID = '{219992bc-cf92-4531-a1ae-96e1e886c8f1}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_INITIALIZED}
 
 
   // a416df21-f9d3-4a74-991b-b817298952c4
   // MF_CAPTURE_ENGINE_PREVIEW_STARTED
   // Signals capture engine preview started in response to IMFCaptureEngine.StartPreview
   MF_CAPTURE_ENGINE_PREVIEW_STARTED: TGUID = '{a416df21-f9d3-4a74-991b-b817298952c4}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_PREVIEW_STARTED}
 
   // 13d5143c-1edd-4e50-a2ef-350a47678060
   // MF_CAPTURE_ENGINE_PREVIEW_STOPPED
   // Signals capture engine preview stopped in response to IMFCaptureEngine.StopPreview
   MF_CAPTURE_ENGINE_PREVIEW_STOPPED: TGUID = '{13d5143c-1edd-4e50-a2ef-350a47678060}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_PREVIEW_STOPPED}
 
   // ac2b027b-ddf9-48a0-89be-38ab35ef45c0
   // MF_CAPTURE_ENGINE_RECORD_STARTED
   // Signals capture engine record started in response to IMFCaptureEngine.StartRecord
   MF_CAPTURE_ENGINE_RECORD_STARTED: TGUID = '{ac2b027b-ddf9-48a0-89be-38ab35ef45c0}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_RECORD_STARTED}
 
   // 55e5200a-f98f-4c0d-a9ec-9eb25ed3d773
   // MF_CAPTURE_ENGINE_RECORD_STOPPED
   // Signals capture engine record stopped in response to IMFCaptureEngine.StopRecord
   MF_CAPTURE_ENGINE_RECORD_STOPPED: TGUID = '{55e5200a-f98f-4c0d-a9ec-9eb25ed3d773}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_RECORD_STOPPED}
 
   // 3c50c445-7304-48eb-865d-bba19ba3af5c
   // MF_CAPTURE_ENGINE_PHOTO_TAKEN
   // Signals a photo was taken by capture engine in response to IMFCaptureEngine.TakePhoto
   MF_CAPTURE_ENGINE_PHOTO_TAKEN: TGUID = '{3c50c445-7304-48eb-865d-bba19ba3af5c}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_PHOTO_TAKEN}
 
   // e7e75e4c-039c-4410-815b-8741307b63aa
   // MF_CAPTURE_SOURCE_CURRENT_DEVICE_MEDIA_TYPE_SET
   // Signals capture engine succeeded in configuring the device set by the user in IMFCaptureSource.SetCurrentDeviceMediaType
   MF_CAPTURE_SOURCE_CURRENT_DEVICE_MEDIA_TYPE_SET: TGUID = '{e7e75e4c-039c-4410-815b-8741307b63aa}';
-  {$EXTERNALSYM MF_CAPTURE_SOURCE_CURRENT_DEVICE_MEDIA_TYPE_SET}
 
   // 46b89fc6-33cc-4399-9dad-784de77d587c
   // MF_CAPTURE_ENGINE_ERROR
   // Signals an error in capture engine
   MF_CAPTURE_ENGINE_ERROR: TGUID = '{46b89fc6-33cc-4399-9dad-784de77d587c}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_ERROR}
 
   // AA8DC7B5-A048-4e13-8EBE-F23C46C830C1
   // MF_CAPTURE_ENGINE_EFFECT_ADDED
   // Signals an error in capture engine
   MF_CAPTURE_ENGINE_EFFECT_ADDED: TGUID = '{AA8DC7B5-A048-4e13-8EBE-F23C46C830C1}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_EFFECT_ADDED}
 
   // C6E8DB07-FB09-4a48-89C6-BF92A04222C9
   // MF_CAPTURE_ENGINE_EFFECT_REMOVED
   // Signals an error in capture engine
   MF_CAPTURE_ENGINE_EFFECT_REMOVED: TGUID = '{C6E8DB07-FB09-4a48-89C6-BF92A04222C9}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_EFFECT_REMOVED}
 
   // FDED7521-8ED8-431a-A96B-F3E2565E981C
   // MF_CAPTURE_ENGINE_ALL_EFFECTS_REMOVED
   // Signals an error in capture engine
   MF_CAPTURE_ENGINE_ALL_EFFECTS_REMOVED: TGUID = '{fded7521-8ed8-431a-a96b-f3e2565e981c}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_ALL_EFFECTS_REMOVED}
 
   // 7BFCE257-12B1-4409-8C34-D445DAAB7578
   // MF_CAPTURE_SINK_PREPARED
   // Signals that the capture sink is prepared to accept GetService calls
   MF_CAPTURE_SINK_PREPARED: TGUID = '{7BFCE257-12B1-4409-8C34-D445DAAB7578}';
-  {$EXTERNALSYM MF_CAPTURE_SINK_PREPARED}
 
   // caaad994-83ec-45e9-a30a-1f20aadb9831
   // MF_CAPTURE_ENGINE_OUTPUT_MEDIA_TYPE_SET
   // Signals that the output type has been set on captureengine in response to IMFCaptureSink2.SetOutputType
   MF_CAPTURE_ENGINE_OUTPUT_MEDIA_TYPE_SET: TGUID = '{caaad994-83ec-45e9-a30a-1f20aadb9831}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_OUTPUT_MEDIA_TYPE_SET}
 
 
   ///////////////////////////////////////////////////////////////////////////////
@@ -300,12 +275,10 @@ const
   // MF_CAPTURE_ENGINE_CAMERA_STREAM_BLOCKED
   // Signals that video capture is being blocked by the driver.
   MF_CAPTURE_ENGINE_CAMERA_STREAM_BLOCKED: TGUID = '{A4209417-8D39-46F3-B759-5912528F4207}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_CAMERA_STREAM_BLOCKED}
 
   // MF_CAPTURE_ENGINE_CAMERA_STREAM_UNBLOCKED
   // Signals that video capture is restored after being blocked.
   MF_CAPTURE_ENGINE_CAMERA_STREAM_UNBLOCKED: TGUID = '{9BE9EEF0-CDAF-4717-8564-834AAE66415C}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_CAMERA_STREAM_UNBLOCKED}
 
   // MF_CAPTURE_ENGINE_D3D_MANAGER
   // Data type: IUnknown
@@ -314,104 +287,89 @@ const
   // This should be set to the IUnknown interface of an
   // object that implements the IDirect3DDeviceManager11 interface.
   MF_CAPTURE_ENGINE_D3D_MANAGER: TGUID = '{76e25e7b-d595-4283-962c-c594afd78ddf}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_D3D_MANAGER}
 
   // MF_CAPTURE_ENGINE_RECORD_SINK_VIDEO_MAX_UNPROCESSED_SAMPLES
   // Data type: UINT32
   // This attribute dictates the maximum number of unprocessed samples that can be buffered for processing in the record sink video path.
   // Once the record has buffered MF_CAPTURE_ENGINE_RECORD_SINK_VIDEO_MAX_UNPROCESSED_SAMPLES number of unprocessed samples, it drops the frame rate by dropping samples
   MF_CAPTURE_ENGINE_RECORD_SINK_VIDEO_MAX_UNPROCESSED_SAMPLES: TGUID = '{B467F705-7913-4894-9D42-A215FEA23DA9}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_RECORD_SINK_VIDEO_MAX_UNPROCESSED_SAMPLES}
 
   // MF_CAPTURE_ENGINE_RECORD_SINK_AUDIO_MAX_UNPROCESSED_SAMPLES
   // Data type: UINT32
   // This attribute dictates the maximum number of unprocessed samples that can be buffered for processing in the record sink audio path.
   // Once the record has buffered MF_CAPTURE_ENGINE_RECORD_SINK_AUDIO_MAX_UNPROCESSED_SAMPLES number of unprocessed samples, it drops the frame rate by dropping samples
   MF_CAPTURE_ENGINE_RECORD_SINK_AUDIO_MAX_UNPROCESSED_SAMPLES: TGUID = '{1cddb141-a7f4-4d58-9896-4d15a53c4efe}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_RECORD_SINK_AUDIO_MAX_UNPROCESSED_SAMPLES}
 
   // MF_CAPTURE_ENGINE_RECORD_SINK_VIDEO_MAX_PROCESSED_SAMPLES
   // Data type: UINT32
   // This attribute dictates the maximum number of processed samples that can be buffered in the record sink video path.
   MF_CAPTURE_ENGINE_RECORD_SINK_VIDEO_MAX_PROCESSED_SAMPLES: TGUID = '{e7b4a49e-382c-4aef-a946-aed5490b7111}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_RECORD_SINK_VIDEO_MAX_PROCESSED_SAMPLES}
 
   // MF_CAPTURE_ENGINE_RECORD_SINK_AUDIO_MAX_PROCESSED_SAMPLES
   // Data type: UINT32
   // This attribute dictates the maximum number of processed samples that can be buffered in the record sink audio path.
   // {9896E12A-F707-4500-B6BD-DB8EB810B50F}
   MF_CAPTURE_ENGINE_RECORD_SINK_AUDIO_MAX_PROCESSED_SAMPLES: TGUID = '{9896E12A-F707-4500-B6BD-DB8EB810B50F}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_RECORD_SINK_AUDIO_MAX_PROCESSED_SAMPLES}
 
   // {1C8077DA-8466-4dc4-8B8E-276B3F85923B}
   // MF_CAPTURE_ENGINE_USE_AUDIO_DEVICE_ONLY
   // Data type: UINT32
   // Set this attribute for Capture Engine to use the devices accordingly
   MF_CAPTURE_ENGINE_USE_AUDIO_DEVICE_ONLY: TGUID = '{1C8077DA-8466-4dc4-8B8E-276B3F85923B}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_USE_AUDIO_DEVICE_ONLY}
 
   // {7E025171-CF32-4f2e-8F19-410577B73A66}
   // MF_CAPTURE_ENGINE_USE_VIDEO_DEVICE_ONLY
   // Data type: UINT32
   // Set this attribute for Capture Engine to use the devices accordingly
   MF_CAPTURE_ENGINE_USE_VIDEO_DEVICE_ONLY: TGUID = '{7E025171-CF32-4f2e-8F19-410577B73A66}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_USE_VIDEO_DEVICE_ONLY}
 
   // {b7c42a6b-3207-4495-b4e7-81f9c35d5991}
   // MF_CAPTURE_ENGINE_DISABLE_HARDWARE_TRANSFORMS
   // Data type: UINT32
   // Set this attribute for capture engine to enable source reader and sink writer hardware transforms
   MF_CAPTURE_ENGINE_DISABLE_HARDWARE_TRANSFORMS: TGUID = '{b7c42a6b-3207-4495-b4e7-81f9c35d5991}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_DISABLE_HARDWARE_TRANSFORMS}
 
   // {f9818862-179d-433f-a32f-74cbcf74466d}
   // MF_CAPTURE_ENGINE_DISABLE_DXVA
   // Data type: UINT32
   // Set this attribute for capture engine to disable DXVA
   MF_CAPTURE_ENGINE_DISABLE_DXVA: TGUID = '{f9818862-179d-433f-a32f-74cbcf74466d}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_DISABLE_DXVA}
 
   // {bc6989d2-0fc1-46e1-a74f-efd36bc788de}
   // MF_CAPTURE_ENGINE_MEDIASOURCE_CONFIG
   // Data type: IPropertyStore* stored as IUnknown*
   // Set this attribute for capture engine to configure the media source
   MF_CAPTURE_ENGINE_MEDIASOURCE_CONFIG: TGUID = '{bc6989d2-0fc1-46e1-a74f-efd36bc788de}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_MEDIASOURCE_CONFIG}
 
   // {2b8ad2e8-7acb-4321-a606-325c4249f4fc}
   // MF_CAPTURE_ENGINE_DECODER_MFT_FIELDOFUSE_UNLOCK_Attribute
   // Data type:  IMFFieldOfUseMFTUnlock* stored as IUnknown*
   // This attribute is used to unlock decoder MFTs with field of use restrictions
   MF_CAPTURE_ENGINE_DECODER_MFT_FIELDOFUSE_UNLOCK_Attribute: TGUID = '{2b8ad2e8-7acb-4321-a606-325c4249f4fc}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_DECODER_MFT_FIELDOFUSE_UNLOCK_Attribute}
 
   // {54c63a00-78d5-422f-aa3e-5e99ac649269}
   // MF_CAPTURE_ENGINE_ENCODER_MFT_FIELDOFUSE_UNLOCK_Attribute
   // Data type:  IMFFieldOfUseMFTUnlock* stored as IUnknown*
   // This attribute is used to unlock encoder MFTs with field of use restrictions
   MF_CAPTURE_ENGINE_ENCODER_MFT_FIELDOFUSE_UNLOCK_Attribute: TGUID = '{54c63a00-78d5-422f-aa3e-5e99ac649269}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_ENCODER_MFT_FIELDOFUSE_UNLOCK_Attribute}
 
   // {4C808E9D-AAED-4713-90FB-CB24064AB8DA}
   // MF_CAPTURE_ENGINE_ENABLE_CAMERA_STREAMSTATE_NOTIFICATION
   // Data type:  UINT32 - 0/not present - do not eanble notification.  Non-zero, enable notification.
   // Indicates whether stream state notification should be enabled or not.
   MF_CAPTURE_ENGINE_ENABLE_CAMERA_STREAMSTATE_NOTIFICATION: TGUID = '{4C808E9D-AAED-4713-90FB-CB24064AB8DA}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_ENABLE_CAMERA_STREAMSTATE_NOTIFICATION}
 
   // {8e3f5bd5-dbbf-42f0-8542-d07a3971762a}
   // MF_CAPTURE_ENGINE_MEDIA_CATEGORY
   // Data type:  UINT32 - values come from the MF_CAPTURE_ENGINE_MEDIA_CATEGORY_TYPE enumeration.
   // Attribute that dictates the media capture category used by the capture engine.
   MF_CAPTURE_ENGINE_MEDIA_CATEGORY: TGUID = '{8E3F5BD5-DBBF-42F0-8542-D07A3971762A}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_MEDIA_CATEGORY}
 
   // {10f1be5e-7e11-410b-973d-f4b6109000fe}
   // MF_CAPTURE_ENGINE_AUDIO_PROCESSING
   // Data type:  UINT32 - values come from the MF_CAPTURE_ENGINE_AUDIO_PROCESSING_MODE enumeration.
   // Attribute that defines the audio processing mode to be used during capture.
   MF_CAPTURE_ENGINE_AUDIO_PROCESSING: TGUID = '{10F1BE5E-7E11-410B-973D-F4B6109000FE}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_AUDIO_PROCESSING}
 
 
 
@@ -426,14 +384,12 @@ const
   // Data type: GUID
   // This attribute provids information about which capture engine component generated the event
   MF_CAPTURE_ENGINE_EVENT_GENERATOR_GUID: TGUID = '{abfa8ad5-fc6d-4911-87e0-961945f8f7ce}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_EVENT_GENERATOR_GUID}
 
   // {82697f44-b1cf-42eb-9753-f86d649c8865}
   // MF_CAPTURE_ENGINE_EVENT_STREAM_INDEX
   // Data type: DWORD
   // This attribute provids information about the component stream index with which the event is associated
   MF_CAPTURE_ENGINE_EVENT_STREAM_INDEX: TGUID = '{82697f44-b1cf-42eb-9753-f86d649c8865}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_EVENT_STREAM_INDEX}
 
   // {03160B7E-1C6F-4DB2-AD56-A7C430F82392}
   // MF_CAPTURE_ENGINE_SELECTEDCAMERAPROFILE
@@ -443,7 +399,6 @@ const
   // GUID_NULL, it will inform the camera driver that the application is profile aware and should
   // provide the full range of media types.
   MF_CAPTURE_ENGINE_SELECTEDCAMERAPROFILE: TGUID = '{03160B7E-1C6F-4DB2-AD56-A7C430F82392}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_SELECTEDCAMERAPROFILE}
 
   // {3CE88613-2214-46C3-B417-82F8A313C9C3}
   // MF_CAPTURE_ENGINE_SELECTEDCAMERAPROFILE_INDEX
@@ -451,7 +406,6 @@ const
   // The UINT32 representing the index of the profile.  If this index is not present, the selected
   // profile index is assumed to be 0.
   MF_CAPTURE_ENGINE_SELECTEDCAMERAPROFILE_INDEX: TGUID = '{3CE88613-2214-46C3-B417-82F8A313C9C3}';
-  {$EXTERNALSYM MF_CAPTURE_ENGINE_SELECTEDCAMERAPROFILE_INDEX}
 
 
 
@@ -461,7 +415,6 @@ const
   //
   // {efce38d3-8914-4674-a7df-ae1b3d654b8a}
   CLSID_MFCaptureEngine: TGUID = '{efce38d3-8914-4674-a7df-ae1b3d654b8a}';
-  {$EXTERNALSYM CLSID_MFCaptureEngine}
 
 
   //////////////////////////////////////////////
@@ -470,7 +423,6 @@ const
   // Attribute that indicates the original device timestamp on the sample, of type MFTTIME.
   // {6523775a-ba2d-405f-b2c5-01ff88e2e8f6}
   MFSampleExtension_DeviceReferenceSystemTime: TGUID = '{6523775a-ba2d-405f-b2c5-01ff88e2e8f6}';
-  {$EXTERNALSYM MFSampleExtension_DeviceReferenceSystemTime}
 
 
   ////////////////////////////////////////////////////
@@ -480,7 +432,6 @@ const
   // This object can be used to create initialized Capture Engine Objects
   // {efce38d3-8914-4674-a7df-ae1b3d654b8a}
   CLSID_MFCaptureEngineClassFactory: TGUID = '{efce38d3-8914-4674-a7df-ae1b3d654b8a}';
-  {$EXTERNALSYM CLSID_MFCaptureEngineClassFactory}
 
 
 type
@@ -496,8 +447,6 @@ type
   // passes in an instance of an object that implements this
   // callback interface as a param to IMFCaptureEngine.Intialize
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFCaptureEngineOnEventCallback);'}
-  {$EXTERNALSYM IMFCaptureEngineOnEventCallback}
   IMFCaptureEngineOnEventCallback = interface(IUnknown)
     ['{aeda51c0-9025-4983-9012-de597b88b089}']
 
@@ -510,7 +459,6 @@ type
   end;
 
   IID_IMFCaptureEngineOnEventCallback = IMFCaptureEngineOnEventCallback;
-  {$EXTERNALSYM IID_IMFCaptureEngineOnEventCallback}
 
 
   // IMFCaptureEngineOnSampleCallback Interface
@@ -522,8 +470,6 @@ type
   // of the Capture Engine's sinks. This callback is used to
   // return samples from a single stream.
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFCaptureEngineOnSampleCallback);'}
-  {$EXTERNALSYM IMFCaptureEngineOnSampleCallback}
   IMFCaptureEngineOnSampleCallback = interface(IUnknown)
     ['{52150b82-ab39-4467-980f-e48bf0822ecd}']
 
@@ -538,7 +484,6 @@ type
   end;
 
   IID_IMFCaptureEngineOnSampleCallback = IMFCaptureEngineOnSampleCallback;
-  {$EXTERNALSYM IID_IMFCaptureEngineOnSampleCallback}
 
 
 
@@ -549,8 +494,6 @@ type
   // pointer to this interface using IMFCaptureEngine.GetSink.
   //
   PIMFCaptureSink = ^IMFCaptureSink;
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFCaptureSink);'}
-  {$EXTERNALSYM IMFCaptureSink}
   IMFCaptureSink = interface(IUnknown)
     ['{72d6135b-35e9-412c-b926-fd5265f2a885}']
 
@@ -601,7 +544,6 @@ type
   end;
 
   IID_IMFCaptureSink = IMFCaptureSink;
-  {$EXTERNALSYM IID_IMFCaptureSink}
 
 
 
@@ -610,8 +552,6 @@ type
   // This interface is used to set the output of the record sink
   // The output can be set to a file, a bytestream or a callback.
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFCaptureRecordSink);'}
-  {$EXTERNALSYM IMFCaptureRecordSink}
   IMFCaptureRecordSink = interface(IMFCaptureSink)
     ['{3323b55a-f92a-4fe2-8edc-e9bfc0634d77}']
 
@@ -661,7 +601,6 @@ type
   end;
 
   IID_IMFCaptureRecordSink = IMFCaptureRecordSink;
-  {$EXTERNALSYM IID_IMFCaptureRecordSink}
 
 
 
@@ -672,8 +611,6 @@ type
   // Remarks:
   // To start preview, call IMFCaptureEngine.StartPreview.
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFCapturePreviewSink);'}
-  {$EXTERNALSYM IMFCapturePreviewSink}
   IMFCapturePreviewSink = interface(IMFCaptureSink)
     ['{77346cfd-5b49-4d73-ace0-5b52a859f2e0}']
 
@@ -747,7 +684,6 @@ type
   end;
   // IMFCapturePreviewSink
   IID_IMFCapturePreviewSink = IMFCapturePreviewSink;
-  {$EXTERNALSYM IID_IMFCapturePreviewSink}
 
 
 
@@ -756,8 +692,6 @@ type
   // This interface is used to set the output of the photo sink.
   // The output can be set to a file or a callback.
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFCapturePhotoSink);'}
-  {$EXTERNALSYM IMFCapturePhotoSink}
   IMFCapturePhotoSink = interface(IMFCaptureSink)
     ['{d2d43cc8-48bb-4aa7-95db-10c06977e777}']
     function SetOutputFileName(fileName: PWideChar): HResult; stdcall;
@@ -778,7 +712,6 @@ type
   end;
   // IMFCapturePhotoSink
   IID_IMFCapturePhotoSink = IMFCapturePhotoSink;
-  {$EXTERNALSYM IID_IMFCapturePhotoSink}
 
 
 
@@ -786,10 +719,7 @@ type
   // ==========================
   // This interface is used to configure the capture source which is a wrapper over the source reader.
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFCaptureSource);'}
-  {$EXTERNALSYM IMFCaptureSource}
   PIMFCaptureSource = ^IMFCaptureSource;
-  {$EXTERNALSYM PIMFCaptureSource}
   IMFCaptureSource = interface(IUnknown)
     ['{439a42a8-0d2c-4505-be83-f79b2a05d5c4}']
 
@@ -910,15 +840,12 @@ type
   end;
   // IMFCaptureSource
   IID_IMFCaptureSource = IMFCaptureSource;
-  {$EXTERNALSYM IID_IMFCaptureSource}
 
 
   // IMFCaptureEngine Interface
   // ==========================
   // This interface is used to control the Capture Engine.
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFCaptureEngine);'}
-  {$EXTERNALSYM IMFCaptureEngine}
   IMFCaptureEngine = interface(IUnknown)
     ['{a6bba433-176b-48b2-b375-53aa03473207}']
     function Initialize(pEventCallback: IMFCaptureEngineOnEventCallback;
@@ -978,7 +905,6 @@ type
   end;
   // IMFCaptureEngine
   IID_IMFCaptureEngine = IMFCaptureEngine;
-  {$EXTERNALSYM IID_IMFCaptureEngine}
 
 
 
@@ -992,8 +918,6 @@ type
   // IMFCaptureEngineClassFactory Interface
   // ======================================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFCaptureEngineClassFactory);'}
-  {$EXTERNALSYM IMFCaptureEngineClassFactory}
   IMFCaptureEngineClassFactory = interface(IUnknown)
     ['{8f02d140-56fc-4302-a705-3a97c78be779}']
 
@@ -1014,7 +938,6 @@ type
   end;
 
   IID_IMFCaptureEngineClassFactory = IMFCaptureEngineClassFactory;
-  {$EXTERNALSYM IID_IMFCaptureEngineClassFactory}
 
 
 
@@ -1022,8 +945,6 @@ type
   // ===========================================
   //
   // This interface is used to communicate format change events inband with sample callback.
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFCaptureEngineOnSampleCallback2);'}
-  {$EXTERNALSYM IMFCaptureEngineOnSampleCallback2}
   IMFCaptureEngineOnSampleCallback2 = interface(IMFCaptureEngineOnSampleCallback)
     ['{e37ceed7-340f-4514-9f4d-9c2ae026100b}']
 
@@ -1032,7 +953,6 @@ type
   end; // IMFCaptureEngineOnSampleCallback2Interface
 
   IID_IMFCaptureEngineOnSampleCallback2 = IMFCaptureEngineOnSampleCallback2;
-  {$EXTERNALSYM IID_IMFCaptureEngineOnSampleCallback2}
 
 
 
@@ -1041,8 +961,6 @@ type
   // This interface is used to set the output of the record sink or preview sink after
   // record or preview has started.
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFCaptureSink2);'}
-  {$EXTERNALSYM IMFCaptureSink2}
   IMFCaptureSink2 = interface(IMFCaptureSink)
     ['{f9e4219e-6197-4b5e-b888-bee310ab2c59}']
 
@@ -1053,7 +971,6 @@ type
   end;
   // IMFCaptureSink2
   IID_IMFCaptureSink2 = IMFCaptureSink2;
-  {$EXTERNALSYM IID_IMFCaptureSink2}
 
 
 

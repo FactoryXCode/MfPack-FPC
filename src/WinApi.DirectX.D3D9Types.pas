@@ -1219,7 +1219,6 @@ const
   D3DSPDM_SATURATE = (1 shl D3DSP_DSTMOD_SHIFT);  // clamp to 0. to 1. range
   D3DSPDM_PARTIALPRECISION = (2 shl D3DSP_DSTMOD_SHIFT);  // Partial precision hint
   D3DSPDM_MSAMPCENTROID = (4 shl D3DSP_DSTMOD_SHIFT);  // Relevant to multisampling only:
-  {$EXTERNALSYM D3DSPDM_MSAMPCENTROID}
   // When the pixel center is not covered, sample
   //      attribute or compute gradients/LOD
   //      using multisample "centroid" location.
@@ -2437,7 +2436,6 @@ type
     D3DDISPLAYROTATION_90 = 2,       // Rotated 90 degrees.
     D3DDISPLAYROTATION_180 = 3,       // Rotated 180 degrees.
     D3DDISPLAYROTATION_270 = 4
-    {$EXTERNALSYM D3DDISPLAYROTATION_270}
     // Rotated 270 degrees.
     );
 

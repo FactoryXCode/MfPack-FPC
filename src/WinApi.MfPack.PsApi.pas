@@ -103,19 +103,14 @@ uses
 const
   // See: https://learn.microsoft.com/en-us/windows/win32/api/psapi/nf-psapi-enumprocessmodulesex
   LIST_MODULES_DEFAULT = $0;  // This is the default one app would get without any flag.
-  {$EXTERNALSYM LIST_MODULES_DEFAULT}
   LIST_MODULES_32BIT = $01;  // list 32bit modules in the target process.
-  {$EXTERNALSYM LIST_MODULES_32BIT}
   LIST_MODULES_64BIT = $02;  // list all 64bit modules. 32bit exe will be stripped off.
-  {$EXTERNALSYM LIST_MODULES_64BIT}
 
   // list all the modules
   LIST_MODULES_ALL = (LIST_MODULES_32BIT or LIST_MODULES_64BIT);
-  {$EXTERNALSYM LIST_MODULES_ALL}
 
   // NTDDI_VERSION >= NTDDI_WIN7
   PSAPI_VERSION = 2;
-  {$EXTERNALSYM PSAPI_VERSION}
 
 type
 
@@ -141,15 +136,10 @@ type
     ProcessCount: DWord;
     ThreadCount: DWord;
   end;
-  {$EXTERNALSYM _PERFORMANCE_INFORMATION}
   PERFORMANCE_INFORMATION = _PERFORMANCE_INFORMATION;
-  {$EXTERNALSYM PERFORMANCE_INFORMATION}
   PPERFORMANCE_INFORMATION = ^_PERFORMANCE_INFORMATION;
-  {$EXTERNALSYM PPERFORMANCE_INFORMATION}
   PERFORMACE_INFORMATION = _PERFORMANCE_INFORMATION;
-  {$EXTERNALSYM PERFORMACE_INFORMATION}
   PPERFORMACE_INFORMATION = ^_PERFORMANCE_INFORMATION;
-  {$EXTERNALSYM PPERFORMACE_INFORMATION}
 
 
 
@@ -201,11 +191,8 @@ type
     SizeOfImage: DWORD;
     EntryPoint: Pointer;
   end;
-  {$EXTERNALSYM _MODULEINFO}
   MODULEINFO = _MODULEINFO;
-  {$EXTERNALSYM MODULEINFO}
   LPMODULEINFO = ^_MODULEINFO;
-  {$EXTERNALSYM LPMODULEINFO}
 
 
   TGetModuleInformation = function(hProcess: THandle;
@@ -222,11 +209,8 @@ type
     FaultingPc: Pointer;
     FaultingVa: Pointer;
   end;
-  {$EXTERNALSYM _PSAPI_WS_WATCH_INFORMATION}
   PSAPI_WS_WATCH_INFORMATION = _PSAPI_WS_WATCH_INFORMATION;
-  {$EXTERNALSYM PSAPI_WS_WATCH_INFORMATION}
   PPSAPI_WS_WATCH_INFORMATION = ^_PSAPI_WS_WATCH_INFORMATION;
-  {$EXTERNALSYM PPSAPI_WS_WATCH_INFORMATION}
 
   TGetWsChanges = function(hProcess: THandle;
                            pWatchInfo: PPSAPI_WS_WATCH_INFORMATION;
@@ -299,20 +283,15 @@ type
     case Integer of
       0: (struct: STRUCT_PSAPI_WORKING_SET_BLOCK);
   end;
-  {$EXTERNALSYM PSAPI_WORKING_SET_BLOCK}
   PPSAPI_WORKING_SET_BLOCK = ^PSAPI_WORKING_SET_BLOCK;
-  {$EXTERNALSYM PPSAPI_WORKING_SET_BLOCK}
 
 
   _PSAPI_WORKING_SET_INFORMATION = record
     NumberOfEntries: ULONG_PTR;
     WorkingSetInfo: array[0..0] of PSAPI_WORKING_SET_BLOCK;
   end;
-  {$EXTERNALSYM _PSAPI_WORKING_SET_INFORMATION}
   PSAPI_WORKING_SET_INFORMATION = _PSAPI_WORKING_SET_INFORMATION;
-  {$EXTERNALSYM PSAPI_WORKING_SET_INFORMATION}
   PPSAPI_WORKING_SET_INFORMATION = ^_PSAPI_WORKING_SET_INFORMATION;
-  {$EXTERNALSYM PPSAPI_WORKING_SET_INFORMATION}
 
 
   STRUCT_0_PSAPI_WORKING_SET_EX_BLOCK = record
@@ -363,20 +342,15 @@ type
       0: (valid: STRUCT_0_PSAPI_WORKING_SET_EX_BLOCK);
       1: (invalid: STRUCT_1_PSAPI_WORKING_SET_EX_BLOCK);
   end;
-  {$EXTERNALSYM PSAPI_WORKING_SET_EX_BLOCK}
   PPSAPI_WORKING_SET_EX_BLOCK = ^PSAPI_WORKING_SET_EX_BLOCK;
-  {$EXTERNALSYM PPSAPI_WORKING_SET_EX_BLOCK}
 
 
   _PSAPI_WORKING_SET_EX_INFORMATION = record
     VirtualAddress: Pointer;
     VirtualAttributes: PSAPI_WORKING_SET_EX_BLOCK;
   end;
-  {$EXTERNALSYM _PSAPI_WORKING_SET_EX_INFORMATION}
   PSAPI_WORKING_SET_EX_INFORMATION = _PSAPI_WORKING_SET_EX_INFORMATION;
-  {$EXTERNALSYM PSAPI_WORKING_SET_EX_INFORMATION}
   PPSAPI_WORKING_SET_EX_INFORMATION = ^_PSAPI_WORKING_SET_EX_INFORMATION;
-  {$EXTERNALSYM PPSAPI_WORKING_SET_EX_INFORMATION}
 
 
   TQueryWorkingSet = function(hProcess: THandle;
@@ -399,11 +373,8 @@ type
     PagefileUsage: SIZE_T;
     PeakPagefileUsage: SIZE_T;
   end;
-  {$EXTERNALSYM _PROCESS_MEMORY_COUNTERS}
   PROCESS_MEMORY_COUNTERS = _PROCESS_MEMORY_COUNTERS;
-  {$EXTERNALSYM PROCESS_MEMORY_COUNTERS}
   PPROCESS_MEMORY_COUNTERS = ^_PROCESS_MEMORY_COUNTERS;
-  {$EXTERNALSYM PPROCESS_MEMORY_COUNTERS}
 
   // #if (_WIN32_WINNT >= 0x0501)
 
@@ -420,11 +391,8 @@ type
     PeakPagefileUsage: SIZE_T;
     PrivateUsage: SIZE_T;
   end;
-  {$EXTERNALSYM _PROCESS_MEMORY_COUNTERS_EX}
   PROCESS_MEMORY_COUNTERS_EX = _PROCESS_MEMORY_COUNTERS_EX;
-  {$EXTERNALSYM PROCESS_MEMORY_COUNTERS_EX}
   PPROCESS_MEMORY_COUNTERS_EX = ^PROCESS_MEMORY_COUNTERS_EX;
-  {$EXTERNALSYM PPROCESS_MEMORY_COUNTERS_EX}
 
   TGetProcessMemoryInfo = function(Process: THandle;
                                    ppsmemCounters: PPROCESS_MEMORY_COUNTERS;
@@ -434,20 +402,17 @@ type
 
 function GetPerformanceInfo(pPerformanceInformation: PPERFORMANCE_INFORMATION;
                             cb: DWORD): BOOL; stdcall;
-{$EXTERNALSYM GetPerformanceInfo}
 
 
 function EnumProcesses(lpidProcess: LPDWORD;
                        cb: DWORD;
                        var cbNeeded: DWORD): BOOL; stdcall;
-{$EXTERNALSYM EnumProcesses}
 
 // 32 bit os
 function EnumProcessModules(const hProcess: THandle;
                             lphModule: PHMODULE;
                             cb: DWORD;
                             var lpcbNeeded: DWORD): BOOL; stdcall;
-{$EXTERNALSYM EnumProcessModules}
 
 // 64 bit os
 function EnumProcessModulesEx(const hProcess: THandle;
@@ -455,118 +420,96 @@ function EnumProcessModulesEx(const hProcess: THandle;
                               cb: DWORD;
                               var lpcbNeeded: DWORD;
                               dwFilterFlag: DWORD): BOOL; stdcall;
-{$EXTERNALSYM EnumProcessModulesEx}
 
 function GetModuleBaseName(hProcess: THandle;
                            hModule: HMODULE;
   {out} lpBaseName: LPWSTR;
                            nSize: DWORD): DWORD; stdcall;
-{$EXTERNALSYM GetModuleBaseName}
 
 function GetModuleBaseNameA(hProcess: THandle;
                             hModule: HMODULE;
   {out} lpBaseName: LPSTR;
                             nSize: DWORD): DWORD; stdcall;
-{$EXTERNALSYM GetModuleBaseNameA}
 
 function GetModuleBaseNameW(hProcess: THandle;
                             hModule: HMODULE;
   {out} lpBaseName: LPWSTR;
                             nSize: DWORD): DWORD; stdcall;
-{$EXTERNALSYM GetModuleBaseNameW}
 
 function GetModuleFileNameEx(hProcess: THandle;
                              hModule: HMODULE;
   {out} lpFilename: LPWSTR;
                              nSize: DWORD): DWORD; stdcall;
-{$EXTERNALSYM GetModuleFileNameEx}
 
 function GetModuleFileNameExA(hProcess: THandle;
                               hModule: HMODULE;
   {out} lpFilename: LPSTR;
                               nSize: DWORD): DWORD; stdcall;
-{$EXTERNALSYM GetModuleFileNameExA}
 
 function GetModuleFileNameExW(hProcess: THandle;
                               hModule: HMODULE;
   {out} lpFilename: LPWSTR;
                               nSize: DWORD): DWORD; stdcall;
-{$EXTERNALSYM GetModuleFileNameExW}
 
 function GetModuleInformation(hProcess: THandle;
                               hModule: HMODULE;
   {out} lpmodinfo: LPMODULEINFO;
                               cb: DWORD): BOOL; stdcall;
-{$EXTERNALSYM GetModuleInformation}
 
 function EmptyWorkingSet(hProcess: THandle): BOOL; stdcall;
-{$EXTERNALSYM EmptyWorkingSet}
 
 function QueryWorkingSet(hProcess: THandle;
                          pv: Pointer;
                          cb: DWORD): BOOL; stdcall;
-{$EXTERNALSYM QueryWorkingSet}
 
 function InitializeProcessForWsWatch(hProcess: THandle): BOOL; stdcall;
-{$EXTERNALSYM InitializeProcessForWsWatch}
 
 function GetMappedFileName(hProcess: THandle;
                            lpv: Pointer;
   {out} lpFilename: LPWSTR;
                            nSize: DWORD): DWORD; stdcall;
-{$EXTERNALSYM GetMappedFileName}
 
 function GetMappedFileNameA(hProcess: THandle;
                             lpv: Pointer;
   {outz} lpFilename: LPSTR;
                             nSize: DWORD): DWORD; stdcall;
-{$EXTERNALSYM GetMappedFileNameA}
 
 function GetMappedFileNameW(hProcess: THandle;
                             lpv: Pointer;
   {out} lpFilename: LPWSTR;
                             nSize: DWORD): DWORD; stdcall;
-{$EXTERNALSYM GetMappedFileNameW}
 
 function GetDeviceDriverBaseName(ImageBase: Pointer;
   {out} lpBaseName: LPWSTR;
                                  nSize: DWORD): DWORD; stdcall;
-{$EXTERNALSYM GetDeviceDriverBaseName}
 
 function GetDeviceDriverBaseNameA(ImageBase: Pointer;
   {out} lpBaseName: LPSTR;
                                   nSize: DWORD): DWORD; stdcall;
-{$EXTERNALSYM GetDeviceDriverBaseNameA}
 
 function GetDeviceDriverBaseNameW(ImageBase: Pointer;
   {out} lpBaseName: LPWSTR;
                                   nSize: DWORD): DWORD; stdcall;
-{$EXTERNALSYM GetDeviceDriverBaseNameW}
 
 function GetDeviceDriverFileName(ImageBase: Pointer;
   {out} lpFileName: LPWSTR;
                                  nSize: DWORD): DWORD; stdcall;
-{$EXTERNALSYM GetDeviceDriverFileName}
 
 function GetDeviceDriverFileNameA(ImageBase: Pointer;
   {out} lpFileName: LPSTR;
                                   nSize: DWORD): DWORD; stdcall;
-{$EXTERNALSYM GetDeviceDriverFileNameA}
 
 function GetDeviceDriverFileNameW(ImageBase: Pointer;
   {out} lpFileName: LPWSTR;
                                   nSize: DWORD): DWORD; stdcall;
-{$EXTERNALSYM GetDeviceDriverFileNameW}
 
 function EnumDeviceDrivers({out} lpImageBase: PPointer;
                            cb: DWORD;
                            var lpcbNeeded: DWORD): BOOL; stdcall;
-{$EXTERNALSYM EnumDeviceDrivers}
 
 function GetProcessMemoryInfo(Process: THandle;
   {out} ppsmemCounters: PPROCESS_MEMORY_COUNTERS;
                               cb: DWORD): BOOL; stdcall;
-{$EXTERNALSYM GetProcessMemoryInfo}
 
 
 

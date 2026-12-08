@@ -108,7 +108,6 @@ uses
 const
 
   MF_INVALID_PRESENTATION_TIME = $8000000000000000;
-  {$EXTERNALSYM MF_INVALID_PRESENTATION_TIME}
 
 
   ////////////////////////////////////////////////////////////////////////////////
@@ -124,38 +123,32 @@ const
   // Data type:  IUnknown (IMFMediaSourceExtensionNotify)
   // guid: 9063a7c0-42c5-4ffd-a8a8-6fcf9ea3d00c
   MF_MSE_CALLBACK: TGUID = '{9063a7c0-42c5-4ffd-a8a8-6fcf9ea3d00c}';
-  {$EXTERNALSYM MF_MSE_CALLBACK}
 
   // MF_MSE_ACTIVELIST_CALLBACK
   // Data type:  IUnknown (IMFBufferListNotify)
   // guid: 949bda0f-4549-46d5-ad7f-b846e1xab1652
   MF_MSE_ACTIVELIST_CALLBACK: TGUID = '{949bda0f-4549-46d5-ad7f-b846e1ab1652}';
-  {$EXTERNALSYM MF_MSE_ACTIVELIST_CALLBACK}
 
   // MF_MSE_BUFFERLIST_CALLBACK
   // Data type:  IUnknown (IMFBufferListNotify)
   // guid: 42e669b0-d60e-4afb-a85b-d8e5xfe6bdab5
   MF_MSE_BUFFERLIST_CALLBACK: TGUID = '{42e669b0-d60e-4afb-a85b-d8e5fe6bdab5}';
-  {$EXTERNALSYM MF_MSE_BUFFERLIST_CALLBACK}
 
   // MF_MSE_VP9_SUPPORT
   // Data type:  UINT32 (MF_MSE_VP9_SUPPORT)
   // guid:92D78429-D88B-4FF0-8322-803EFA6E9626
   MF_MSE_VP9_SUPPORT: TGUID = '{92D78429-D88B-4FF0-8322-803EFA6E9626}';
-  {$EXTERNALSYM MF_MSE_VP9_SUPPORT}
 
   // MF_MSE_OPUS_SUPPORT
   // Data type:  UINT32 (MF_MSE_OPUS_SUPPORT)
   // guid:4d224cc1-8cc4-48a3-a7a7-e4c16ce6388a
   MF_MSE_OPUS_SUPPORT: TGUID = '{4d224cc1-8cc4-48a3-a7a7-e4c16ce6388a}';
-  {$EXTERNALSYM MF_MSE_OPUS_SUPPORT}
 
   // needKey event handler
   // MF_MEDIA_ENGINE_NEEDKEY_CALLBACK
   // Data type: IUnknown (IMFMediaEngineNeedKeyNotify)
   // 7ea80843-b6e4-432c-8ea4-7848ffe4220e
   MF_MEDIA_ENGINE_NEEDKEY_CALLBACK: TGUID = '{7ea80843-b6e4-432c-8ea4-7848ffe4220e}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_NEEDKEY_CALLBACK}
 
   // MFMediaEngine creation attributes
   //==========================================================
@@ -163,57 +156,47 @@ const
   // MF_MEDIA_ENGINE_CALLBACK
   // Data type: IUnknown (IMFMediaEngineNotify)
   MF_MEDIA_ENGINE_CALLBACK: TGUID = '{c60381b8-83a4-41f8-a3d0-de05076849a9}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_CALLBACK}
 
   // MF_MEDIA_ENGINE_DXGI_MANAGER
   // Data type: IUnknown
   MF_MEDIA_ENGINE_DXGI_MANAGER: TGUID = '{065702da-1094-486d-8617-ee7cc4ee4648}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_DXGI_MANAGER}
 
   // MF_MEDIA_ENGINE_EXTENSION
   // Data type: IUnknown (IMFMediaEngineExtension)
   MF_MEDIA_ENGINE_EXTENSION: TGUID = '{3109fd46-060d-4b62-8dcf-faff811318d2}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_EXTENSION}
 
 
   // MF_MEDIA_ENGINE_PLAYBACK_HWND
   // Data type: UINT64
   MF_MEDIA_ENGINE_PLAYBACK_HWND: TGUID = '{d988879b-67c9-4d92-baa7-6eadd446039d}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_PLAYBACK_HWND}
 
   // MF_MEDIA_ENGINE_OPM_HWND - needed for protected content when there is no PLAYBACK_HWND
   // Data type: UINT64
   // a0be8ee7-0572-4f2c-a801-2a151bd3e726
   MF_MEDIA_ENGINE_OPM_HWND: TGUID = '{a0be8ee7-0572-4f2c-a801-2a151bd3e726}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_OPM_HWND}
 
   // MF_MEDIA_ENGINE_PLAYBACK_VISUAL
   // Data type: IUnknown
   MF_MEDIA_ENGINE_PLAYBACK_VISUAL: TGUID = '{6debd26f-6ab9-4d7e-b0ee-c61a73ffad15}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_PLAYBACK_VISUAL}
 
   // MF_MEDIA_ENGINE_COREWINDOW - needed for app state (and protected content when there is no PLAYBACK_HWND)
   // Data type: IUnknown (ICoreWindow)
   // fccae4dc-0b7f-41c2-9f96-4659948acddc
   MF_MEDIA_ENGINE_COREWINDOW: TGUID = '{fccae4dc-0b7f-41c2-9f96-4659948acddc}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_COREWINDOW}
 
   // MF_MEDIA_ENGINE_VIDEO_OUTPUT_FORMAT
   // Data type: UINT32 (actually a  DXGI_FORMAT type)
   MF_MEDIA_ENGINE_VIDEO_OUTPUT_FORMAT: TGUID = '{5066893c-8cf9-42bc-8b8a-472212e52726}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_VIDEO_OUTPUT_FORMAT}
 
   // MF_MEDIA_ENGINE_CONTENT_PROTECTION_FLAGS
   // Data type:  UINT32 - MF_MEDIA_ENGINE_PROTECTION_FLAGS
   // guid:e0350223-5aaf-4d76-a7c3-06de70894db4
   MF_MEDIA_ENGINE_CONTENT_PROTECTION_FLAGS: TGUID = '{e0350223-5aaf-4d76-a7c3-06de70894db4}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_CONTENT_PROTECTION_FLAGS}
 
   // MF_MEDIA_ENGINE_CONTENT_PROTECTION_MANAGER
   // Data type:  IUnknown (IMFContentProtectionManager)
   // guid:fdd6dfaa-bd85-4af3-9e0f-a01d539d876a
   MF_MEDIA_ENGINE_CONTENT_PROTECTION_MANAGER: TGUID = '{fdd6dfaa-bd85-4af3-9e0f-a01d539d876a}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_CONTENT_PROTECTION_MANAGER}
 
   // MF_MEDIA_ENGINE_AUDIO_ENDPOINT_ROLE
   // Data type:  UINT32
@@ -222,7 +205,6 @@ const
   // Note: Sets the default audio device endpoint role, can be changed later
   //       by calling IMFMediaEngineEx.SetAudioEndpointRole.
   MF_MEDIA_ENGINE_AUDIO_ENDPOINT_ROLE: TGUID = '{d2cb93d1-116a-44f2-9385-f7d0fda2fb46}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_AUDIO_ENDPOINT_ROLE}
 
   // MF_MEDIA_ENGINE_AUDIO_CATEGORY
   // Data type:  UINT32
@@ -230,13 +212,11 @@ const
   // Note: Sets the default audio category, can be changed later
   //       by calling IMFMediaEngineEx.SetAudioStreamCategory.
   MF_MEDIA_ENGINE_AUDIO_CATEGORY: TGUID = '{c8d4c51d-350e-41f2-ba46-faebbb0857f6}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_AUDIO_CATEGORY}
 
   // MF_MEDIA_ENGINE_STREAM_CONTAINS_ALPHA_CHANNEL
   // Data type:  VT_BOOL
   // guid:5cbfaf44-d2b2-4cfb-80a7-d429c74c789d
   MF_MEDIA_ENGINE_STREAM_CONTAINS_ALPHA_CHANNEL: TGUID = '{5cbfaf44-d2b2-4cfb-80a7-d429c74c789d}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_STREAM_CONTAINS_ALPHA_CHANNEL}
 
   // MF_MEDIA_ENGINE_BROWSER_COMPATIBILITY_MODE
   // Data type:  GUID
@@ -245,25 +225,21 @@ const
   //       when defining new modes, ensure that Data1 is greater than previous modes,
   //       while leaving space for future modes to be defined
   MF_MEDIA_ENGINE_BROWSER_COMPATIBILITY_MODE: TGUID = '{4e0212e2-e18f-41e1-95e5-c0e7e9235bc3}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_BROWSER_COMPATIBILITY_MODE}
 
   // MF_MEDIA_ENGINE_BROWSER_COMPATIBILITY_MODE_IE9
   // guid:052c2d39-40c0-4188-ab86-f828273b7522
   // Note: set as the value for MF_MEDIA_ENGINE_BROWSER_COMPATIBILITY_MODE
   MF_MEDIA_ENGINE_BROWSER_COMPATIBILITY_MODE_IE9: TGUID = '{052c2d39-40c0-4188-ab86-f828273b7522}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_BROWSER_COMPATIBILITY_MODE_IE9}
 
   // MF_MEDIA_ENGINE_BROWSER_COMPATIBILITY_MODE_IE10
   // guid:11a47afd-6589-4124-b312-6158ec517fc3
   // Note: set as the value for MF_MEDIA_ENGINE_BROWSER_COMPATIBILITY_MODE
   MF_MEDIA_ENGINE_BROWSER_COMPATIBILITY_MODE_IE10: TGUID = '{11a47afd-6589-4124-b312-6158ec517fc3}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_BROWSER_COMPATIBILITY_MODE_IE10}
 
   // MF_MEDIA_ENGINE_BROWSER_COMPATIBILITY_MODE_IE11
   // guid:1cf1315f-ce3f-4035-9391-16142f775189
   // Note: set as the value for MF_MEDIA_ENGINE_BROWSER_COMPATIBILITY_MODE
   MF_MEDIA_ENGINE_BROWSER_COMPATIBILITY_MODE_IE11: TGUID = '{1cf1315f-ce3f-4035-9391-16142f775189}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_BROWSER_COMPATIBILITY_MODE_IE11}
 
   // #if (WINVER >= _WIN32_WINNT_WINTHRESHOLD)  (Win 8)
 
@@ -271,7 +247,6 @@ const
   // guid:a6f3e465-3aca-442c-a3f0-ad6ddad839ae
   // Note: set as the value for MF_MEDIA_ENGINE_BROWSER_COMPATIBILITY_MODE
   MF_MEDIA_ENGINE_BROWSER_COMPATIBILITY_MODE_IE_EDGE: TGUID = '{a6f3e465-3aca-442c-a3f0-ad6ddad839ae}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_BROWSER_COMPATIBILITY_MODE_IE_EDGE}
 
   // MF_MEDIA_ENGINE_COMPATIBILITY_MODE
   // Data type:  GUID
@@ -280,36 +255,30 @@ const
   //       when defining new modes, ensure that Data1 is greater than previous modes,
   //       while leaving space for future modes to be defined
   MF_MEDIA_ENGINE_COMPATIBILITY_MODE: TGUID = '{3ef26ad4-dc54-45de-b9af-76c8c66bfa8e}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_COMPATIBILITY_MODE}
 
   // MF_MEDIA_ENGINE_COMPATIBILITY_MODE_WWA_EDGE
   // guid:15b29098-9f01-4e4d-b65a-c06c-6c89da2a
   // Note: set as the value for MF_MEDIA_ENGINE_COMPATIBILITY_MODE
   MF_MEDIA_ENGINE_COMPATIBILITY_MODE_WWA_EDGE: TGUID = '{15b29098-9f01-4e4d-b65a-c06c6c89da2a}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_COMPATIBILITY_MODE_WWA_EDGE}
 
   // MF_MEDIA_ENGINE_COMPATIBILITY_MODE_WIN10
   // guid:5b25e089-6ca7-4139-a2cb-fcaa-b39552a3
   // Note: set as the value for MF_MEDIA_ENGINE_COMPATIBILITY_MODE
   MF_MEDIA_ENGINE_COMPATIBILITY_MODE_WIN10: TGUID = '{5b25e089-6ca7-4139-a2cb-fcaab39552a3}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_COMPATIBILITY_MODE_WIN10}
 
   // #endif // (WINVER >= _WIN32_WINNT_WINTHRESHOLD)
 
   // MF_MEDIA_ENGINE_SOURCE_RESOLVER_CONFIG_STORE
   // Data type: IUnknown
   MF_MEDIA_ENGINE_SOURCE_RESOLVER_CONFIG_STORE: TGUID = '{0ac0c497-b3c4-48c9-9cde-bb8ca2442ca3}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_SOURCE_RESOLVER_CONFIG_STORE}
 
   // MF_MEDIA_ENGINE_TRACK_ID
   // Data type: UINT32
   MF_MEDIA_ENGINE_TRACK_ID: TGUID = '{65bea312-4043-4815-8eab-44dce2ef8f2a}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_TRACK_ID}
 
   // MF_MEDIA_ENGINE_TELEMETRY_APPLICATION_ID
   // Data type: GUID
   MF_MEDIA_ENGINE_TELEMETRY_APPLICATION_ID: TGUID = '{1e7b273b-a7e4-402a-8f51-c48e88a2cabc}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_TELEMETRY_APPLICATION_ID}
 
 
   /////////////////////////////////////////////////////////////////////////////
@@ -318,7 +287,6 @@ const
   // CLSID for creating the Media Engine class factory.
   // {B44392DA-499B-446b-A4CB-005FEAD0E6D5}
   CLSID_MFMediaEngineClassFactory: TGUID = '{B44392DA-499B-446b-A4CB-005FEAD0E6D5}';
-  {$EXTERNALSYM CLSID_MFMediaEngineClassFactory}
 
 
   // MF_MEDIA_ENGINE_TIMEDTEXT
@@ -328,7 +296,6 @@ const
   // Media Engine using IMFGetService interface and passing MF_MEDIA_ENGINE_TIMEDTEXT
   // as a service id.
   MF_MEDIA_ENGINE_TIMEDTEXT: TGUID = '{805EA411-92E0-4E59-9B6E-5C7D7915E64F}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_TIMEDTEXT}
 
   //#if (WINVER >= _WIN32_WINNT_WINTHRESHOLD) (Win 8)
 
@@ -337,7 +304,6 @@ const
   // MF_MEDIA_ENGINE_CONTINUE_ON_CODEC_ERROR
   // Data type: UINT32
   MF_MEDIA_ENGINE_CONTINUE_ON_CODEC_ERROR: TGUID = '{dbcdb7f9-48e4-4295-b70d-d518234eeb38}';
-  {$EXTERNALSYM MF_MEDIA_ENGINE_CONTINUE_ON_CODEC_ERROR}
 
   //#endif (WINVER >= _WIN32_WINNT_WINTHRESHOLD) (Win 8)
 
@@ -354,7 +320,6 @@ const
          $df,
          $38));
     pid: PID_FIRST_USABLE + 1);
-  {$EXTERNALSYM MF_EME_INITDATATYPES}
 
   MF_EME_DISTINCTIVEID: PROPERTYKEY = (fmtid: (D1: $7dc9c4a5; D2: $12be; D3: $497e;
     D4: ($8b,
@@ -366,7 +331,6 @@ const
          $58,
          $45));
     pid: PID_FIRST_USABLE + 2);
-  {$EXTERNALSYM MF_EME_DISTINCTIVEID}
 
   MF_EME_PERSISTEDSTATE: PROPERTYKEY = (fmtid: (D1: $5d4df6ae; D2: $9af1; D3: $4e3d;
     D4: ($95,
@@ -378,7 +342,6 @@ const
          $ed,
          $f0));
     pid: PID_FIRST_USABLE + 3);
-  {$EXTERNALSYM MF_EME_PERSISTEDSTATE}
 
   MF_EME_AUDIOCAPABILITIES: PROPERTYKEY = (fmtid: (D1: $980fbb84; D2: $297d; D3: $4ea7;
     D4: ($89,
@@ -390,7 +353,6 @@ const
          $28,
          $81));
     pid: PID_FIRST_USABLE + 4);
-  {$EXTERNALSYM MF_EME_AUDIOCAPABILITIES}
 
   MF_EME_VIDEOCAPABILITIES: PROPERTYKEY = (fmtid: (D1: $b172f83d; D2: $30dd; D3: $4c10;
     D4: ($80,
@@ -402,7 +364,6 @@ const
          $3b,
          $db));
     pid: PID_FIRST_USABLE + 5);
-  {$EXTERNALSYM MF_EME_VIDEOCAPABILITIES}
 
   MF_EME_LABEL: PROPERTYKEY = (fmtid: (D1: $9eae270e; D2: $b2d7; D3: $4817;
     D4: ($b8,
@@ -414,7 +375,6 @@ const
          $ef,
          $4e));
     pid: PID_FIRST_USABLE + 6);
-  {$EXTERNALSYM MF_EME_LABEL}
 
   MF_EME_SESSIONTYPES: PROPERTYKEY = (fmtid: (D1: $7623384f; D2: $00f5; D3: $4376;
     D4: ($86,
@@ -426,7 +386,6 @@ const
          $0e,
          $d5));
     pid: PID_FIRST_USABLE + 7);
-  {$EXTERNALSYM MF_EME_SESSIONTYPES}
 
   // Attributes for Audio/Video Capabilities
   MF_EME_ROBUSTNESS: PROPERTYKEY = (fmtid: (D1: $9d3d2b9e; D2: $7023; D3: $4944;
@@ -439,7 +398,6 @@ const
          $69,
          $90));
     pid: PID_FIRST_USABLE + 1);
-  {$EXTERNALSYM MF_EME_ROBUSTNESS}
 
   MF_EME_CONTENTTYPE: PROPERTYKEY = (fmtid: (D1: $289fb1fc; D2: $d9c4; D3: $4cc7;
     D4: ($b2,
@@ -451,7 +409,6 @@ const
          $28,
          $3a));
     pid: PID_FIRST_USABLE + 2);
-  {$EXTERNALSYM MF_EME_CONTENTTYPE}
 
   // Attributes to pass to CreateMediaKeys
   MF_EME_CDM_INPRIVATESTOREPATH: PROPERTYKEY = (fmtid: (D1: $ec305fd9; D2: $039f; D3: $4ac8;
@@ -464,7 +421,6 @@ const
          $6a,
          $90));
     pid: PID_FIRST_USABLE + 1);
-  {$EXTERNALSYM MF_EME_CDM_INPRIVATESTOREPATH}
 
   MF_EME_CDM_STOREPATH: PROPERTYKEY = (fmtid: (D1: $f795841e; D2: $99f9; D3: $44d7;
     D4: ($af,
@@ -476,7 +432,6 @@ const
          $94,
          $ab));
     pid: PID_FIRST_USABLE + 2);
-  {$EXTERNALSYM MF_EME_CDM_STOREPATH}
 
 
 type
@@ -494,55 +449,36 @@ type
                          MF_MEDIA_ENGINE_ERR_SRC_NOT_SUPPORTED = 4,
                          MF_MEDIA_ENGINE_ERR_ENCRYPTED = 5
     );
-  {$EXTERNALSYM MF_MEDIA_ENGINE_ERR}
 
 type
   PMfMediaEngineFrameProtectionFlags = ^MfMediaEngineFrameProtectionFlags;
   MF_MEDIA_ENGINE_FRAME_PROTECTION_FLAGS = DWord;
-  {$EXTERNALSYM MF_MEDIA_ENGINE_FRAME_PROTECTION_FLAGS}
   MfMediaEngineFrameProtectionFlags = MF_MEDIA_ENGINE_FRAME_PROTECTION_FLAGS;
-  {$EXTERNALSYM MfMediaEngineFrameProtectionFlags}
 const
   MF_MEDIA_ENGINE_FRAME_PROTECTION_FLAG_PROTECTED = MF_MEDIA_ENGINE_FRAME_PROTECTION_FLAGS($01);
-  {$EXTERNALSYM MF_MEDIA_ENGINE_FRAME_PROTECTION_FLAG_PROTECTED}
   MF_MEDIA_ENGINE_FRAME_PROTECTION_FLAG_REQUIRES_SURFACE_PROTECTION = MF_MEDIA_ENGINE_FRAME_PROTECTION_FLAGS($02);
-  {$EXTERNALSYM MF_MEDIA_ENGINE_FRAME_PROTECTION_FLAG_REQUIRES_SURFACE_PROTECTION}
   MF_MEDIA_ENGINE_FRAME_PROTECTION_FLAG_REQUIRES_ANTI_SCREEN_SCRAPE_PROTECTION = MF_MEDIA_ENGINE_FRAME_PROTECTION_FLAGS($04);
-  {$EXTERNALSYM MF_MEDIA_ENGINE_FRAME_PROTECTION_FLAG_REQUIRES_ANTI_SCREEN_SCRAPE_PROTECTION}
 
 type
   PMfMediaEngineCreateflags = ^MfMediaEngineCreateflags;
   MF_MEDIA_ENGINE_CREATEFLAGS = DWord;
-  {$EXTERNALSYM MF_MEDIA_ENGINE_CREATEFLAGS}
   MfMediaEngineCreateflags = MF_MEDIA_ENGINE_CREATEFLAGS;
-  {$EXTERNALSYM MfMediaEngineCreateflags}
 const
   MF_MEDIA_ENGINE_AUDIOONLY = MF_MEDIA_ENGINE_CREATEFLAGS($1);
-  {$EXTERNALSYM MF_MEDIA_ENGINE_AUDIOONLY}
   MF_MEDIA_ENGINE_WAITFORSTABLE_STATE = MF_MEDIA_ENGINE_CREATEFLAGS($2);
-  {$EXTERNALSYM MF_MEDIA_ENGINE_WAITFORSTABLE_STATE}
   MF_MEDIA_ENGINE_FORCEMUTE = MF_MEDIA_ENGINE_CREATEFLAGS($4);
-  {$EXTERNALSYM MF_MEDIA_ENGINE_FORCEMUTE}
   MF_MEDIA_ENGINE_REAL_TIME_MODE = MF_MEDIA_ENGINE_CREATEFLAGS($8);  // sets the default real time mode, can be changed later by calling IMFMediaEngineEx::SetRealTimeMode
-  {$EXTERNALSYM MF_MEDIA_ENGINE_REAL_TIME_MODE}
   MF_MEDIA_ENGINE_DISABLE_LOCAL_PLUGINS = MF_MEDIA_ENGINE_CREATEFLAGS($10);
-  {$EXTERNALSYM MF_MEDIA_ENGINE_DISABLE_LOCAL_PLUGINS}
   MF_MEDIA_ENGINE_CREATEFLAGS_MASK = MF_MEDIA_ENGINE_CREATEFLAGS($1F); // Reserved, do not use.
-  {$EXTERNALSYM MF_MEDIA_ENGINE_CREATEFLAGS_MASK}
 
 type
   PMfMediaEngineProtectionFlags = ^MfMediaEngineProtectionFlags;
   MF_MEDIA_ENGINE_PROTECTION_FLAGS = UINT32;
-  {$EXTERNALSYM MF_MEDIA_ENGINE_PROTECTION_FLAGS}
   MfMediaEngineProtectionFlags = MF_MEDIA_ENGINE_PROTECTION_FLAGS;
-  {$EXTERNALSYM MfMediaEngineProtectionFlags}
 const
   MF_MEDIA_ENGINE_ENABLE_PROTECTED_CONTENT = MF_MEDIA_ENGINE_PROTECTION_FLAGS(1);
-  {$EXTERNALSYM MF_MEDIA_ENGINE_ENABLE_PROTECTED_CONTENT}
   MF_MEDIA_ENGINE_USE_PMP_FOR_ALL_CONTENT = MF_MEDIA_ENGINE_PROTECTION_FLAGS(2);
-  {$EXTERNALSYM MF_MEDIA_ENGINE_USE_PMP_FOR_ALL_CONTENT}
   MF_MEDIA_ENGINE_USE_UNPROTECTED_PMP = MF_MEDIA_ENGINE_PROTECTION_FLAGS(4);
-  {$EXTERNALSYM MF_MEDIA_ENGINE_USE_UNPROTECTED_PMP}
 
 
 type
@@ -570,8 +506,6 @@ type
   //  Synopsis:   Media engine error information
   //  See http://dev.w3.org/html5/spec/video.html#mediaerror for details
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaError);'}
-  {$EXTERNALSYM IMFMediaError}
   IMFMediaError = interface(IUnknown)
     ['{FC0E10D2-AB2A-4501-A951-06BB1075184C}']
 
@@ -586,7 +520,6 @@ type
   end;
   // IMFMediaError
   IID_IMFMediaError = IMFMediaError;
-  {$EXTERNALSYM IID_IMFMediaError}
 
 
   //+-----------------------------------------------------------------------------
@@ -594,8 +527,6 @@ type
   //  Synopsis:   IMFMediaTimeRange represents a list of ranges (periods) of time
   //  See http://dev.w3.org/html5/spec/video.html#timeranges for details
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaTimeRange);'}
-  {$EXTERNALSYM IMFMediaTimeRange}
   IMFMediaTimeRange = interface(IUnknown)
     ['{DB71A2FC-078A-414E-9DF9-8C2531B0AA6C}']
 
@@ -617,7 +548,6 @@ type
   end;
 
   IID_IMFMediaTimeRange = IMFMediaTimeRange;
-  {$EXTERNALSYM IID_IMFMediaTimeRange}
 
 
   //+-----------------------------------------------------------------------------
@@ -674,9 +604,7 @@ type
                            MF_MEDIA_ENGINE_EVENT_SUPPORTEDRATES_CHANGED = 1015,
                            MF_MEDIA_ENGINE_EVENT_AUDIOENDPOINTCHANGE = 1016
     );
-  {$EXTERNALSYM MF_MEDIA_ENGINE_EVENT}
   MfMediaEngineEvent = MF_MEDIA_ENGINE_EVENT;
-  {$EXTERNALSYM MfMediaEngineEvent}
 
 
 
@@ -685,8 +613,6 @@ type
   //  Synopsis:   IMFMediaEngineNotify fires events
   //  This interface is implemented by the component using IMFMediaEngine
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngineNotify);'}
-  {$EXTERNALSYM IMFMediaEngineNotify}
   IMFMediaEngineNotify = interface(IUnknown)
     ['{FEE7C112-E776-42B5-9BBF-0048524E2BD5}']
 
@@ -697,7 +623,6 @@ type
   end;
   // IMFMediaEngineNotify
   IID_IMFMediaEngineNotify = IMFMediaEngineNotify;
-  {$EXTERNALSYM IID_IMFMediaEngineNotify}
 
 
   //+-----------------------------------------------------------------------------
@@ -705,8 +630,6 @@ type
   //  Synopsis:   IMFMediaEngineSrcElements represents a list of <source> elements
   //  See http://dev.w3.org/html5/spec/video.html#the-source-element for details
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngineSrcElements);'}
-  {$EXTERNALSYM IMFMediaEngineSrcElements}
   IMFMediaEngineSrcElements = interface(IUnknown)
     ['{7A5E5354-B114-4C72-B991-3131D75032EA}']
 
@@ -730,7 +653,6 @@ type
   end;
   // IMFMediaEngineSrcElements
   IID_IMFMediaEngineSrcElements = IMFMediaEngineSrcElements;
-  {$EXTERNALSYM IID_IMFMediaEngineSrcElements}
 
 
   //+-----------------------------------------------------------------------------
@@ -744,9 +666,7 @@ type
                              MF_MEDIA_ENGINE_NETWORK_LOADING = 2,
                              MF_MEDIA_ENGINE_NETWORK_NO_SOURCE = 3
     );
-  {$EXTERNALSYM MF_MEDIA_ENGINE_NETWORK}
   MfMediaEngineNetwork = MF_MEDIA_ENGINE_NETWORK;
-  {$EXTERNALSYM MfMediaEngineNetwork}
 
 
   //+-----------------------------------------------------------------------------
@@ -762,7 +682,6 @@ type
                            MF_MEDIA_ENGINE_READY_HAVE_ENOUGH_DATA = 4
     );
   MfMediaEngineReady = MF_MEDIA_ENGINE_READY;
-  {$EXTERNALSYM MfMediaEngineReady}
 
   //+-----------------------------------------------------------------------------
   //  Enumeration:  MF_MEDIA_ENGINE_CANPLAY
@@ -775,9 +694,7 @@ type
                              MF_MEDIA_ENGINE_CANPLAY_MAYBE = 1,
                              MF_MEDIA_ENGINE_CANPLAY_PROBABLY = 2
     );
-  {$EXTERNALSYM MF_MEDIA_ENGINE_CANPLAY}
   MfMediaEngineCanplay = MF_MEDIA_ENGINE_CANPLAY;
-  {$EXTERNALSYM MfMediaEngineCanplay}
 
 
   //+-----------------------------------------------------------------------------
@@ -786,14 +703,12 @@ type
   //  See http://dev.w3.org/html5/spec/video.html#attr-media-preload for details
   //------------------------------------------------------------------------------
   PMfMediaEnginePreload = ^MfMediaEnginePreload;
-  {$EXTERNALSYM MF_MEDIA_ENGINE_PRELOAD}
   MF_MEDIA_ENGINE_PRELOAD = (MF_MEDIA_ENGINE_PRELOAD_MISSING = 0,
                              MF_MEDIA_ENGINE_PRELOAD_EMPTY = 1,
                              MF_MEDIA_ENGINE_PRELOAD_NONE = 2,
                              MF_MEDIA_ENGINE_PRELOAD_METADATA = 3,
                              MF_MEDIA_ENGINE_PRELOAD_AUTOMATIC = 4
     );
-  {$EXTERNALSYM MfMediaEnginePreload}
   MfMediaEnginePreload = MF_MEDIA_ENGINE_PRELOAD;
 
   // Also declared in EVR.
@@ -819,8 +734,6 @@ type
   //              HTML5 <audio> and <video> elements.
   //  See https://dev.w3.org/html5/spec/video.html#video for details
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngine);'}
-  {$EXTERNALSYM IMFMediaEngine}
   IMFMediaEngine = interface(IUnknown)
     ['{98A1B0BB-03EB-4935-AE7C-93C1FA0E1C93}']
 
@@ -949,7 +862,6 @@ type
   end;
   // IMFMediaEngine
   IID_IMFMediaEngine = IMFMediaEngine;
-  {$EXTERNALSYM IID_IMFMediaEngine}
 
 
   PMfMediaEngineS3dPackingMode = ^MfMediaEngineS3dPackingMode;
@@ -957,9 +869,7 @@ type
                                       MF_MEDIA_ENGINE_S3D_PACKING_MODE_SIDE_BY_SIDE = 1,
                                       MF_MEDIA_ENGINE_S3D_PACKING_MODE_TOP_BOTTOM = 2
     );
-  {$EXTERNALSYM MF_MEDIA_ENGINE_S3D_PACKING_MODE}
   MfMediaEngineS3dPackingMode = MF_MEDIA_ENGINE_S3D_PACKING_MODE;
-  {$EXTERNALSYM MfMediaEngineS3dPackingMode}
 
 
   PMfMediaEngineStatistic = ^MfMediaEngineStatistic;
@@ -972,18 +882,14 @@ type
                                MF_MEDIA_ENGINE_STATISTIC_FRAMES_CORRUPTED = 6,
                                MF_MEDIA_ENGINE_STATISTIC_TOTAL_FRAME_DELAY = 7
     );
-  {$EXTERNALSYM MF_MEDIA_ENGINE_STATISTIC}
   MfMediaEngineStatistic = MF_MEDIA_ENGINE_STATISTIC;
-  {$EXTERNALSYM MfMediaEngineStatistic}
 
 
   PMfMediaEngineSeekMode = ^MfMediaEngineSeekMode;
   MF_MEDIA_ENGINE_SEEK_MODE = (MF_MEDIA_ENGINE_SEEK_MODE_NORMAL = 0,
                                MF_MEDIA_ENGINE_SEEK_MODE_APPROXIMATE = 1
     );
-  {$EXTERNALSYM MF_MEDIA_ENGINE_SEEK_MODE}
   MfMediaEngineSeekMode = MF_MEDIA_ENGINE_SEEK_MODE;
-  {$EXTERNALSYM MfMediaEngineSeekMode}
 
 
 
@@ -992,8 +898,6 @@ type
   //  Synopsis:   IMFMediaEngineEx extends the media engine beyond the basic
   //              specification of the HTML5 <audio> and <video> elements.
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngineEx);'}
-  {$EXTERNALSYM IMFMediaEngineEx}
   IMFMediaEngineEx = interface(IMFMediaEngine)
     ['{83015EAD-B1E6-40D0-A98A-37145FFE1AD1}']
     function SetSourceFromByteStream(pByteStream: IMFByteStream;
@@ -1115,7 +1019,6 @@ type
   end;
   // IMFMediaEngineEx
   IID_IMFMediaEngineEx = IMFMediaEngineEx;
-  {$EXTERNALSYM IID_IMFMediaEngineEx}
 
 
 
@@ -1126,8 +1029,6 @@ type
   //  Synopsis:   IMFMediaEngineAudioEndpointId extends the media engine for audio endpoint Ids
   //
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngineAudioEndpointId);'}
-  {$EXTERNALSYM IMFMediaEngineAudioEndpointId}
   IMFMediaEngineAudioEndpointId = interface(IUnknown)
     ['{7A3BAC98-0E76-49FB-8C20-8A86FD98EAF2}']
 
@@ -1138,12 +1039,9 @@ type
   end;
 
   IID_IMFMediaEngineAudioEndpointId = IMFMediaEngineAudioEndpointId;
-  {$EXTERNALSYM IID_IMFMediaEngineAudioEndpointId}
 
   { 10.0.28000.0  }
   // Applies or clears an effect on the Media Engine video renderer.
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngineVideoRendererEffect);'}
-  {$EXTERNALSYM IMFMediaEngineVideoRendererEffect}
   IMFMediaEngineVideoRendererEffect = interface(IUnknown)
     ['{6BDF1188-6EC8-44FF-8CCC-BFCA0D12AFA3}']
     function SetEffect(pEffect: IUnknown): HResult; stdcall;
@@ -1151,16 +1049,13 @@ type
   end;
 
   IID_IMFMediaEngineVideoRendererEffect = IMFMediaEngineVideoRendererEffect;
-  {$EXTERNALSYM IID_IMFMediaEngineVideoRendererEffect}
 
 
   PMfMediaEngineExtensionType = ^MfMediaEngineExtensionType;
   MF_MEDIA_ENGINE_EXTENSION_TYPE = (MF_MEDIA_ENGINE_EXTENSION_TYPE_MEDIASOURCE = 0,
                                     MF_MEDIA_ENGINE_EXTENSION_TYPE_BYTESTREAM = 1
     );
-  {$EXTERNALSYM MF_MEDIA_ENGINE_EXTENSION_TYPE}
   MfMediaEngineExtensionType = MF_MEDIA_ENGINE_EXTENSION_TYPE;
-  {$EXTERNALSYM MfMediaEngineExtensionType}
 
 
 
@@ -1171,8 +1066,6 @@ type
   //              supported by the Media Engine by providing the Media Engine
   //              with a mechanism to load custom MF Media Sources.
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngineExtension);'}
-  {$EXTERNALSYM IMFMediaEngineExtension}
   IMFMediaEngineExtension = interface(IUnknown)
     ['{2F69D622-20B5-41E9-AFDF-89CED1DDA04E}']
     function CanPlayType(AudioOnly: BOOL;
@@ -1194,7 +1087,6 @@ type
   end;
   // IMFMediaEngineExtension
   IID_IMFMediaEngineExtension = IMFMediaEngineExtension;
-  {$EXTERNALSYM IID_IMFMediaEngineExtension}
 
   //+-----------------------------------------------------------------------------
   //  Interface:  IMFMediaEngineProtectedContent
@@ -1202,8 +1094,6 @@ type
   //              supported by the Media Engine by providing the Media Engine
   //              with a mechanism to load custom MF Media Sources.
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngineProtectedContent);'}
-  {$EXTERNALSYM IMFMediaEngineProtectedContent}
   IMFMediaEngineProtectedContent = interface(IUnknown)
     ['{9F8021E8-9C8C-487E-BB5C-79AA4779938C}']
 
@@ -1235,7 +1125,6 @@ type
   end;
   // IMFMediaEngineProtectedContent
   IID_IMFMediaEngineProtectedContent = IMFMediaEngineProtectedContent;
-  {$EXTERNALSYM IID_IMFMediaEngineProtectedContent}
 
 
   //+-----------------------------------------------------------------------------
@@ -1246,8 +1135,6 @@ type
   //              to obtain uncompressed audio data (i.e. audio "frame server")
   //
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IAudioSourceProvider);'}
-  {$EXTERNALSYM IAudioSourceProvider}
   IAudioSourceProvider = interface(IUnknown)
     ['{EBBAF249-AFC2-4582-91C6-B60DF2E84954}']
 
@@ -1258,7 +1145,6 @@ type
   end;
   // IAudioSourceProvider
   IID_IAudioSourceProvider = IAudioSourceProvider;
-  {$EXTERNALSYM IID_IAudioSourceProvider}
 
 
   //+-----------------------------------------------------------------------------
@@ -1273,14 +1159,12 @@ type
                              MF_MSE_VP9_SUPPORT_ON = 1,
                              MF_MSE_VP9_SUPPORT_OFF = 2
     );
-  {$EXTERNALSYM MF_MSE_VP9_SUPPORT_TYPE}
 
 
   PMF_MSE_OPUS_SUPPORT_TYPE = ^MF_MSE_OPUS_SUPPORT_TYPE;
   MF_MSE_OPUS_SUPPORT_TYPE = (MF_MSE_OPUS_SUPPORT_ON = 0,
                               MF_MSE_OPUS_SUPPORT_OFF = 1
     );
-  {$EXTERNALSYM MF_MSE_OPUS_SUPPORT_TYPE}
 
   //+-----------------------------------------------------------------------------
   //
@@ -1290,8 +1174,6 @@ type
   //              latest W3C specifications.
   //
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngineWebSupport);'}
-  {$EXTERNALSYM IMFMediaEngineWebSupport}
   IMFMediaEngineWebSupport = interface(IUnknown)
     ['{BA2743A1-07E0-48EF-84B6-9A2ED023CA6C}']
 
@@ -1305,7 +1187,6 @@ type
   end;
   // IMFMediaEngineWebSupport
   IID_IMFMediaEngineWebSupport = IMFMediaEngineWebSupport;
-  {$EXTERNALSYM IID_IMFMediaEngineWebSupport}
 
 
   //+-----------------------------------------------------------------------------
@@ -1314,8 +1195,6 @@ type
   //  Synopsis:   callback interfaces used to notify MSE clients about important
   //              events within the MSE.
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaSourceExtensionNotify);'}
-  {$EXTERNALSYM IMFMediaSourceExtensionNotify}
   IMFMediaSourceExtensionNotify = interface(IUnknown)
     ['{A7901327-05DD-4469-A7B7-0E01979E361D}']
 
@@ -1328,7 +1207,6 @@ type
   end;
   // IMFMediaSourceExtensionNotify
   IID_IMFMediaSourceExtensionNotify = IMFMediaSourceExtensionNotify;
-  {$EXTERNALSYM IID_IMFMediaSourceExtensionNotify}
 
 
 
@@ -1337,8 +1215,6 @@ type
   //  Synopsis:   callback interfaces used to notify MSE buffer list clients
   //              about important events associated with the buffer list.
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFBufferListNotify);'}
-  {$EXTERNALSYM IMFBufferListNotify}
   IMFBufferListNotify = interface(IUnknown)
     ['{24CD47F7-81D8-4785-ADB2-AF697A963CD2}']
 
@@ -1349,7 +1225,6 @@ type
   end;
   // IMFBufferListNotify
   IID_IMFBufferListNotify = IMFBufferListNotify;
-  {$EXTERNALSYM IID_IMFBufferListNotify}
 
 
 
@@ -1358,8 +1233,6 @@ type
   //  Synopsis:   callback interfaces used to notify MSE buffer list clients
   //              about important events associated with the buffer list.
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFSourceBufferNotify);'}
-  {$EXTERNALSYM IMFSourceBufferNotify}
   IMFSourceBufferNotify = interface(IUnknown)
     ['{87E47623-2CEB-45D6-9B88-D8520C4DCBBC}']
 
@@ -1376,15 +1249,12 @@ type
   end;
   // IMFSourceBufferNotify
   IID_IMFSourceBufferNotify = IMFSourceBufferNotify;
-  {$EXTERNALSYM IID_IMFSourceBufferNotify}
 
 
   //+-----------------------------------------------------------------------------
   //  Interface:  IMFSourceBuffer
   //  Synopsis:   interface to a Source Buffer
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFSourceBuffer);'}
-  {$EXTERNALSYM IMFSourceBuffer}
   IMFSourceBuffer = interface(IUnknown)
     ['{E2CD3A4B-AF25-4D3D-9110-DA0E6F8EE877}']
 
@@ -1418,7 +1288,6 @@ type
   end;
   // IMFSourceBuffer
   IID_IMFSourceBuffer = IMFSourceBuffer;
-  {$EXTERNALSYM IID_IMFSourceBuffer}
 
 
   // #if (WINVER >= _WIN32_WINNT_WINTHRESHOLD   (Win 8)
@@ -1427,7 +1296,6 @@ type
   MF_MSE_APPEND_MODE = (MF_MSE_APPEND_MODE_SEGMENTS = 0,
                         MF_MSE_APPEND_MODE_SEQUENCE = 1
     );
-  {$EXTERNALSYM MF_MSE_APPEND_MODE}
 
 
   //+-----------------------------------------------------------------------------
@@ -1437,8 +1305,6 @@ type
   //  Synopsis:   controls the Source Buffer's AppendMode attribute
   //
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFSourceBufferAppendMode);'}
-  {$EXTERNALSYM IMFSourceBufferAppendMode}
   IMFSourceBufferAppendMode = interface(IUnknown)
     ['{19666FB4-BABE-4C55-BC03-0A074DA37E2A}']
 
@@ -1449,7 +1315,6 @@ type
   end;
 
   IID_IMFSourceBufferAppendMode = IMFSourceBufferAppendMode;
-  {$EXTERNALSYM IID_IMFSourceBufferAppendMode}
 
 
   //+-----------------------------------------------------------------------------
@@ -1459,8 +1324,6 @@ type
   //                  onAddSourceBuffer
   //                  onRemoveSourceBuffer
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFSourceBufferList);'}
-  {$EXTERNALSYM IMFSourceBufferList}
   IMFSourceBufferList = interface(IUnknown)
     ['{249981F8-8325-41F3-B80C-3B9E3AAD0CBE}']
 
@@ -1471,7 +1334,6 @@ type
   end;
   // IMFSourceBufferList
   IID_IMFSourceBufferList = IMFSourceBufferList;
-  {$EXTERNALSYM IID_IMFSourceBufferList}
 
 
 
@@ -1484,9 +1346,7 @@ type
                   MF_MSE_READY_OPEN = 2,
                   MF_MSE_READY_ENDED = 3
     );
-  {$EXTERNALSYM MF_MSE_READY}
   MfMseReady = MF_MSE_READY;
-  {$EXTERNALSYM MfMseReady}
 
 
   //+-----------------------------------------------------------------------------
@@ -1499,9 +1359,7 @@ type
                   MF_MSE_ERROR_DECODE = 2,
                   MF_MSE_ERROR_UNKNOWN_ERROR = 3
     );
-  {$EXTERNALSYM MF_MSE_ERROR}
   MfMseError = MF_MSE_ERROR;
-  {$EXTERNALSYM MfMseError}
 
 
 
@@ -1513,8 +1371,6 @@ type
   //               onSourceEnded
   //               onSourceClose
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaSourceExtension);'}
-  {$EXTERNALSYM IMFMediaSourceExtension}
   IMFMediaSourceExtension = interface(IUnknown)
     ['{E467B94E-A713-4562-A802-816A42E9008A}']
 
@@ -1545,14 +1401,11 @@ type
   end;
   // IMFMediaSourceExtension
   IID_IMFMediaSourceExtension = IMFMediaSourceExtension;
-  {$EXTERNALSYM IID_IMFMediaSourceExtension}
 
 
   // Interface IMFMediaSourceExtensionLiveSeekableRange
   // ==================================================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaSourceExtensionLiveSeekableRange);'}
-  {$EXTERNALSYM IMFMediaSourceExtensionLiveSeekableRange}
   IMFMediaSourceExtensionLiveSeekableRange = interface(IUnknown)
     ['{5D1ABFD6-450A-4D92-9EFC-D6B6CBC1F4DA}']
 
@@ -1564,7 +1417,6 @@ type
   end;
 
   IID_IMFMediaSourceExtensionLiveSeekableRange = IMFMediaSourceExtensionLiveSeekableRange;
-  {$EXTERNALSYM IID_IMFMediaSourceExtensionLiveSeekableRange}
 
 
   //////////////////////////////////////////////////////////////////////////////////////////
@@ -1577,8 +1429,6 @@ type
   //  Interface:  IMFMediaEngineEME
   //  Synopsis:   Extensions to the media engine for EME extensions
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngineEME);'}
-  {$EXTERNALSYM IMFMediaEngineEME}
   IMFMediaEngineEME = interface(IUnknown)
     ['{50DC93E4-BA4F-4275-AE66-83E836E57469}']
 
@@ -1590,15 +1440,12 @@ type
   end;
   // IMFMediaEngineEME
   IID_IMFMediaEngineEME = IMFMediaEngineEME;
-  {$EXTERNALSYM IID_IMFMediaEngineEME}
 
 
   //+-----------------------------------------------------------------------------
   //  Interface:  IMFMediaEngineSrcElementsEx
   //  Synopsis:
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngineSrcElementsEx);'}
-  {$EXTERNALSYM IMFMediaEngineSrcElementsEx}
   IMFMediaEngineSrcElementsEx = interface(IMFMediaEngineSrcElements)
     ['{654A6BB3-E1A3-424A-9908-53A43A0DFDA0}']
 
@@ -1613,7 +1460,6 @@ type
   end;
   // IMFMediaEngineSrcElementsEx
   IID_IMFMediaEngineSrcElementsEx = IMFMediaEngineSrcElementsEx;
-  {$EXTERNALSYM IID_IMFMediaEngineSrcElementsEx}
 
 
 
@@ -1622,8 +1468,6 @@ type
   //  Interface:  IMFMediaEngineNeedKeyNotify
   //  Synopsis:   Implement NeedKey
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngineNeedKeyNotify);'}
-  {$EXTERNALSYM IMFMediaEngineNeedKeyNotify}
   IMFMediaEngineNeedKeyNotify = interface(IUnknown)
     ['{46A30204-A696-4B18-8804-246B8F031BB1}']
     procedure NeedKey(initData: PByte;
@@ -1632,7 +1476,6 @@ type
   end;
   // IMFMediaEngineNeedKeyNotify
   IID_IMFMediaEngineNeedKeyNotify = IMFMediaEngineNeedKeyNotify;
-  {$EXTERNALSYM IID_IMFMediaEngineNeedKeyNotify}
 
 
 
@@ -1640,8 +1483,6 @@ type
   //  Interface:  IMFMediaKeys
   //  Synopsis:   Media Keys interface for EME
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaKeys);'}
-  {$EXTERNALSYM IMFMediaKeys}
   IMFMediaKeys = interface(IUnknown)
     ['{5CB31C05-61FF-418F-AFDA-CAAF41421A38}']
     function CreateSession(mimeType: BSTR;
@@ -1661,7 +1502,6 @@ type
   end;
   // IMFMediaKeys
   IID_IMFMediaKeys = IMFMediaKeys;
-  {$EXTERNALSYM IID_IMFMediaKeys}
 
 
 
@@ -1674,11 +1514,8 @@ type
                              MF_MEDIAENGINE_KEYERR_HARDWARECHANGE = 5,
                              MF_MEDIAENGINE_KEYERR_DOMAIN = 6
     );
-  {$EXTERNALSYM _MF_MEDIA_ENGINE_KEYERR}
   MF_MEDIA_ENGINE_KEYERR = _MF_MEDIA_ENGINE_KEYERR;
-  {$EXTERNALSYM MF_MEDIA_ENGINE_KEYERR}
   MfMediaEngineKeyerr = _MF_MEDIA_ENGINE_KEYERR;
-  {$EXTERNALSYM MfMediaEngineKeyerr}
 
 
 
@@ -1686,8 +1523,6 @@ type
   //  Interface:  IMFMediaKeySession
   //  Synopsis:   Media Key Session interface for EME
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaKeySession);'}
-  {$EXTERNALSYM IMFMediaKeySession}
   IMFMediaKeySession = interface(IUnknown)
     ['{24FA67D5-D1D0-4DC5-995C-C0EFDC191FB5}']
 
@@ -1707,15 +1542,12 @@ type
   end;
   // IMFMediaKeySession
   IID_IMFMediaKeySession = IMFMediaKeySession;
-  {$EXTERNALSYM IID_IMFMediaKeySession}
 
 
   //+-----------------------------------------------------------------------------
   //  Interface:  IMFMediaKeySessionNotify
   //  Synopsis:   Events for MediaKeySession
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaKeySessionNotify);'}
-  {$EXTERNALSYM IMFMediaKeySessionNotify}
   IMFMediaKeySessionNotify = interface(IUnknown)
     ['{6A0083F9-8947-4C1D-9CE0-CDEE22B23135}']
 
@@ -1735,7 +1567,6 @@ type
   end;
   // IMFMediaKeySessionNotify
   IID_IMFMediaKeySessionNotify = IMFMediaKeySessionNotify;
-  {$EXTERNALSYM IID_IMFMediaKeySessionNotify}
 
 
 
@@ -1743,8 +1574,6 @@ type
   //  Interface:  IMFCdmSuspendNotify
   //  Synopsis:   Events for MediaKeySession
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFCdmSuspendNotify);'}
-  {$EXTERNALSYM IMFCdmSuspendNotify}
   IMFCdmSuspendNotify = interface(IUnknown)
     ['{7A5645D2-43BD-47FD-87B7-DCD24CC7D692}']
 
@@ -1755,7 +1584,6 @@ type
   end;
   // IMFCdmSuspendNotify
   IID_IMFCdmSuspendNotify = IMFCdmSuspendNotify;
-  {$EXTERNALSYM IID_IMFCdmSuspendNotify}
 
 
   ////// End of Encrypted Media Extensions ///////////////////////////////////////
@@ -1773,9 +1601,7 @@ type
                      MF_HDCP_STATUS_OFF = 1,
                      MF_HDCP_STATUS_ON_WITH_TYPE_ENFORCEMENT = 2
     );
-  {$EXTERNALSYM _MF_HDCP_STATUS}
   MF_HDCP_STATUS = _MF_HDCP_STATUS;
-  {$EXTERNALSYM MF_HDCP_STATUS}
 
 
   //+-----------------------------------------------------------------------------
@@ -1785,8 +1611,6 @@ type
   //  Synopsis:   HDCP Status set/get interface
   //
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFHDCPStatus);'}
-  {$EXTERNALSYM IMFHDCPStatus}
   IMFHDCPStatus = interface(IUnknown)
     ['{DE400F54-5BF1-40CF-8964-0BEA136B1E3D}']
     function Query(out pStatus: MF_HDCP_STATUS;
@@ -1797,7 +1621,6 @@ type
   end;
 
   IID_IMFHDCPStatus = IMFHDCPStatus;
-  {$EXTERNALSYM IID_IMFHDCPStatus}
 
 
   //+-----------------------------------------------------------------------------
@@ -1826,14 +1649,11 @@ type
                                 MF_MEDIA_ENGINE_OPM_FAILED_UNSIGNED_DRIVER = 4,
                                 MF_MEDIA_ENGINE_OPM_FAILED = 5
     );
-  {$EXTERNALSYM MF_MEDIA_ENGINE_OPM_STATUS}
 
   //+-----------------------------------------------------------------------------
   //  Interface:  IMFMediaEngineOPMInfo
   //  Synopsis:   Interface to get OPM information and constriction status
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngineOPMInfo);'}
-  {$EXTERNALSYM IMFMediaEngineOPMInfo}
   IMFMediaEngineOPMInfo = interface(IUnknown)
     ['{765763E6-6C01-4B01-BB0F-B829F60ED28C}']
     function GetOPMInfo(out pStatus: MF_MEDIA_ENGINE_OPM_STATUS;
@@ -1842,7 +1662,6 @@ type
   end;
   // IMFMediaEngineOPMInfo
   IID_IMFMediaEngineOPMInfo = IMFMediaEngineOPMInfo;
-  {$EXTERNALSYM IID_IMFMediaEngineOPMInfo}
 
 
   // MFMediaEngine creation attributes  (constants are moved upstairs)
@@ -1856,8 +1675,6 @@ type
   //              Media Engine.  CoInitialize and MFStartup must be called
   //              prior to using this interface.
   //------------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngineClassFactory);'}
-  {$EXTERNALSYM IMFMediaEngineClassFactory}
   IMFMediaEngineClassFactory = interface(IUnknown)
     ['{4D645ACE-26AA-4688-9BE1-DF3516990B93}']
     function CreateInstance(dwFlags: DWORD;
@@ -1871,14 +1688,11 @@ type
   end;
   // IMFMediaEngineClassFactory
   IID_IMFMediaEngineClassFactory = IMFMediaEngineClassFactory;
-  {$EXTERNALSYM IID_IMFMediaEngineClassFactory}
 
 
   // Interface IMFMediaEngineClassFactoryEx
   // ======================================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngineClassFactoryEx);'}
-  {$EXTERNALSYM IMFMediaEngineClassFactoryEx}
   IMFMediaEngineClassFactoryEx = interface(IMFMediaEngineClassFactory)
     ['{C56156C6-EA5B-48A5-9DF8-FBE035D0929E}']
 
@@ -1898,15 +1712,12 @@ type
   end;
   // IMFMediaEngineClassFactoryEx
   IID_IMFMediaEngineClassFactoryEx = IMFMediaEngineClassFactoryEx;
-  {$EXTERNALSYM IID_IMFMediaEngineClassFactoryEx}
 
 
 
   // Interface IMFMediaEngineClassFactory2
   // =====================================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngineClassFactory2);'}
-  {$EXTERNALSYM IMFMediaEngineClassFactory2}
   IMFMediaEngineClassFactory2 = interface(IUnknown)
     ['{09083CEF-867F-4BF6-8776-DEE3A7B42FCA}']
 
@@ -1918,15 +1729,12 @@ type
   end;
   // IMFMediaEngineClassFactory2
   IID_IMFMediaEngineClassFactory2 = IMFMediaEngineClassFactory2;
-  {$EXTERNALSYM IID_IMFMediaEngineClassFactory2}
 
 
 
   // Interface IMFExtendedDRMTypeSupport
   // ===================================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFExtendedDRMTypeSupport);'}
-  {$EXTERNALSYM IMFExtendedDRMTypeSupport}
   IMFExtendedDRMTypeSupport = interface(IUnknown)
     ['{332EC562-3758-468D-A784-E38F23552128}']
 
@@ -1937,14 +1745,11 @@ type
   end;
 
   IID_IMFExtendedDRMTypeSupport = IMFExtendedDRMTypeSupport;
-  {$EXTERNALSYM IID_IMFExtendedDRMTypeSupport}
 
 
   // Interface IMFMediaEngineSupportsSourceTransfer
   // ==============================================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngineSupportsSourceTransfer);'}
-  {$EXTERNALSYM IMFMediaEngineSupportsSourceTransfer}
   IMFMediaEngineSupportsSourceTransfer = interface(IUnknown)
     ['{A724B056-1B2E-4642-A6F3-DB9420C52908}']
 
@@ -1961,14 +1766,11 @@ type
   end;
 
   IID_IMFMediaEngineSupportsSourceTransfer = IMFMediaEngineSupportsSourceTransfer;
-  {$EXTERNALSYM IID_IMFMediaEngineSupportsSourceTransfer}
 
 
   // Interface IMFMediaEngineTransferSource
   // ======================================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngineTransferSource);'}
-  {$EXTERNALSYM IMFMediaEngineTransferSource}
   IMFMediaEngineTransferSource = interface(IUnknown)
     ['{24230452-FE54-40CC-94F3-FCC394C340D6}']
 
@@ -1977,7 +1779,6 @@ type
   end;
 
   IID_IMFMediaEngineTransferSource = IMFMediaEngineTransferSource;
-  {$EXTERNALSYM IID_IMFMediaEngineTransferSource}
 
 
   //////////////////////////////////////////////////////////////////////////////
@@ -1996,14 +1797,12 @@ type
                               MF_TIMED_TEXT_TRACK_KIND_CAPTIONS = 2,
                               MF_TIMED_TEXT_TRACK_KIND_METADATA = 3
     );
-  {$EXTERNALSYM MF_TIMED_TEXT_TRACK_KIND}
 
 
   PMF_TIMED_TEXT_UNIT_TYPE = ^MF_TIMED_TEXT_UNIT_TYPE;
   MF_TIMED_TEXT_UNIT_TYPE = (MF_TIMED_TEXT_UNIT_TYPE_PIXELS = 0,
                              MF_TIMED_TEXT_UNIT_TYPE_PERCENTAGE = 1
     );
-  {$EXTERNALSYM MF_TIMED_TEXT_UNIT_TYPE}
 
 
   PMF_TIMED_TEXT_FONT_STYLE = ^MF_TIMED_TEXT_FONT_STYLE;
@@ -2011,7 +1810,6 @@ type
                               MF_TIMED_TEXT_FONT_STYLE_OBLIQUE = 1,
                               MF_TIMED_TEXT_FONT_STYLE_ITALIC = 2
     );
-  {$EXTERNALSYM MF_TIMED_TEXT_FONT_STYLE}
 
 
   PMF_TIMED_TEXT_ALIGNMENT = ^MF_TIMED_TEXT_ALIGNMENT;
@@ -2019,7 +1817,6 @@ type
                              MF_TIMED_TEXT_ALIGNMENT_END = 1,
                              MF_TIMED_TEXT_ALIGNMENT_CENTER = 2
     );
-  {$EXTERNALSYM MF_TIMED_TEXT_ALIGNMENT}
 
 
   PMF_TIMED_TEXT_DISPLAY_ALIGNMENT = ^MF_TIMED_TEXT_DISPLAY_ALIGNMENT;
@@ -2027,7 +1824,6 @@ type
                                      MF_TIMED_TEXT_DISPLAY_ALIGNMENT_AFTER = 1,
                                      MF_TIMED_TEXT_DISPLAY_ALIGNMENT_CENTER = 2
     );
-  {$EXTERNALSYM MF_TIMED_TEXT_DISPLAY_ALIGNMENT}
 
 
   PMF_TIMED_TEXT_DECORATION = ^MF_TIMED_TEXT_DECORATION;
@@ -2036,7 +1832,6 @@ type
                               MF_TIMED_TEXT_DECORATION_LINE_THROUGH = 2,
                               MF_TIMED_TEXT_DECORATION_OVERLINE = 4
     );
-  {$EXTERNALSYM MF_TIMED_TEXT_DECORATION}
 
 
   PMF_TIMED_TEXT_WRITING_MODE = ^MF_TIMED_TEXT_WRITING_MODE;
@@ -2048,14 +1843,12 @@ type
                                 MF_TIMED_TEXT_WRITING_MODE_RL = 5,
                                 MF_TIMED_TEXT_WRITING_MODE_TB = 6
     );
-  {$EXTERNALSYM MF_TIMED_TEXT_WRITING_MODE}
 
 
   PMF_TIMED_TEXT_SCROLL_MODE = ^MF_TIMED_TEXT_SCROLL_MODE;
   MF_TIMED_TEXT_SCROLL_MODE = (MF_TIMED_TEXT_SCROLL_MODE_POP_ON = 0,
                                MF_TIMED_TEXT_SCROLL_MODE_ROLL_UP = 1
     );
-  {$EXTERNALSYM MF_TIMED_TEXT_SCROLL_MODE}
 
 
   PMF_TIMED_TEXT_ERROR_CODE = ^MF_TIMED_TEXT_ERROR_CODE;
@@ -2065,14 +1858,12 @@ type
     MF_TIMED_TEXT_ERROR_CODE_NETWORK = 3,   // Network error - continuable
     MF_TIMED_TEXT_ERROR_CODE_INTERNAL = 4    // Internal error, involved data sources will be disabled
     );
-  {$EXTERNALSYM MF_TIMED_TEXT_ERROR_CODE}
 
   PMF_TIMED_TEXT_CUE_EVENT = ^MF_TIMED_TEXT_CUE_EVENT;
   MF_TIMED_TEXT_CUE_EVENT = (MF_TIMED_TEXT_CUE_EVENT_ACTIVE,   // Cue has become active
     MF_TIMED_TEXT_CUE_EVENT_INACTIVE, // Cue has become inactive
     MF_TIMED_TEXT_CUE_EVENT_CLEAR     // All cues has been deactivated
     );
-  {$EXTERNALSYM MF_TIMED_TEXT_CUE_EVENT}
 
 
   PMF_TIMED_TEXT_TRACK_READY_STATE = ^MF_TIMED_TEXT_TRACK_READY_STATE;
@@ -2081,7 +1872,6 @@ type
     MF_TIMED_TEXT_TRACK_READY_STATE_LOADED,  // Track cues are loaded and ready.
     MF_TIMED_TEXT_TRACK_READY_STATE_ERROR    // Track error occurred.
     );
-  {$EXTERNALSYM MF_TIMED_TEXT_TRACK_READY_STATE}
 
 
   PMF_TIMED_TEXT_RUBY_POSITION = ^MF_TIMED_TEXT_RUBY_POSITION;
@@ -2089,7 +1879,6 @@ type
                                  MF_TIMED_TEXT_RUBY_POSITION_AFTER = 1,
                                  MF_TIMED_TEXT_RUBY_POSITION_OUTSIDE = 2
     );
-  {$EXTERNALSYM MF_TIMED_TEXT_RUBY_POSITION}
 
   PMF_TIMED_TEXT_RUBY_ALIGN = ^MF_TIMED_TEXT_RUBY_ALIGN;
   MF_TIMED_TEXT_RUBY_ALIGN = (MF_TIMED_TEXT_RUBY_ALIGN_CENTER = 0,
@@ -2099,7 +1888,6 @@ type
                               MF_TIMED_TEXT_RUBY_ALIGN_SPACEBETWEEN = 4,
                               MF_TIMED_TEXT_RUBY_ALIGN_WITHBASE = 5
     );
-  {$EXTERNALSYM MF_TIMED_TEXT_RUBY_ALIGN}
 
 
   PMF_TIMED_TEXT_RUBY_RESERVE = ^MF_TIMED_TEXT_RUBY_RESERVE;
@@ -2109,7 +1897,6 @@ type
                                 MF_TIMED_TEXT_RUBY_RESERVE_BOTH = 3,
                                 MF_TIMED_TEXT_RUBY_RESERVE_OUTSIDE = 4
     );
-  {$EXTERNALSYM MF_TIMED_TEXT_RUBY_RESERVE}
 
 
   PMF_TIMED_TEXT_BOUTEN_TYPE = ^MF_TIMED_TEXT_BOUTEN_TYPE;
@@ -2122,14 +1909,12 @@ type
                                MF_TIMED_TEXT_BOUTEN_TYPE_FILLEDSESAME = 6,
                                MF_TIMED_TEXT_BOUTEN_TYPE_OPENSESAME = 7
     );
-  {$EXTERNALSYM MF_TIMED_TEXT_BOUTEN_TYPE}
 
   PMF_TIMED_TEXT_BOUTEN_POSITION = ^MF_TIMED_TEXT_BOUTEN_POSITION;
   MF_TIMED_TEXT_BOUTEN_POSITION = (MF_TIMED_TEXT_BOUTEN_POSITION_BEFORE = 0,
                                    MF_TIMED_TEXT_BOUTEN_POSITION_AFTER = 1,
                                    MF_TIMED_TEXT_BOUTEN_POSITION_OUTSIDE = 2
     );
-  {$EXTERNALSYM MF_TIMED_TEXT_BOUTEN_POSITION}
 
 
 
@@ -2137,8 +1922,6 @@ type
   // Interface IMFTimedText
   // ======================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFTimedText);'}
-  {$EXTERNALSYM IMFTimedText}
   IMFTimedText = interface(IUnknown)
     ['{1F2A94C9-A3DF-430D-9D0F-ACD85DDC29AF}']
 
@@ -2187,14 +1970,11 @@ type
   end;
 
   IID_IMFTimedText = IMFTimedText;
-  {$EXTERNALSYM IID_IMFTimedText}
 
 
   // Interface IMFTimedTextNotify
   // ============================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFTimedTextNotify);'}
-  {$EXTERNALSYM IMFTimedTextNotify}
   IMFTimedTextNotify = interface(IUnknown)
     ['{DF6B87B6-CE12-45DB-ABA7-432FE054E57D}']
 
@@ -2220,14 +2000,11 @@ type
   end;
 
   IID_IMFTimedTextNotify = IMFTimedTextNotify;
-  {$EXTERNALSYM IID_IMFTimedTextNotify}
 
 
   // Interface IMFTimedTextTrack
   // ===========================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFTimedTextTrack);'}
-  {$EXTERNALSYM IMFTimedTextTrack}
   IMFTimedTextTrack = interface(IUnknown)
     ['{8822C32D-654E-4233-BF21-D7F2E67D30D4}']
 
@@ -2260,14 +2037,11 @@ type
   end;
 
   IID_IMFTimedTextTrack = IMFTimedTextTrack;
-  {$EXTERNALSYM IID_IMFTimedTextTrack}
 
 
   // Interface IMFTimedTextTrackList
   // ===============================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFTimedTextTrackList);'}
-  {$EXTERNALSYM IMFTimedTextTrackList}
   IMFTimedTextTrackList = interface(IUnknown)
     ['{23FF334C-442C-445F-BCCC-EDC438AA11E2}']
 
@@ -2282,14 +2056,11 @@ type
   end;
 
   IID_IMFTimedTextTrackList = IMFTimedTextTrackList;
-  {$EXTERNALSYM IID_IMFTimedTextTrackList}
 
 
   // Interface IMFTimedTextCue
   // =========================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFTimedTextCue);'}
-  {$EXTERNALSYM IMFTimedTextCue}
   IMFTimedTextCue = interface(IUnknown)
     ['{1E560447-9A2B-43E1-A94C-B0AAABFBFBC9}']
 
@@ -2319,14 +2090,11 @@ type
   end;
 
   IID_IMFTimedTextCue = IMFTimedTextCue;
-  {$EXTERNALSYM IID_IMFTimedTextCue}
 
 
   // Interface IMFTimedTextFormattedText
   // ===================================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFTimedTextFormattedText);'}
-  {$EXTERNALSYM IMFTimedTextFormattedText}
   IMFTimedTextFormattedText = interface(IUnknown)
     ['{E13AF3C1-4D47-4354-B1F5-E83AE0ECAE60}']
 
@@ -2342,14 +2110,11 @@ type
   end;
 
   IID_IMFTimedTextFormattedText = IMFTimedTextFormattedText;
-  {$EXTERNALSYM IID_IMFTimedTextFormattedText}
 
 
   // Interface IMFTimedTextStyle
   // ===========================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFTimedTextStyle);'}
-  {$EXTERNALSYM IMFTimedTextStyle}
   IMFTimedTextStyle = interface(IUnknown)
     ['{09B2455D-B834-4F01-A347-9052E21C450E}']
 
@@ -2386,14 +2151,11 @@ type
   end;
 
   IID_IMFTimedTextStyle = IMFTimedTextStyle;
-  {$EXTERNALSYM IID_IMFTimedTextStyle}
 
 
   // Interface IMFTimedTextRegion
   // ============================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFTimedTextRegion);'}
-  {$EXTERNALSYM IMFTimedTextRegion}
   IMFTimedTextRegion = interface(IUnknown)
     ['{C8D22AFC-BC47-4BDF-9B04-787E49CE3F58}']
 
@@ -2433,14 +2195,11 @@ type
   end;
 
   IID_IMFTimedTextRegion = IMFTimedTextRegion;
-  {$EXTERNALSYM IID_IMFTimedTextRegion}
 
 
   // Interface IMFTimedTextBinary
   // ============================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFTimedTextBinary);'}
-  {$EXTERNALSYM IMFTimedTextBinary}
   IMFTimedTextBinary = interface(IUnknown)
     ['{4AE3A412-0545-43C4-BF6F-6B97A5C6C432}']
 
@@ -2450,14 +2209,11 @@ type
   end;
 
   IID_IMFTimedTextBinary = IMFTimedTextBinary;
-  {$EXTERNALSYM IID_IMFTimedTextBinary}
 
 
   // Interface IMFTimedTextCueList
   // =============================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFTimedTextCueList);'}
-  {$EXTERNALSYM IMFTimedTextCueList}
   IMFTimedTextCueList = interface(IUnknown)
     ['{AD128745-211B-40A0-9981-FE65F166D0FD}']
     function GetLength(): DWORD; stdcall;
@@ -2487,7 +2243,6 @@ type
   end;
 
   IID_IMFTimedTextCueList = IMFTimedTextCueList;
-  {$EXTERNALSYM IID_IMFTimedTextCueList}
 
   // End  TIMED TEXT
 
@@ -2495,9 +2250,7 @@ type
   // Interface IMFTimedTextRuby
   // ==========================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFTimedTextRuby);'}
   PIMFTimedTextRuby = ^IMFTimedTextRuby;
-  {$EXTERNALSYM IMFTimedTextRuby}
   IMFTimedTextRuby = interface(IUnknown)
     ['{76C6A6F5-4955-4DE5-B27B-14B734CC14B4}']
     function GetRubyText(out rubyText: LPWSTR): HResult; stdcall;
@@ -2511,15 +2264,12 @@ type
   end;
 
   IID_IMFTimedTextRuby = IMFTimedTextRuby;
-  {$EXTERNALSYM IID_IMFTimedTextRuby}
 
 
   // Interface IMFTimedTextBouten
   // ============================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFTimedTextBouten);'}
   PIMFTimedTextBouten = ^IMFTimedTextBouten;
-  {$EXTERNALSYM IMFTimedTextBouten}
   IMFTimedTextBouten = interface(IUnknown)
     ['{3C5F3E8A-90C0-464E-8136-898D2975F847}']
     function GetBoutenType(out value: MF_TIMED_TEXT_BOUTEN_TYPE): HResult; stdcall;
@@ -2531,15 +2281,12 @@ type
   end;
 
   IID_IMFTimedTextBouten = IMFTimedTextBouten;
-  {$EXTERNALSYM IID_IMFTimedTextBouten}
 
 
   // Interface IMFTimedTextBouten
   // ============================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFTimedTextStyle2);'}
   PIMFTimedTextStyle2 = ^IMFTimedTextStyle2;
-  {$EXTERNALSYM IMFTimedTextStyle2}
   IMFTimedTextStyle2 = interface(IUnknown)
     ['{DB639199-C809-4C89-BFCA-D0BBB9729D6E}']
     function GetRuby(out ruby: IMFTimedTextRuby): HResult; stdcall;
@@ -2555,7 +2302,6 @@ type
   end;
 
   IID_IMFTimedTextStyle2 = IMFTimedTextStyle2;
-  {$EXTERNALSYM IID_IMFTimedTextStyle2}
 
 
 
@@ -2575,7 +2321,6 @@ type
                                        MF_MEDIA_ENGINE_STREAMTYPE_FAILED_AUDIO = 1,
                                        MF_MEDIA_ENGINE_STREAMTYPE_FAILED_VIDEO = 2
     );
-  {$EXTERNALSYM MF_MEDIA_ENGINE_STREAMTYPE_FAILED}
 
   //#endif // (WINVER >= _WIN32_WINNT_WINTHRESHOLD) (Win 8)
 
@@ -2596,8 +2341,6 @@ type
   //  Synopsis:   Implement EME2 Events for MediaEngine
   //
   //----------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngineEMENotify);'}
-  {$EXTERNALSYM IMFMediaEngineEMENotify}
   IMFMediaEngineEMENotify = interface(IUnknown)
     ['{9E184D15-CDB7-4F86-B49E-566689F4A601}']
 
@@ -2610,7 +2353,6 @@ type
   end;
 
   IID_IMFMediaEngineEMENotify = IMFMediaEngineEMENotify;
-  {$EXTERNALSYM IID_IMFMediaEngineEMENotify}
 
 
   //+-----------------------------------------------------------------------------
@@ -2625,7 +2367,6 @@ type
                               MF_MEDIAKEYS_REQUIREMENT_OPTIONAL = 2,
                               MF_MEDIAKEYS_REQUIREMENT_NOT_ALLOWED = 3
     );
-  {$EXTERNALSYM MF_MEDIAKEYS_REQUIREMENT}
 
 
   //+---------------------------------------------------------------------------
@@ -2635,8 +2376,6 @@ type
   //  Synopsis:   Implement EME2 Events for MediaKeySession
   //
   //----------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaKeySessionNotify2);'}
-  {$EXTERNALSYM IMFMediaKeySessionNotify2}
   IMFMediaKeySessionNotify2 = interface(IMFMediaKeySessionNotify)
     ['{C3A9E92A-DA88-46B0-A110-6CF953026CB9}']
 
@@ -2650,7 +2389,6 @@ type
   end;
 
   IID_IMFMediaKeySessionNotify2 = IMFMediaKeySessionNotify2;
-  {$EXTERNALSYM IID_IMFMediaKeySessionNotify2}
 
 
   //+---------------------------------------------------------------------------
@@ -2660,8 +2398,6 @@ type
   //  Synopsis:   Implement return value of requestMediaKeySystemAccess for EME
   //
   //----------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaKeySystemAccess);'}
-  {$EXTERNALSYM IMFMediaKeySystemAccess}
   IMFMediaKeySystemAccess = interface(IUnknown)
     ['{AEC63FDA-7A97-4944-B35C-6C6DF8085CC3}']
 
@@ -2675,7 +2411,6 @@ type
   end;
 
   IID_IMFMediaKeySystemAccess = IMFMediaKeySystemAccess;
-  {$EXTERNALSYM IID_IMFMediaKeySystemAccess}
 
 
   //+---------------------------------------------------------------------------
@@ -2685,8 +2420,6 @@ type
   //  Synopsis:   Implement requestMediaKeySystemAccess for EME
   //
   //----------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngineClassFactory3);'}
-  {$EXTERNALSYM IMFMediaEngineClassFactory3}
   IMFMediaEngineClassFactory3 = interface(IUnknown)
     ['{3787614F-65F7-4003-B673-EAD8293A0E60}']
 
@@ -2698,7 +2431,6 @@ type
   end;
 
   IID_IMFMediaEngineClassFactory3 = IMFMediaEngineClassFactory3;
-  {$EXTERNALSYM IID_IMFMediaEngineClassFactory3}
 
 
   //+---------------------------------------------------------------------------
@@ -2708,8 +2440,6 @@ type
   //  Synopsis:   Implement IMFMediaKeys2 for EME
   //
   //----------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaKeys2);'}
-  {$EXTERNALSYM IMFMediaKeys2}
   IMFMediaKeys2 = interface(IMFMediaKeys)
     ['{45892507-AD66-4DE2-83A2-ACBB13CD8D43}']
 
@@ -2726,7 +2456,6 @@ type
   end;
 
   IID_IMFMediaKeys2 = IMFMediaKeys2;
-  {$EXTERNALSYM IID_IMFMediaKeys2}
 
 
   //+---------------------------------------------------------------------------
@@ -2736,8 +2465,6 @@ type
   //  Synopsis:   Implement IMFMediaKeySession2 for EME
   //
   //----------------------------------------------------------------------------
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaKeySession2);'}
-  {$EXTERNALSYM IMFMediaKeySession2}
   IMFMediaKeySession2 = interface(IMFMediaKeySession)
     ['{E9707E05-6D55-4636-B185-3DE21210BD75}']
 
@@ -2760,7 +2487,6 @@ type
   end;
 
   IID_IMFMediaKeySession2 = IMFMediaKeySession2;
-  {$EXTERNALSYM IID_IMFMediaKeySession2}
 
 
   //////////////////////////////////////////////////////////////////////////////
@@ -2776,8 +2502,6 @@ type
   //  Synopsis:   Implement direct access of CDM object that could be defined in store apps.
   // =====================================
   //
-  {$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IMFMediaEngineClassFactory4);'}
-  {$EXTERNALSYM IMFMediaEngineClassFactory4}
   IMFMediaEngineClassFactory4 = interface(IUnknown)
     ['{FBE256C1-43CF-4A9B-8CB8-CE8632A34186}']
     function CreateContentDecryptionModuleFactory(keySystem: LPCWSTR;
@@ -2787,7 +2511,6 @@ type
   end;
 
   IID_IMFMediaEngineClassFactory4 = IMFMediaEngineClassFactory4;
-  {$EXTERNALSYM IID_IMFMediaEngineClassFactory4}
 
   // endif WINVER >= _WIN32_WINNT_WINTHRESHOLD
 

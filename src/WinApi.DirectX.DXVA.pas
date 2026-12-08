@@ -2584,7 +2584,6 @@ function readDXVA_Cr_11oflow(wPC_Overflow: DWord): DWORD; inline;
 
 //const
   //DXVA_SampleFormatMask = $FF;   // 8 bits used for DXVA Sample format
-  //{$EXTERNALSYM DXVA_SampleFormatMask}
 
 type
 

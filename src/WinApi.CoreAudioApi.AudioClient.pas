@@ -111,7 +111,6 @@ const
   //Private  Defined in WinApi.WinApiTypes.pas
   //PReferenceTime = ^REFERENCE_TIME;
   //REFERENCE_TIME = LONGLONG;
-  //{$EXTERNALSYM REFERENCE_TIME}
 
 type
   //-------------------------------------------------------------------------

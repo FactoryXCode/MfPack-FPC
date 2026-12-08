@@ -108,7 +108,6 @@ const
   DXGI_USAGE_SHADER_INPUT = DXGI_USAGE(1 shl (0 + 4)); // Use the surface or resource as an input to a shader.
   DXGI_USAGE_RENDER_TARGET_OUTPUT = DXGI_USAGE(1 shl (1 + 4)); // Use the surface or resource as an output render target.
   DXGI_USAGE_BACK_BUFFER = DXGI_USAGE(1 shl (2 + 4)); // The surface or resource is used as a back buffer.
-  {$EXTERNALSYM DXGI_USAGE_BACK_BUFFER}
   // You don’t need to pass DXGI_USAGE_BACK_BUFFER when you create a swap chain.
   // But you can determine whether a resource belongs to a swap chain when
   // you call IDXGIResource.GetUsage and get DXGI_USAGE_BACK_BUFFER.

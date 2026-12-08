@@ -423,7 +423,6 @@ const
 
   SFVSOC_INVALIDATE_ALL = $00000001;
   //SFVSOC_NOSCROLL       = LVSICF_NOSCROLL;
-  //{$EXTERNALSYM SFVSOC_NOSCROLL}
 
   SFVS_SELECT_NONE = $00000000;
   SFVS_SELECT_ALLITEMS = $00000001;
@@ -639,7 +638,6 @@ type
   SHARD = type Integer;
 
   //SHARD = type Integer;
-  // {$EXTERNALSYM SHARD}
 
   SCNRT_STATUS = type Integer;
 
@@ -823,34 +821,22 @@ const
 
   //b3
   //SHARD_PIDL            = SHARD($00000001);
-  //{$EXTERNALSYM SHARD_PIDL}
   //SHARD_PATHA           = SHARD($00000002);
-  //{$EXTERNALSYM SHARD_PATHA}
   //SHARD_PATHW           = SHARD($00000003);
-  //{$EXTERNALSYM SHARD_PATHW}
   //SHARD_APPIDINFO       = SHARD($00000004);
-  //{$EXTERNALSYM SHARD_APPIDINFO}
   //SHARD_APPIDINFOIDLIST = SHARD($00000005);
-  //{$EXTERNALSYM SHARD_APPIDINFOIDLIST}
   //SHARD_LINK            = SHARD($00000006);
-  //{$EXTERNALSYM SHARD_LINK}
   //SHARD_APPIDINFOLINK   = SHARD($00000007);
-  //{$EXTERNALSYM SHARD_APPIDINFOLINK}
   //SHARD_SHELLITEM       = SHARD($00000008);
-  //{$EXTERNALSYM SHARD_SHELLITEM}
 
   //{$IFDEF UNICODE}
   //SHARD_PATH = SHARD_PATHW;
-  //{$EXTERNALSYM SHARD_PATH}
   //{$ELSE}
   //SHARD_PATH = SHARD_PATHA;
-  //{$EXTERNALSYM SHARD_PATH}
   //{$ENDIF}
 
   //SCNRT_ENABLE  = SCNRT_STATUS(0);
-  //{$EXTERNALSYM SCNRT_ENABLE}
   //SCNRT_DISABLE = SCNRT_STATUS(1);
-  //{$EXTERNALSYM SCNRT_DISABLE}
 
   //b4
   REST_NONE = RESTRICTIONS($00000000);
@@ -1463,41 +1449,32 @@ type
 
 
   //LPSHARDAPPIDINFO = ^SHARDAPPIDINFO;
-  //{$EXTERNALSYM LPSHARDAPPIDINFO}
   //SHARDAPPIDINFO = record
   //  psi: IShellItem;
   //  pszAppID: PCWSTR;
   // end;
-  // {$EXTERNALSYM SHARDAPPIDINFO}
 
   //LPSHARDAPPIDINFOIDLIST = ^SHARDAPPIDINFOIDLIST;
-  //{$EXTERNALSYM LPSHARDAPPIDINFOIDLIST}
   //SHARDAPPIDINFOIDLIST = record
   //  pidl: PCIDLIST_ABSOLUTE;
   //  pszAppID: PCWSTR;
   //end;
-  // {$EXTERNALSYM SHARDAPPIDINFOIDLIST}
 
   //LPSHARDAPPIDINFOLINK = ^SHARDAPPIDINFOLINK;
-  // {$EXTERNALSYM LPSHARDAPPIDINFOLINK}
   // SHARDAPPIDINFOLINK = record
   //   psl: IShellLinkW;
   //  pszAppID: PCWSTR;
   // end;
-  //{$EXTERNALSYM SHARDAPPIDINFOLINK}
 
   //LPSHChangeDWORDAsIDList = ^SHChangeDWORDAsIDList;
-  // {$EXTERNALSYM LPSHChangeDWORDAsIDList}
   //SHChangeDWORDAsIDList = packed record
   //  cb: USHORT;
   //  dwItem1: DWORD;
   //  dwItem2: DWORD;
   //  cbZero: USHORT;
   //end;
-  //{$EXTERNALSYM SHChangeDWORDAsIDList}
 
   // LPSHChangeUpdateImageIDList = ^SHChangeUpdateImageIDList;
-  //{$EXTERNALSYM LPSHChangeUpdateImageIDList}
   // SHChangeUpdateImageIDList = packed record
   // cb: USHORT;
   //  iIconIndex: Integer;
@@ -1507,15 +1484,12 @@ type
   //  szName: array[0..MAX_PATH - 1] of WCHAR;
   //  cbZero: USHORT;
   //end;
-  //{$EXTERNALSYM SHChangeUpdateImageIDList}
 
   //LPSHDESCRIPTIONID = ^SHDESCRIPTIONID;
-  // {$EXTERNALSYM LPSHDESCRIPTIONID}
   // SHDESCRIPTIONID = record
   //   dwDescriptionId: DWORD;
   //   clsid: CLSID;
   // end;
-  // {$EXTERNALSYM SHDESCRIPTIONID}
 
   LPAUTO_SCROLL_DATA = ^AUTO_SCROLL_DATA;
   // AUTO_SCROLL_DATA = record
@@ -1525,7 +1499,6 @@ type
   //   pts: array[0..NUM_POINTS - 1] of POINT;
   //   dwTimes: array[0..NUM_POINTS - 1] of DWORD;
   // end;
-  // {$EXTERNALSYM AUTO_SCROLL_DATA}
 
   PQCMINFO_IDMAP_PLACEMENT = ^QCMINFO_IDMAP_PLACEMENT;
 
@@ -1586,14 +1559,12 @@ type
   end;
 
   //PSFV_CREATE = ^SFV_CREATE;
-  // {$EXTERNALSYM PSFV_CREATE}
   // SFV_CREATE = record
   //  cbSize: UINT;
   // pshf: IShellFolder;
   // psvOuter: IShellView;
   // psfvcb: IShellFolderViewCB;
   //end;
-  //{$EXTERNALSYM SFV_CREATE}
 
   LPFNDFMCALLBACK = function(psf: IShellFolder;
                              hwnd: HWND;
@@ -2719,35 +2690,29 @@ function SHObjectProperties(hwnd: HWND;
 // Duplicate: already declared above near the SHBrowseForFolder block.
 //procedure SHAddToRecentDocs(uFlags: UINT;
 //                            pv: LPCVOID); stdcall;
-//{$EXTERNALSYM SHAddToRecentDocs}
 
 //function SHHandleUpdateImage(pidlExtra: PCIDLIST_ABSOLUTE): Integer; stdcall;
-//{$EXTERNALSYM SHHandleUpdateImage}
 
 //procedure SHUpdateImageA(pszHashItem: LPCSTR;
 //                         iIndex: Integer;
 //                         uFlags: UINT;
 //                         iImageIndex: Integer); stdcall;
-//{$EXTERNALSYM SHUpdateImageA}
 
 //procedure SHUpdateImageW(pszHashItem: LPCWSTR;
 //                         iIndex: Integer;
 //                         uFlags: UINT;
 //                         iImageIndex: Integer); stdcall;
-//{$EXTERNALSYM SHUpdateImageW}
 
 //{$IFDEF UNICODE}
 //procedure SHUpdateImage(pszHashItem: LPCWSTR;
 //                        iIndex: Integer;
 //                        uFlags: UINT;
 //                        iImageIndex: Integer); stdcall;
-//{$EXTERNALSYM SHUpdateImage}
 //{$ELSE}
 //procedure SHUpdateImage(pszHashItem: LPCSTR;
 //                        iIndex: Integer;
 //                        uFlags: UINT;
 //                        iImageIndex: Integer); stdcall;
-//{$EXTERNALSYM SHUpdateImage}
 //{$ENDIF}
 
 //function SHChangeNotifyRegister(hwnd: HWND;
@@ -2756,41 +2721,33 @@ function SHObjectProperties(hwnd: HWND;
 //                                wMsg: UINT;
 //                                cEntries: Integer;
 //                                pshcne: PSHChangeNotifyEntry): ULONG; stdcall;
-//{$EXTERNALSYM SHChangeNotifyRegister}
 
 //function SHChangeNotifyDeregister(ulID: ULONG): BOOL; stdcall;
-//{$EXTERNALSYM SHChangeNotifyDeregister}
 
 //function SHChangeNotification_Lock(hChange: THANDLE;
 //                                   dwProcId: DWORD;
 //                                   out pppidl: PPIDLIST_ABSOLUTE;
 //                                   out plEvent: LONG): THANDLE; stdcall;
-//{$EXTERNALSYM SHChangeNotification_Lock}
 
 //function SHChangeNotification_Unlock(hLock: THANDLE): BOOL; stdcall;
-//{$EXTERNALSYM SHChangeNotification_Unlock}
 
 //function SHGetRealIDL(psf: IShellFolder;
 //                      pidlSimple: PCUITEMID_CHILD;
 //                      out ppidlReal: PITEMID_CHILD): HRESULT; stdcall;
-//{$EXTERNALSYM SHGetRealIDL}
 
 //function SHGetInstanceExplorer(out ppunk: IUnknown): HRESULT; stdcall;
-//{$EXTERNALSYM SHGetInstanceExplorer}
 
 //function SHGetDataFromIDListA(psf: IShellFolder;
 //                              pidl: PCUITEMID_CHILD;
 //                              nFormat: Integer;
 //                              pv: Pointer;
 //                              cb: Integer): HRESULT; stdcall;
-//{$EXTERNALSYM SHGetDataFromIDListA}
 
 //function SHGetDataFromIDListW(psf: IShellFolder;
 //                              pidl: PCUITEMID_CHILD;
 //                              nFormat: Integer;
 //                              pv: Pointer;
 //                              cb: Integer): HRESULT; stdcall;
-//{$EXTERNALSYM SHGetDataFromIDListW}
 
 //{$IFDEF UNICODE}
 //function SHGetDataFromIDList(psf: IShellFolder;
@@ -2798,33 +2755,28 @@ function SHObjectProperties(hwnd: HWND;
 //                             nFormat: Integer;
 //                             pv: Pointer;
 //                             cb: Integer): HRESULT; stdcall;
-//{$EXTERNALSYM SHGetDataFromIDList}
 //{$ELSE}
 //function SHGetDataFromIDList(psf: IShellFolder;
 //                             pidl: PCUITEMID_CHILD;
 //                             nFormat: Integer;
 //                             pv: Pointer;
 //                             cb: Integer): HRESULT; stdcall;
-//{$EXTERNALSYM SHGetDataFromIDList}
 //{$ENDIF}
 
 //function RestartDialog(hwnd: HWND;
 //                       pszPrompt: PCWSTR;
 //                       dwReturn: DWORD): Integer; stdcall;
-//{$EXTERNALSYM RestartDialog}
 
 //function RestartDialogEx(hwnd: HWND;
 //                         pszPrompt: PCWSTR;
 //                         dwReturn: DWORD;
 //                         dwReasonCode: DWORD): Integer; stdcall;
-//{$EXTERNALSYM RestartDialogEx}
 
 //function SHCoCreateInstance(pszCLSID: PCWSTR;
 ///                            pclsid: PCLSID;
 //                            pUnkOuter: IUnknown;
 //                            const riid: IID;
 //                            out ppv): HRESULT; stdcall;
-//{$EXTERNALSYM SHCoCreateInstance}
 
 //function SHCreateDataObject(pidlFolder: PCIDLIST_ABSOLUTE;
 //                            cidl: UINT;
@@ -2832,85 +2784,66 @@ function SHObjectProperties(hwnd: HWND;
 //                            pdtInner: IDataObject;
 //                            const riid: IID;
 //                            out ppv): HRESULT; stdcall;
-//{$EXTERNALSYM SHCreateDataObject}
 
 //function CIDLData_CreateFromIDArray(pidlFolder: PCIDLIST_ABSOLUTE;
 //                                    cidl: UINT;
 //                                    apidl: PCUIDLIST_RELATIVE_ARRAY;
 //                                    out ppdtobj: IDataObject): HRESULT; stdcall;
-//{$EXTERNALSYM CIDLData_CreateFromIDArray}
 
 //function SHCreateStdEnumFmtEtc(cfmt: UINT;
 //                               afmt: PFORMATETC;
 //                               out ppenumFormatEtc: IEnumFORMATETC): HRESULT; stdcall;
-//{$EXTERNALSYM SHCreateStdEnumFmtEtc}
 
 //function SHDoDragDrop(hwnd: HWND;
 //                      pdata: IDataObject;
 //                      pdsrc: IDropSource;
 //                      dwEffect: DWORD;
 //                      out pdwEffect: DWORD): HRESULT; stdcall;
-//{$EXTERNALSYM SHDoDragDrop}
 
 //function DAD_SetDragImage(him: HIMAGELIST;
 //                          pptOffset: PPOINT): BOOL; stdcall;
-//{$EXTERNALSYM DAD_SetDragImage}
 
 //function DAD_DragEnterEx(hwndTarget: HWND;
 //                         const ptStart: POINT): BOOL; stdcall;
-//{$EXTERNALSYM DAD_DragEnterEx}
 
 //function DAD_DragEnterEx2(hwndTarget: HWND;
 //                          const ptStart: POINT;
 //                          pdtObject: IDataObject): BOOL; stdcall;
-//{$EXTERNALSYM DAD_DragEnterEx2}
 
 //function DAD_ShowDragImage(fShow: BOOL): BOOL; stdcall;
-//{$EXTERNALSYM DAD_ShowDragImage}
 
 //function DAD_DragMove(pt: POINT): BOOL; stdcall;
-//{$EXTERNALSYM DAD_DragMove}
 
 //function DAD_DragLeave(): BOOL; stdcall;
-//{$EXTERNALSYM DAD_DragLeave}
 
 //function DAD_AutoScroll(hwnd: HWND;
 //                        pad: LPAUTO_SCROLL_DATA;
 //                        pptNow: PPOINT): BOOL; stdcall;
-//{$EXTERNALSYM DAD_AutoScroll}
 
 //function ReadCabinetState(pcs: LPCABINETSTATE;
 //                          cLength: Integer): BOOL; stdcall;
-//{$EXTERNALSYM ReadCabinetState}
 
 //function WriteCabinetState(pcs: LPCABINETSTATE): BOOL; stdcall;
-//{$EXTERNALSYM WriteCabinetState}
 
 //function PathMakeUniqueName(pszUniqueName: PWSTR;
 //                            cchMax: UINT;
 //                            pszTemplate: PCWSTR;
 //                            pszLongPlate: PCWSTR;
 //                            pszDir: PCWSTR): BOOL; stdcall;
-//{$EXTERNALSYM PathMakeUniqueName}
 
 //function PathIsExe(pszPath: PCWSTR): BOOL; stdcall;
-//{$EXTERNALSYM PathIsExe}
 
 //function PathCleanupSpec(pszDir: PCWSTR;
 //                         pszSpec: PWSTR): Integer; stdcall;
-//{$EXTERNALSYM PathCleanupSpec}
 
 //function PathResolve(pszPath: PWSTR;
 //                     dirs: PZPCWSTR;
 //                     fFlags: UINT): Integer; stdcall;
-//{$EXTERNALSYM PathResolve}
 
 //function RealDriveType(iDrive: Integer;
 //                       fOKToHitNet: BOOL): Integer; stdcall;
-//{$EXTERNALSYM RealDriveType}
 
 //function IsNetDrive(iDrive: Integer): Integer; stdcall;
-//{$EXTERNALSYM IsNetDrive}
 
 //function Shell_MergeMenus(hmDst: HMENU;
 //                          hmSrc: HMENU;
@@ -2918,23 +2851,19 @@ function SHObjectProperties(hwnd: HWND;
 //                          uIDAdjust: UINT;
 //                          uIDAdjustMax: UINT;
 //                          uFlags: ULONG): UINT; stdcall;
-//{$EXTERNALSYM Shell_MergeMenus}
 
 //b4
 //function SHObjectProperties(hwnd: HWND;
 //                            shopObjectType: DWORD;
 //                            pszObjectName: PCWSTR;
 //                            pszPropertyPage: PCWSTR): BOOL; stdcall;
-//{$EXTERNALSYM SHObjectProperties}
 
 //function SHFormatDrive(hwnd: HWND;
 //                       drive: UINT;
 ///                       fmtID: UINT;
 //                       options: UINT): DWORD; stdcall;
-//{$EXTERNALSYM SHFormatDrive}
 
 procedure SHDestroyPropSheetExtArray(hpsxa: HPSXA); stdcall;
-//{$EXTERNALSYM SHDestroyPropSheetExtArray}
 
 function SHAddFromPropSheetExtArray(hpsxa: HPSXA;
                                     lpfnAddPage: LPFNADDPROPSHEETPAGE;

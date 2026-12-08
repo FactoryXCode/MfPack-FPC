@@ -71,7 +71,6 @@ unit WinApi.DirectX.D3DCommon;
 
 {$I MfPack.Fpc.inc}
 
-(*$HPPEMIT '#include <d3dcommon.h>' *)
 
 interface
 
@@ -81,7 +80,6 @@ uses
 
   {$ALIGN ON}
   {$PACKENUM 4}
-  {$WEAKPACKAGEUNIT}
 
   {$IFDEF WIN32}
     {$ALIGN 1}
@@ -974,7 +972,6 @@ const
   D3D_MIN_PRECISION_RESERVED = D3D_MIN_PRECISION(3);  // Reserved for future use
   D3D_MIN_PRECISION_SINT_16 = D3D_MIN_PRECISION(4);  // Min 16 bit/comp. signed integer
   D3D_MIN_PRECISION_UINT_16 = D3D_MIN_PRECISION(5);  // Min 16 bit/comp. unsigned integer
-  {$EXTERNALSYM D3D_MIN_PRECISION_UINT_16}
   // These values are abstractions of width only for use in situations
   // where a general width is needed instead of specific types.  They
   // will never be used in shader operands.

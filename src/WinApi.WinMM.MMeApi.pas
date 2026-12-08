@@ -83,9 +83,6 @@ unit WinApi.WinMM.MMeApi;
 
 interface
 
-(*$HPPEMIT '' *)
-(*$HPPEMIT '#include <mmeapi.h>' *)
-(*$HPPEMIT '' *)
 
 uses
   {WinApi}

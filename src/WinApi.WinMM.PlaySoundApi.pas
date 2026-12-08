@@ -71,7 +71,6 @@ unit WinApi.WinMM.PlaySoundApi;
 
 interface
 
-(*$HPPEMIT '#include <playsoundapi.h>' *)
 
 uses
   {WinApi}

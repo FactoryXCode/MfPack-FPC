@@ -81,9 +81,6 @@ unit WinApi.WinMM.MMiscApi2;
 
 interface
 
-(*$HPPEMIT '' *)
-(*$HPPEMIT '#include <mmiscapi2.h>' *)
-(*$HPPEMIT '' *)
 
 uses
   {WinApi}

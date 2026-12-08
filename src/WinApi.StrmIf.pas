@@ -2668,8 +2668,6 @@ type
   //
   // Note
   //  This interface is not implemented and has been deprecated.
-  //{$HPPEMIT 'DECLARE_DINTERFACE_TYPE(IBPCSatelliteTuner);'}
-  //{$EXTERNALSYM IBPCSatelliteTuner}
   //IBPCSatelliteTuner = interface(IAMTuner)
   //  ['{211A8765-03AC-11d1-8D13-00AA00BD8339}']
   //    function get_DefaultSubChannelTypes(out plDefaultVideoType: LONG;
@@ -2682,7 +2680,6 @@ type
   //
   //end;
   //IID_IBPCSatelliteTuner = IBPCSatelliteTuner;
-  //{$EXTERNALSYM IID_IBPCSatelliteTuner}
 
 
   PTVAudioMode = ^TVAudioMode;

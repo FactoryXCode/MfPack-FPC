@@ -2476,7 +2476,6 @@ const
 
   // Declared afer the declaration of waveformat_tag. (See below)
   //WAVE_FORMAT_PCM                     = $0001;  { Microsoft Corporation }
-  //{$EXTERNALSYM WAVE_FORMAT_PCM}
 
 
   WAVE_FORMAT_ADPCM = $0002;  { Microsoft Corporation }
