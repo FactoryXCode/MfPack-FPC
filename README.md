@@ -719,6 +719,12 @@ Caddy is a 3th party proxy server with much more features than FxServe. Use this
 app as a service, just like FxServe for LAN/WAN streaming.  
 The Caddy version in MfPack is packed in a zip file together with the needed files to run on a server or local PC.  
 The Caddy version also has a CaddyAdmin app, to install, configure and control Caddy as a Windows service.  
+
+
+**DDNS \& routers**  
+  
+A brief explanation and a list of routers that supports DDNS is available [here](https://github.com/FactoryXCode/MfPack-FPC/blob/main/Proxy%20Servers/FxServe/DDNS-Routers.md)  
+  
   
 ---  
 
