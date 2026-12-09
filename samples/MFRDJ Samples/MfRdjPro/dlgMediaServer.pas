@@ -128,6 +128,8 @@ const
   // True  = keep both raw and patched files for diagnostics.
   RDJ_KEEP_RAW_MSE_FRAGMENTS = False;
 
+  WM_RDJ_CAST_DISCOVERY_FINISHED = WM_APP + 151;
+
   // Milestone 15: publish fewer, larger public MSE fragments, with the
   // public fragment duration configurable from setup.  The Media Foundation
   // byte stream still emits small internal moof/mdat chunks, but the public
@@ -420,6 +422,7 @@ type
     FCast: TMfCast;
     FCastDevices: TMfCastDeviceArray;
     FCastWorker: TThread;
+    FCastDiscoveryWorker: TThread;
     FCastLiveByteStream: IMFByteStream;
     FCastLiveStreamLock: SyncObjs.TCriticalSection;
     FCastLiveFragmentCount: Cardinal;
@@ -565,6 +568,7 @@ type
     procedure WmCastError(var Message: TLMessage); message WM_MFCAST_ERROR;
     procedure WmCastFinished(var Message: TLMessage); message WM_MFCAST_FINISHED;
     procedure WmCastLog(var Message: TLMessage); message WM_MFCAST_LOG;
+    procedure WmCastDiscoveryFinished(var Message: TLMessage); message WM_RDJ_CAST_DISCOVERY_FINISHED;
 
     procedure UpdateOnAirLamp(const AOnAir: Boolean);
     procedure UpdateRecorderLamp(const ARecording: Boolean);
@@ -733,6 +737,19 @@ uses
   frmMainMDI;
 
 type
+  TRdjCastDiscoveryWorker = class(TThread)
+  private
+    FCast: TMfCast;
+    FTargetWindow: HWND;
+
+  protected
+    procedure Execute(); override;
+
+  public
+    constructor Create(const ACast: TMfCast;
+                       const ATargetWindow: HWND);
+  end;
+
   TRdjRestartJob = class(TThread)
 
   private
@@ -827,6 +844,39 @@ type
     Status: TMfCastMediaStatus;
     constructor Create(const AStatus: TMfCastMediaStatus);
   end;
+
+constructor TRdjCastDiscoveryWorker.Create(const ACast: TMfCast;
+                                            const ATargetWindow: HWND);
+begin
+
+  inherited Create(True);
+
+  FreeOnTerminate := False;
+  FCast := ACast;
+  FTargetWindow := ATargetWindow;
+end;
+
+
+procedure TRdjCastDiscoveryWorker.Execute();
+var
+  Hr: HRESULT;
+
+begin
+
+  Hr := E_ABORT;
+  try
+    if not Terminated then
+      Hr := FCast.Discover();
+  except
+    Hr := E_UNEXPECTED;
+  end;
+
+  PostMessage(FTargetWindow,
+              WM_RDJ_CAST_DISCOVERY_FINISHED,
+              WPARAM(Hr),
+              LPARAM(Self));
+end;
+
 
 function RDJGetProcessMemoryInfo(Process: THandle;
                                  ppsmemCounters: Pointer;
@@ -2606,31 +2656,35 @@ begin
   else
     CastState := csError;
 
-  btnCastDiscover.Enabled := Assigned(FCast) and (not FCastClosing);
-  cmbCastDevices.Enabled := Assigned(FCast) and (not Assigned(FCastWorker)) and
-    (CastState in [csIdle,
-    csDiscovering,
-    csStopped,
-    csError]);
+  btnCastDiscover.Enabled := Assigned(FCast) and (not FCastClosing) and
+                              (not Assigned(FCastDiscoveryWorker));
+  cmbCastDevices.Enabled := Assigned(FCast) and
+                             (not Assigned(FCastDiscoveryWorker)) and
+                             (not Assigned(FCastWorker)) and
+                             (CastState in [csIdle,
+                                            csDiscovering,
+                                            csStopped,
+                                            csError]);
 
   btnCastLive.Enabled := Assigned(FCast) and
-    (cmbCastDevices.ItemIndex >= 0) and
-    (cmbCastDevices.ItemIndex < Length(FCastDevices)) and
-    (not FPendingCastLive) and
-    (not Assigned(FCastWorker)) and
-    (CastState in [csIdle,
-    csDiscovering,
-    csStopped,
-    csError]);
+                          (cmbCastDevices.ItemIndex >= 0) and
+                          (cmbCastDevices.ItemIndex < Length(FCastDevices)) and
+                          (not FPendingCastLive) and
+                          (not Assigned(FCastDiscoveryWorker)) and
+                          (not Assigned(FCastWorker)) and
+                          (CastState in [csIdle,
+                                         csDiscovering,
+                                         csStopped,
+                                         csError]);
 
   CanControl := Assigned(FCast) and
-    (CastState in [csConnected,
-    csLaunchingReceiver,
-    csPreparingMedia,
-    csBuffering,
-    csPlaying,
-    csPaused,
-    csStopping]);
+                (CastState in [csConnected,
+                               csLaunchingReceiver,
+                               csPreparingMedia,
+                               csBuffering,
+                               csPlaying,
+                               csPaused,
+                               csStopping]);
   btnCastStop.Enabled := CanControl;
   CanSetVolume := CanControl and FCastMediaSessionReady;
   chkCastMuted.Enabled := CanSetVolume;
@@ -2782,6 +2836,27 @@ begin
 end;
 
 
+procedure TfrmMediaServer.WmCastDiscoveryFinished(var Message: TLMessage);
+begin
+
+  if (not Assigned(FCastDiscoveryWorker)) or
+     (LPARAM(FCastDiscoveryWorker) <> Message.LParam) then
+    Exit;
+
+  FCastDiscoveryWorker.WaitFor();
+  FreeAndNil(FCastDiscoveryWorker);
+
+  if FCastClosing then
+    Exit;
+
+  ReloadCastDevices();
+  LogCastResult('Cast discovery',
+                HRESULT(Message.WParam));
+  lblCastState.Caption := MfCastStateToString(FCast.State());
+  UpdateCastControls();
+end;
+
+
 procedure TfrmMediaServer.WmCastDevices(var Message: TLMessage);
 
 begin
@@ -2913,19 +2988,21 @@ end;
 
 
 procedure TfrmMediaServer.btnCastDiscoverClick(Sender: TObject);
-
 begin
 
-  if not Assigned(FCast) then
+  if (not Assigned(FCast)) or FCastClosing or
+     Assigned(FCastDiscoveryWorker) then
     Exit;
 
-  cmbCastDevices.Clear();
-  SetLength(FCastDevices,
-            0);
-
   lblCastState.Caption := 'Discovering...';
-  LogCastResult('Cast discovery',
-                FCast.Discover());
+  FCastDiscoveryWorker := TRdjCastDiscoveryWorker.Create(FCast,
+                                                        Handle);
+  try
+    FCastDiscoveryWorker.Start();
+  except
+    FreeAndNil(FCastDiscoveryWorker);
+    raise;
+  end;
   UpdateCastControls();
 end;
 
@@ -3255,6 +3332,14 @@ begin
   RDJLog('Shutdown',
          'Media server destruction: begin.');
   FCastClosing := True;
+  // Stop discovery before destroying the controller or its UI callbacks.
+  if Assigned(FCastDiscoveryWorker) then
+    begin
+      FCastDiscoveryWorker.Terminate();
+      FCast.StopDiscovery();
+      FCastDiscoveryWorker.WaitFor();
+      FreeAndNil(FCastDiscoveryWorker);
+    end;
   FinishUiJobs;
   RDJLog('Shutdown',
          'Clearing Cast live byte stream: begin.');

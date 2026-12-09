@@ -38,9 +38,22 @@ object LWFileBrowserExDlg: TLWFileBrowserExDlg
     Align = alTop
     Color = 4865081
     TabOrder = 0
+    object Label1: TLabel
+      Left = 290
+      Top = 6
+      Width = 52
+      Height = 17
+      Caption = 'Search...'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWhite
+      Font.Height = -13
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
     object lblLocation: TLabel
-      Left = 10
-      Top = 7
+      Left = 12
+      Top = 6
       Width = 53
       Height = 17
       Caption = 'Location'
@@ -293,12 +306,11 @@ object LWFileBrowserExDlg: TLWFileBrowserExDlg
     Align = alLeft
     Color = 4865081
     TabOrder = 2
-    object lbFolders: TListBox
+    object tvFolders: TTreeView
       Left = 0
       Top = 0
       Width = 270
       Height = 450
-      Style = lbOwnerDrawFixed
       Align = alClient
       Color = 9216
       Font.Charset = DEFAULT_CHARSET
@@ -306,11 +318,15 @@ object LWFileBrowserExDlg: TLWFileBrowserExDlg
       Font.Height = -13
       Font.Name = 'Segoe UI'
       Font.Style = []
-      ItemHeight = 21
+      DefaultItemHeight = 21
       ParentFont = False
       TabOrder = 0
-      OnDblClick = lbFoldersDblClick
-      OnDrawItem = lbFoldersDrawItem
+
+      ReadOnly = True
+      HideSelection = False
+      OnChange = FolderTreeChange
+      OnExpanding = FolderTreeExpanding
+      OnDeletion = FolderTreeDeletion
     end
   end
   object flbFiles: TFileListBox
@@ -343,7 +359,7 @@ object LWFileBrowserExDlg: TLWFileBrowserExDlg
     object lblPreview: TLabel
       Left = 0
       Top = 0
-      Width = 230
+      Width = 48
       Height = 17
       Align = alTop
       Alignment = taCenter

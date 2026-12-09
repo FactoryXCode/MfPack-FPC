@@ -443,6 +443,38 @@ object RdjHeosRemoteForm: TRdjHeosRemoteForm
     Align = alClient
     Color = 4865081
     TabOrder = 1
+    object Bevel6: TBevel
+      Left = 143
+      Top = 36
+      Width = 273
+      Height = 319
+    end
+    object Bevel8: TBevel
+      Left = 429
+      Top = 212
+      Width = 160
+      Height = 72
+    end
+    object Label9: TLabel
+      Left = 439
+      Top = 204
+      Width = 37
+      Height = 13
+      Hint = 'Zone'#39's'
+      Alignment = taCenter
+      AutoSize = False
+      Caption = 'EQ'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWhite
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = [fsBold]
+      ParentFont = False
+      ParentShowHint = False
+      ShowHint = False
+      Transparent = False
+      Layout = tlCenter
+    end
     object Bevel1: TBevel
       Left = 6
       Top = 24
@@ -635,7 +667,7 @@ object RdjHeosRemoteForm: TRdjHeosRemoteForm
       Layout = tlCenter
     end
     object lblBass: TLabel
-      Left = 167
+      Left = 212
       Top = 42
       Width = 26
       Height = 17
@@ -650,8 +682,8 @@ object RdjHeosRemoteForm: TRdjHeosRemoteForm
       WordWrap = True
     end
     object lblTreble: TLabel
-      Left = 264
-      Top = 40
+      Left = 308
+      Top = 42
       Width = 26
       Height = 17
       Alignment = taCenter
@@ -666,8 +698,8 @@ object RdjHeosRemoteForm: TRdjHeosRemoteForm
     end
     object lblToneStatus: TLabel
       Left = 147
-      Top = 286
-      Width = 268
+      Top = 300
+      Width = 263
       Height = 36
       Alignment = taCenter
       AutoSize = False
@@ -728,7 +760,7 @@ object RdjHeosRemoteForm: TRdjHeosRemoteForm
       Layout = tlCenter
     end
     object Label6: TLabel
-      Left = 167
+      Left = 212
       Top = 252
       Width = 26
       Height = 17
@@ -743,7 +775,7 @@ object RdjHeosRemoteForm: TRdjHeosRemoteForm
       WordWrap = True
     end
     object Label7: TLabel
-      Left = 261
+      Left = 306
       Top = 252
       Width = 36
       Height = 17
@@ -794,7 +826,7 @@ object RdjHeosRemoteForm: TRdjHeosRemoteForm
       OnDblClick = BalanceDblClick
     end
     object tbBass: TDnTrackBar
-      Left = 157
+      Left = 202
       Top = 65
       Width = 47
       Height = 192
@@ -831,7 +863,7 @@ object RdjHeosRemoteForm: TRdjHeosRemoteForm
       OnDblClick = ToneDblClick
     end
     object tbTreble: TDnTrackBar
-      Left = 255
+      Left = 300
       Top = 63
       Width = 47
       Height = 192
@@ -867,8 +899,8 @@ object RdjHeosRemoteForm: TRdjHeosRemoteForm
       OnDblClick = ToneDblClick
     end
     object btnTone: TDnButton
-      Left = 249
-      Top = 334
+      Left = 442
+      Top = 225
       Width = 64
       Height = 50
       Hint = 'Enable Bass/Treble'
@@ -1468,6 +1500,23 @@ object RdjHeosRemoteForm: TRdjHeosRemoteForm
       ParentFont = False
       ShadowColor = clAqua
       OnClick = ActionClick
+    end
+    object btnDynamicEQ: TDnButton
+      Left = 512
+      Top = 225
+      Width = 64
+      Height = 50
+      Hint = 'Enable Dynamic EQ'
+      Alignment = taCenter
+      Caption = 'Dynamic EQ'
+      Color = 6899524
+      ColorWhenDown = 10045252
+      ColorWhenUp = 6899524
+      Behavior = bbCheckBox
+      ParentShowHint = False
+      ShowHint = True
+      WordWrap = True
+      OnClick = DynamicEqClick
     end
   end
   object Panel3: TPanel
