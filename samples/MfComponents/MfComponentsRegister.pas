@@ -1,4 +1,4 @@
-unit MfComponentsRegister;
+﻿unit MfComponentsRegister;
 {$mode delphiunicode}
 interface
 
@@ -10,6 +10,7 @@ uses
   QueueTimer,
   ThreadedQueueTimer,
   MfGuiRefreshTimer,
+  MfLWFileBrowser,
   MfPeakMeterEx,
   MfPeakMeter,
   MfPeakMeterMmcs,
@@ -34,6 +35,7 @@ begin
   QueueTimer.Register;
   ThreadedQueueTimer.Register;
   MfGuiRefreshTimer.Register;
+  MfLWFileBrowser.Register;
   MfPeakMeterEx.Register;
   MfPeakMeter.Register;
   MfPeakMeterMmcs.Register;

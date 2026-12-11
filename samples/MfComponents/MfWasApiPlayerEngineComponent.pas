@@ -252,8 +252,8 @@ type
     procedure SetPitchAutoZeroPct(const Value: Double);
     function GetPitchRampMs: Integer;
     procedure SetPitchRampMs(const Value: Integer);
-    function GetVarispeedEnabled: LongBool;
-    procedure SetVarispeedEnabled(const Value: LongBool);
+    function GetVarispeedEnabled: Boolean;
+    procedure SetVarispeedEnabled(const Value: Boolean);
 
   published
 
@@ -303,7 +303,7 @@ type
     property PitchDetentPct: Double read GetPitchDetentPct write SetPitchDetentPct;
     property PitchAutoZeroPct: Double read GetPitchAutoZeroPct write SetPitchAutoZeroPct;
     property PitchRampMs: Integer read GetPitchRampMs write SetPitchRampMs;
-    property VarispeedEnabled: LongBool read GetVarispeedEnabled write SetVarispeedEnabled;
+    property VarispeedEnabled: Boolean read GetVarispeedEnabled write SetVarispeedEnabled;
   end;
 
 procedure Register;
@@ -1282,7 +1282,7 @@ begin
 end;
 
 
-function TMfWasApiPlayerEngine.GetVarispeedEnabled: LongBool;
+function TMfWasApiPlayerEngine.GetVarispeedEnabled: Boolean;
 
 begin
 
@@ -1295,7 +1295,7 @@ begin
 end;
 
 
-procedure TMfWasApiPlayerEngine.SetVarispeedEnabled(const Value: LongBool);
+procedure TMfWasApiPlayerEngine.SetVarispeedEnabled(const Value: Boolean);
 
 begin
 

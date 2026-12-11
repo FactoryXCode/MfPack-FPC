@@ -849,6 +849,11 @@ begin
 
     //if mfStarted then  << See MainFrm finalization section.
     //  MFShutdown;
+    // Release WASAPI services on their owning worker before COM teardown.
+    FEngine.pvAudioStreamVolume := nil;
+    FEngine.pvRenderClient := nil;
+    FEngine.pvAudioClock := nil;
+    FEngine.pvAudioClient := nil;
     CoUninitialize();
   end;
 end;

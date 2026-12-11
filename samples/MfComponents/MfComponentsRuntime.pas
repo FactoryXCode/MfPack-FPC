@@ -17,7 +17,8 @@ uses
   MfPeakMeterEx, MfPeakMeterMmcs, MfPitchTempoComponent, MfPitchTempoMFT, 
   MfWasApiEffectsRack, MfWasApiFxComponentBase, MfWasApiFxIntf, 
   MfWasApiPlayerEngineComponent, PcmLib, QueueTimer, ThreadedQueueTimer, 
-  WasApiEngine;
+  WasApiEngine, MfLWFileBrowser, MfLWFileBrowserDialog, 
+  MfLWFileBrowserNetwork, MfLWFileBrowserPlatform, MfLWFileBrowserFileControls;
 
 implementation
 
