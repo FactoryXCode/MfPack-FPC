@@ -1202,4 +1202,9 @@ object MainMDIFrm: TMainMDIFrm
     Left = 1130
     Top = 78
   end
+  object FileBrowser: TMfLWFileBrowser
+    FileFilter = fbxGraphics
+    Left = 24
+    Top = 24
+  end
 end

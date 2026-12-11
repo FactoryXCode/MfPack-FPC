@@ -59,8 +59,6 @@ WinApi.ComBaseApi,
   RDJ.HeosAudioServer in 'RDJ.HeosAudioServer.pas',
   RDJ.HeosAacEncoder in 'RDJ.HeosAacEncoder.pas',
   dlgAudioDevices in 'dlgAudioDevices.pas' {AudioDevicesDlg},
-  LWFileBrowserExDlg in 'LWFileBrowserExDlg.pas' {LWFileBrowserExDlg},
-  RDJ_NetWorkStationsScanner in 'RDJ_NetWorkStationsScanner.pas',
   RDJ.RdjPro.Compositor in 'RDJ.RdjPro.Compositor.pas',
   RDJ.RdjPro.AudioQueue in 'RDJ.RdjPro.AudioQueue.pas',
   RDJ.RdjPro.CaptureEngine in 'RDJ.RdjPro.CaptureEngine.pas',
@@ -88,11 +86,10 @@ begin
    Application.Initialize;
    Application.Title:='RDJ Pro';
    Application.CreateForm(TMainMDIFrm,MainMDIFrm);
-   Application.CreateForm(TLWFileBrowserExDlg,DlgLWFileBrowserEx);
    Application.CreateForm(TfrmMediaServer,fMediaServer);
    if ParamStr(1)='--smoke' then Application.ProcessMessages else Application.Run;
   finally
-   FreeAndNil(fMediaServer);FreeAndNil(DlgLWFileBrowserEx);FreeAndNil(MainMDIFrm);
+   FreeAndNil(fMediaServer);FreeAndNil(MainMDIFrm);
    CoUninitialize;ClearExceptions(False);SetExceptionMask(SavedMask);
   end;
  except

@@ -65,6 +65,7 @@ unit dlgMediaServer;
 interface
 
 uses
+  MfLWFileBrowser,
   Rdj.Thread,
   Rdj.Dispatch,
   Generics.Collections,
@@ -110,7 +111,6 @@ uses
   {Application}
   MPxpButton,
   RDJ_Common,
-  LWFileBrowserExDlg,
   RDJ.RdjPro.CaptureEngine,
   RDJ.RdjPro.Mp4Recorder,
   RDJ.RdjPro.BroadcastFmp4Recorder,
@@ -306,6 +306,7 @@ type
 
 
   TfrmMediaServer = class(TForm)
+    FileBrowser: TMfLWFileBrowser;
     pnlCaption: TPanel;
     shpOnAirCap: TShape;
     lblCaption: TLabel;
@@ -3167,6 +3168,9 @@ procedure TfrmMediaServer.FormCreate(Sender: TObject);
 
 begin
 
+  // Keep the designer background neutral for nonvisual component captions.
+  Color := TColor($00002400);
+
   FUiDispatch := TRdjDispatcher.Create;
   FUiJobs := (TObjectList < TThread > .Create(True));
 
@@ -3947,14 +3951,8 @@ begin
 
   Result := '';
 
-  if not Assigned(DlgLWFileBrowserEx) then
-    DlgLWFileBrowserEx := TLWFileBrowserExDlg.Create(Self);
-
-  DlgLWFileBrowserEx.FileFilter := fbxGraphics;
-  DlgLWFileBrowserEx.ShowModal();
-
-  if (DlgLWFileBrowserEx.ModalResult = mrOk) then
-    Result := DlgLWFileBrowserEx.FileURI;
+  if FileBrowser.Execute then
+    Result := FileBrowser.FileURI;
 end;
 
 

@@ -2065,4 +2065,9 @@ object frmChannelDeck: TfrmChannelDeck
       Transparent = False
     end
   end
+  object FileBrowser: TMfLWFileBrowser
+    FileFilter = fbxAudio
+    Left = 24
+    Top = 24
+  end
 end

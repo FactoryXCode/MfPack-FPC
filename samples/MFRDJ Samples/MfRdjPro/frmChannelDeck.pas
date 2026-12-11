@@ -65,6 +65,7 @@ unit frmChannelDeck;
 interface
 
 uses
+  MfLWFileBrowser,
   Rdj.Platform,
   LMessages,
   LCLType,
@@ -112,7 +113,6 @@ uses
   RDJ.TrackLibrary,
   RDJ.PlaylistManager,
   RDJ.FilenameParser,
-  LWFileBrowserExDlg, // Select single file.
   // Controls
   MPxpButton,
   MfTrackBar,
@@ -130,6 +130,7 @@ const
 type
 
   TfrmChannelDeck = class(TLockedMdiChildForm)
+    FileBrowser: TMfLWFileBrowser;
     pnlMid: TPanel;
     pnlTop: TPanel;
     pmLeft: TMfPeakMeterMmcs;
@@ -1547,11 +1548,8 @@ begin
 
   StopPlaylistMode();
 
-  DlgLWFileBrowserEx.FileFilter := fbxAudio;
-  DlgLWFileBrowserEx.ShowModal;
-
-  if (DlgLWFileBrowserEx.ModalResult = mrOk) then
-    SelectedFile := DlgLWFileBrowserEx.FileURI
+  if FileBrowser.Execute then
+    SelectedFile := FileBrowser.FileURI
   else
     Exit;
 

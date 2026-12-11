@@ -65,6 +65,7 @@ unit frmMainMDI;
 interface
 
 uses
+  MfLWFileBrowser,
   Rdj.Dispatch,
   Rdj.Platform,
   LMessages,
@@ -179,6 +180,7 @@ type
   end;
 
   TMainMDIFrm = class(TForm)
+    FileBrowser: TMfLWFileBrowser;
     pnlCaption: TPanel;
     btnExit: TMPxpButton;
     btnSetup: TMPxpButton;
@@ -491,7 +493,6 @@ uses
   {System}
   IniFiles,
   {Application}
-  LWFileBrowserExDlg,
   RDJ.PlaylistDb,
   RDJ.Log;
 
@@ -2546,16 +2547,10 @@ var
 
 begin
 
-  if not Assigned(DlgLWFileBrowserEx) then
-    DlgLWFileBrowserEx := TLWFileBrowserExDlg.Create(Self);
-
-  DlgLWFileBrowserEx.FileFilter := fbxGraphics;
-  DlgLWFileBrowserEx.ShowModal;
-
-  if (DlgLWFileBrowserEx.ModalResult = mrOk) then
+  if FileBrowser.Execute then
     begin
 
-      FileName := DlgLWFileBrowserEx.FileURI;
+      FileName := FileBrowser.FileURI;
 
       if not FileExists(FileName) then
         Exit;

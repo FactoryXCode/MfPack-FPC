@@ -67,6 +67,7 @@ interface
 {$WARN SYMBOL_PLATFORM OFF}
 
 uses
+  MfLWFileBrowser,
   FxProxy.Dialogs,
   Rdj.Platform,
   LMessages,
@@ -103,13 +104,13 @@ uses
   RDJ.PlaylistManager,
   RDJ.LibraryScanner,
   RDJ.LibraryScanThread,
-  LWFileBrowserExDlg,
   MPxpButton,
   frmTagEditor;
 
 type
 
   TfrmPlaylistEditor = class(TForm)
+    FileBrowser: TMfLWFileBrowser;
     pnlBottom: TPanel;
     lblStatus: TLabel;
     pnlClient: TPanel;
@@ -978,14 +979,11 @@ procedure TfrmPlaylistEditor.btnOpenFileClick(Sender: TObject);
 
 begin
 
-  DlgLWFileBrowserEx.FileFilter := fbxAudio;
-  DlgLWFileBrowserEx.ShowModal;
-
-  if (DlgLWFileBrowserEx.ModalResult = mrOk) then
+  if FileBrowser.Execute then
     begin
 
-      edFileName.Text := DlgLWFileBrowserEx.FileName;
-      edFileName.Hint := DlgLWFileBrowserEx.FileURI;
+      edFileName.Text := FileBrowser.FileName;
+      edFileName.Hint := FileBrowser.FileURI;
     end
   else
     begin

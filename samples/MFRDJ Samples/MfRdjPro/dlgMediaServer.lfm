@@ -8,7 +8,7 @@ object frmMediaServer: TfrmMediaServer
   Caption = 'Media Server'
   ClientHeight = 683
   ClientWidth = 845
-  Color = 9216
+  Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -12
@@ -1719,5 +1719,10 @@ object frmMediaServer: TfrmMediaServer
     OnTimer = tmrTimeTimer
     Left = 622
     Top = 694
+  end
+  object FileBrowser: TMfLWFileBrowser
+    FileFilter = fbxGraphics
+    Left = 24
+    Top = 24
   end
 end
