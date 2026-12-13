@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = "factoryx-radio-pwa-v1";
+const CACHE_NAME = "factoryx-radio-pwa-v2-listeners";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -36,6 +36,7 @@ self.addEventListener("activate", function (event) {
 function isLiveStreamRequest(url) {
   return url.pathname.indexOf("/stream/") === 0 ||
          url.pathname === "/nowplaying.json" ||
+         url.pathname === "/listeners.json" ||
          url.pathname.endsWith("/live.json") ||
          url.pathname.endsWith(".m4s") ||
          url.pathname.endsWith(".mp4");

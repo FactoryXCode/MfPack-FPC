@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -353,6 +353,7 @@
     footer b { color: var(--cyan); }
     .connection { color: var(--green); font-weight: 800; }
     .copyright { text-align: right; }
+    .listener-count { text-align: center; white-space: nowrap; }
 
     .text-changing { animation: textChange .42s ease both; }
     @keyframes textChange {
@@ -510,7 +511,7 @@
       border: 0;
     }
     footer {
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
       margin: 0 18px;
       border: 1px solid rgba(0,229,255,.24);
       border-top: 0;
@@ -522,7 +523,7 @@
       .show-panel, .broadcast-card .cover-frame { min-height: 240px; }
       .show-panel { border-right: 4px solid rgba(1,8,14,.92); border-bottom: 0; }
       .card { margin: 12px; }
-      footer { grid-template-columns: minmax(0, 1fr) auto; text-align: left; }
+      footer { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); text-align: left; }
       .copyright { text-align: right; }
     }
     @media (max-width: 620px) {
@@ -547,8 +548,9 @@
       .audio-row { align-items: flex-end; justify-content: flex-end; margin-top: 0; }
       .broadcast-card .btn.primary { min-height: 36px; padding: 0 12px; font-size: 11px; }
       .player-section { margin: 12px 12px 0; }
-      footer { margin: 0 12px; gap: 8px; padding: 16px 14px calc(18px + var(--safe-bottom)); font-size: 11px; }
+      footer { grid-template-columns: minmax(0, 1fr) auto; margin: 0 12px; gap: 8px; padding: 16px 14px calc(18px + var(--safe-bottom)); font-size: 11px; }
       .player-section .video-frame { height: clamp(320px, 58vw, 520px); }
+      .listener-count { grid-column: 1 / -1; grid-row: 2; }
       .divider { display: none; }
       .debug-line { width: 100%; margin-left: 0; }
     }
@@ -597,6 +599,7 @@
 
       <footer>
         <div><b>FactoryXradio</b></div>
+        <div class="listener-count">Active listeners: <b id="listeners">—</b></div>
         <div class="copyright">© <span id="year"></span> FactoryX</div>
       </footer>
     </div>
@@ -1264,6 +1267,28 @@
       }
     }
 
+    let fallbackListeners = "";
+
+    function validListenerCount(value) {
+      if (value === null || value === undefined || String(value).trim() === "") return null;
+      const count = Number(value);
+      return Number.isSafeInteger(count) && count >= 0 ? count : null;
+    }
+
+    async function loadListeners() {
+      try {
+        const response = await fetch("/listeners.json?ts=" + Date.now(), { cache: "no-store" });
+        if (!response.ok) throw new Error("Listener statistics unavailable");
+        const data = await response.json();
+        const count = validListenerCount(data.count);
+        if (count === null) throw new Error("Invalid listener count");
+        setText("listeners", count.toLocaleString());
+      } catch (e) {
+        const fallback = validListenerCount(fallbackListeners);
+        setText("listeners", fallback === null ? "—" : fallback.toLocaleString());
+      }
+    }
+
     function applyNowPlaying(info) {
       const live = info || {};
       const displayDjName = firstText(live.djName, live.dj, DEFAULT_INFO.djName);
@@ -1278,7 +1303,7 @@
       setTextAnimated("playerShowName", displayShowName);
       setTextAnimated("trackArtist", displayArtist);
       setTextAnimated("trackTitle", displayTitle);
-      setText("listeners", displayListeners);
+      fallbackListeners = displayListeners;
       setCover(displayCover);
       document.title = displayTitle ? displayStation + " - " + displayTitle : displayStation;
       setImage("heroImage", firstText(live.heroImage, DEFAULT_INFO.heroImage, "/artwork/hero.jpg"));
@@ -1310,6 +1335,8 @@
     setCover("/artwork/cover_default.jpg");
     loadNowPlaying();
     setInterval(loadNowPlaying, 10000);
+    loadListeners();
+    setInterval(loadListeners, 5000);
   </script>
 </body>
 </html>

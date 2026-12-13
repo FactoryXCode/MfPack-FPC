@@ -1196,9 +1196,10 @@ object MainMDIFrm: TMainMDIFrm
       end
     end
   end
-  object tmrClock: TTimer
+  object tmrUiRefresh: TMfGuiRefreshTimer
     Enabled = False
-    OnTimer = tmrClockTimer
+    Interval = 1000
+    OnTimer = RefreshUi
     Left = 1130
     Top = 78
   end
