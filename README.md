@@ -30,13 +30,12 @@ MfPack-FPC is a Delphi port to Free Pascal/Lazarus for Microsoft Media Foundatio
 # MfPack-FPC Version 4.1.0  
 FPC/Lazarus version 3.2.2 (64 bit)  
 SDK version: 10.0.28000.2705 (Windows 11).  
-  
-  
+   
   
 **Important note:**  
 The latest Windows 11 versions do not support Dolby AC-3 and H.265 (hvec) encoders.  
 Those you can buy from Microsoft Store or download elsewhere.  
-To preserve Dolby AC-3 from Windows versions 23H2 and earlier, read [this](https://github.com/FactoryXCode/MfPack-FPC/blob/main/Docs/Dolby%20for%20Windows%2011.txt)   
+To preserve Dolby AC-3 and HEVC codecs from Windows versions 23H2 and earlier, read [this](https://github.com/FactoryXCode/MfPack-FPC/blob/main/Docs/Dolby%20for%20Windows%2011.txt)  
   
 ---
   
