@@ -1,7 +1,9 @@
 # Core Dolby AC-3 and HEVC MFT Files
   
 Windows versions that contained the Dolby AC-3 codec are versions 23H2 and earlier, if those versions where updated to the latest version, these codecs are still there.  
-  
+Fresh Windows installations after 23H2 do not contain these codecs anymore.  
+
+**Where to find the Dolby MFT libraries**
 Dolby MFT files are located in C:\Windows\System32 (64 bit applications) and C:\Windows\SysWOW64 (32-bit applications).  
   
 Copy these specific DLL files to both C:\Windows\System32 (64-bit) and C:\Windows\SysWOW64 (32-bit):  
