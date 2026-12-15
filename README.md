@@ -1,10 +1,10 @@
 ﻿# About MfPack-FPC
   
-MfPack-FPC is a Delphi port to Free Pascal/Lazarus for Microsoft Media Foundation and related API's.
+MfPack-FPC is a Delphi port to Free Pascal/Lazarus for Microsoft Media Foundation and related APIs.
   
-# MfPack-FPC covers the following API's:
+# MfPack-FPC covers the following APIs:
   
-- Core Audio API's:
+- Core Audio APIs:
   * Windows Audio Session API (WASAPI) 
   * DeviceTopology API
   * EndpointVolume API
@@ -17,7 +17,7 @@ MfPack-FPC is a Delphi port to Free Pascal/Lazarus for Microsoft Media Foundatio
 - MPEG2 API.
 - The complete Windows Media (WinMM) API.
   
-# MfPack-FPC API's and Samples
+# MfPack-FPC APIs and Samples
   
 - MfPack Cast V2.2 API.
 - MfPack FxServe V1.1 API.
