@@ -32,5 +32,5 @@ regsvr32 C:\Windows\SysWOW64\DolbyDecMFT.dll
 • UWP / Modern Windows Apps: Modern store apps (such as the newer Windows Media Player) also require the Microsoft.DolbyAudioExtensions AppX package to use the decoder, which is separate from the Win32 Media Foundation DLLs.  
   
 **Downloads**  
-The Microsoft.DolbyAudioExtensions and HEVC AppX packages can be found [here](Redist)  
+The Microsoft.DolbyAudioExtensions and HEVC AppX packages can be found [here](https://github.com/FactoryXCode/MfPack-FPC/tree/main/Redist)  
   
