@@ -130,7 +130,9 @@ type
                              const ASortOrder: Integer;
                              const ACueInMs: Int64 = 0;
                              const ACueOutMs: Int64 = 0;
-                             const AUserNote: string = ''): Integer;
+                             const AUserNote: string = '';
+                             const AAudioStatus: TRdjAudioStatus = rasUnchecked;
+                             const AAudioCheckResult: LongInt = 0): Integer;
 
     procedure BeginTx();
     procedure CommitTx();
@@ -466,6 +468,9 @@ begin
     '  FOREIGN KEY (TrackID) REFERENCES Tracks(TrackID)' +
     ');');
 
+  AddColumnIfMissing('PlaylistItems', 'AudioStatus', 'AudioStatus INTEGER DEFAULT 0');
+  AddColumnIfMissing('PlaylistItems', 'AudioCheckResult', 'AudioCheckResult INTEGER DEFAULT 0');
+
   AddColumnIfMissing('Tracks',
                      'BitrateKbps',
                      'BitrateKbps INTEGER DEFAULT 0');
@@ -745,7 +750,9 @@ function TRDJPlaylistDb.AddPlaylistItem(const APlaylistID: Integer;
                                         const ASortOrder: Integer;
                                         const ACueInMs: Int64 = 0;
                                         const ACueOutMs: Int64 = 0;
-                                        const AUserNote: string = ''): Integer;
+                                        const AUserNote: string = '';
+                             const AAudioStatus: TRdjAudioStatus = rasUnchecked;
+                             const AAudioCheckResult: LongInt = 0): Integer;
 var
   Q: TFDQuery;
 
@@ -756,9 +763,9 @@ begin
   try
     Q.Connection := FConnection;
     Q.SQL.Text := 'INSERT INTO PlaylistItems (' +
-      '  PlaylistID, TrackID, SortOrder, CueInMs, CueOutMs, UserNote' +
+      '  PlaylistID, TrackID, SortOrder, CueInMs, CueOutMs, UserNote, AudioStatus, AudioCheckResult' +
       ') VALUES (' +
-      '  :PlaylistID, :TrackID, :SortOrder, :CueInMs, :CueOutMs, :UserNote' +
+      '  :PlaylistID, :TrackID, :SortOrder, :CueInMs, :CueOutMs, :UserNote, :AudioStatus, :AudioCheckResult' +
       ')';
 
     Q.ParamByName('PlaylistID').AsInteger := APlaylistID;
@@ -767,6 +774,8 @@ begin
     Q.ParamByName('CueInMs').AsLargeInt := ACueInMs;
     Q.ParamByName('CueOutMs').AsLargeInt := ACueOutMs;
     Q.ParamByName('UserNote').AsWideString := AUserNote;
+    Q.ParamByName('AudioStatus').AsInteger := Ord(AAudioStatus);
+    Q.ParamByName('AudioCheckResult').AsInteger := AAudioCheckResult;
     Q.ExecSQL;
 
     Result := QueryInt('SELECT last_insert_rowid()');
