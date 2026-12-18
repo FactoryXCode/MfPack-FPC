@@ -60,18 +60,12 @@
 //==============================================================================
 unit RDJ.M3u8;
 
-{$IFDEF FPC}
 {$I MfPack.Fpc.inc}
-{$ENDIF}
 
 interface
 
 uses
-{$IFDEF FPC}
   Windows, SysUtils, Classes, Generics.Collections,
-{$ELSE}
-  Winapi.Windows, System.SysUtils, System.Classes, System.Generics.Collections,
-{$ENDIF}
   RDJ.PlaylistTypes;
 
 type
@@ -147,11 +141,7 @@ var
 
       DisplayTitle := '';
       DurationMs := 0;
-{$IFDEF FPC}
       FormatSettings := DefaultFormatSettings;
-{$ELSE}
-      FormatSettings := TFormatSettings.Create;
-{$ENDIF}
       FormatSettings.DecimalSeparator := '.';
       for I := 0 to Lines.Count - 1 do
       begin

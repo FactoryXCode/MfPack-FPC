@@ -272,6 +272,7 @@ type
     procedure ApplyExternalCrossFadeDelta(const ADelta: Double);
     procedure StartCapture();
     procedure StopCapture();
+    procedure StopForPlanner;
     function IsCapturing(): Boolean;
   end;
 
@@ -805,6 +806,28 @@ begin
       lblStatus.Hint := lblStatus.Caption;
     end
   else if Assigned(MainMDIFrm) then
+    MainMDIFrm.RefreshNowPlayingSource();
+end;
+
+
+procedure TfrmLoopbackDeck.StopForPlanner;
+var
+  Hr: HRESULT;
+
+begin
+
+  if not Assigned(FEngine) then
+    Exit;
+  Hr := FEngine.Stop();
+  if not FClosing then
+    begin
+
+      UpdateMixerChannelState();
+      UpdateUiState();
+    end;
+  if FAILED(Hr) then
+    raise Exception.CreateFmt('Loopback stop failed: 0x%.8x', [Cardinal(Hr)]);
+  if Assigned(MainMDIFrm) then
     MainMDIFrm.RefreshNowPlayingSource();
 end;
 

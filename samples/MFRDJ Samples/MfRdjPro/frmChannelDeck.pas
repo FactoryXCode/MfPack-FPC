@@ -129,6 +129,9 @@ const
 
 type
 
+  TRDJPlannerBoundaryEvent = procedure(Sender: TObject;
+                                       var AHandled: Boolean) of object;
+
   TfrmChannelDeck = class(TLockedMdiChildForm)
     FileBrowser: TMfLWFileBrowser;
     pnlMid: TPanel;
@@ -257,6 +260,12 @@ type
 
   private
 
+    FPlannerGain: Double;
+    FOnPlannerBoundary: TRDJPlannerBoundaryEvent;
+    FOnPlannerPlaylistFinished: TNotifyEvent;
+    FOnPlannerManualOverride: TNotifyEvent;
+    FOnPlannerFault: TNotifyEvent;
+
     FChannelIndex: Integer;
     FFileName: UnicodeString;
     FAudioDuration: LONGLONG;
@@ -358,18 +367,31 @@ type
 
   protected
 
+    procedure TogglePlayback();
     function OpenPlaylistMedia(const AFileName: string): HRESULT; virtual;
     function AdvancePlaylistEntry(const ADirection: Integer;
                                   const AAutoStart: Boolean): HRESULT;
 
   public
 
+    procedure SetPlannerGain(const AGain: Double); virtual;
+
+    property OnPlannerBoundary: TRDJPlannerBoundaryEvent
+      read FOnPlannerBoundary write FOnPlannerBoundary;
+    property OnPlannerPlaylistFinished: TNotifyEvent
+      read FOnPlannerPlaylistFinished write FOnPlannerPlaylistFinished;
+    property OnPlannerManualOverride: TNotifyEvent
+      read FOnPlannerManualOverride write FOnPlannerManualOverride;
+    property OnPlannerFault: TNotifyEvent
+      read FOnPlannerFault write FOnPlannerFault;
+
     // Playlist
-    function PlayPlaylistByID(const APlaylistID: Integer): HRESULT;
+    procedure StopForPlanner; virtual;
+    function PlayPlaylistByID(const APlaylistID: Integer): HRESULT; virtual;
     function LoadPlaylistByID(const APlaylistID: Integer): HRESULT;
     //function PlaySingleTrack(const ATrackFileName: string): HRESULT;
     function LoadSingleTrack(const ATrackFileName: string;
-                             const APlayAfterLoad: Boolean = False): HRESULT;
+                             const APlayAfterLoad: Boolean = False): HRESULT; virtual;
 
     procedure StopPlaylistMode();
     procedure RepublishBroadcastNowPlaying();
@@ -413,6 +435,16 @@ end;
 
 
 procedure TfrmChannelDeck.btnPlayPauseClick(Sender: TObject);
+begin
+
+  if Assigned(FOnPlannerManualOverride) then
+    FOnPlannerManualOverride(Self);
+
+  TogglePlayback();
+end;
+
+
+procedure TfrmChannelDeck.TogglePlayback();
 var
   hr: HResult;
 
@@ -474,11 +506,29 @@ begin
 end;
 
 
+procedure TfrmChannelDeck.StopForPlanner;
+var
+  Hr: HRESULT;
+
+begin
+
+  StopPlaylistMode();
+  if not Assigned(FDeckEngine) then
+    Exit;
+  Hr := FDeckEngine.Stop();
+  if FAILED(Hr) then
+    raise Exception.CreateFmt('Channel stop failed: 0x%.8x', [Cardinal(Hr)]);
+end;
+
+
 procedure TfrmChannelDeck.btnStopClick(Sender: TObject);
 var
   hr: HResult;
 
 begin
+
+  if Assigned(FOnPlannerManualOverride) then
+    FOnPlannerManualOverride(Self);
 
   // Do NOT stop playlist mode here.
   // Stop should stop transport only, while keeping the playlist armed.
@@ -536,6 +586,8 @@ end;
 procedure TfrmChannelDeck.FormCreate(Sender: TObject);
 
 begin
+
+  FPlannerGain := 1.0;
 
   // No form caption
   SetWindowLong(Handle,
@@ -1065,8 +1117,28 @@ begin
                                tbBalance.Position,
                                AVolL,
                                AVolR);
+  AVolL := AVolL * FPlannerGain;
+  AVolR := AVolR * FPlannerGain;
 end;
 
+
+procedure TfrmChannelDeck.SetPlannerGain(const AGain: Double);
+var
+  Gain: Double;
+
+begin
+
+  Gain := AGain;
+  if Gain < 0 then
+    Gain := 0;
+  if Gain > 1 then
+    Gain := 1;
+  if Abs(FPlannerGain - Gain) < 0.00001 then
+    Exit;
+
+  FPlannerGain := Gain;
+  UpdateMixerChannelState();
+end;
 
 // Calculates volume gains left/right/balance.
 procedure TfrmChannelDeck.SetVolumeChannels(AInvert: Boolean);
@@ -1370,6 +1442,9 @@ function TfrmChannelDeck.PlayPlaylistByID(const APlaylistID: Integer): HRESULT;
 
 begin
 
+  if Assigned(FOnPlannerManualOverride) then
+    FOnPlannerManualOverride(Self);
+
   Result := E_FAIL;
 
   if (APlaylistID <= 0) then
@@ -1412,6 +1487,9 @@ end;
 function TfrmChannelDeck.LoadPlaylistByID(const APlaylistID: Integer): HRESULT;
 
 begin
+
+  if Assigned(FOnPlannerManualOverride) then
+    FOnPlannerManualOverride(Self);
 
   Result := E_FAIL;
 
@@ -1507,6 +1585,9 @@ var
   hr: HRESULT;
 
 begin
+
+  if Assigned(FOnPlannerManualOverride) then
+    FOnPlannerManualOverride(Self);
 
   if (Trim(ATrackFileName) = '') then
     begin
@@ -1696,8 +1777,9 @@ begin
 
   Result := S_OK;
 
+  // Automatic track changes retain the planner's ownership of this channel.
   if AAutoStart then
-    btnPlayPauseClick(Self);
+    TogglePlayback();
 end;
 
 
@@ -2102,6 +2184,7 @@ end;
 procedure TfrmChannelDeck.DeckEngineEnded(Sender: TObject);
 var
   hr: HResult;
+  Handled: Boolean;
 
 begin
 
@@ -2116,10 +2199,18 @@ begin
       Exit;
     end;
 
+  Handled := False;
+  if Assigned(FOnPlannerBoundary) then
+    FOnPlannerBoundary(Self, Handled);
+  if Handled then
+    Exit;
+
   if FPlayingPlaylist then
     begin
 
-      PlayNextPlaylistEntry();
+      hr := PlayNextPlaylistEntry();
+      if FAILED(hr) and Assigned(FOnPlannerPlaylistFinished) then
+        FOnPlannerPlaylistFinished(Self);
       Exit;
     end;
 
@@ -2155,6 +2246,8 @@ begin
   lblStatus.Caption := Format('%s (error 0x%.8x)',
                               [Msg, Cardinal(Hr)]);
   lblStatus.Hint := lblStatus.Caption;
+  if Assigned(FOnPlannerFault) then
+    FOnPlannerFault(Self);
 end;
 
 
@@ -2663,6 +2756,9 @@ procedure TfrmChannelDeck.btnPlayListNextClick(Sender: TObject);
 
 begin
 
+  if Assigned(FOnPlannerManualOverride) then
+    FOnPlannerManualOverride(Self);
+
   if FPlayingPlaylist then
     begin
 
@@ -2675,6 +2771,9 @@ end;
 procedure TfrmChannelDeck.btnPlayListPrevClick(Sender: TObject);
 
 begin
+
+  if Assigned(FOnPlannerManualOverride) then
+    FOnPlannerManualOverride(Self);
 
   if FPlayingPlaylist then
     begin

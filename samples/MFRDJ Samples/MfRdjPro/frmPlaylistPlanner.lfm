@@ -1,0 +1,983 @@
+object frmPlaylistPlanner: TfrmPlaylistPlanner
+  ShowHint = True
+  Left = 0
+  Top = 0
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsDialog
+  Caption = 'Playlist planner'
+  ClientHeight = 764
+  ClientWidth = 1264
+  Color = 5850948
+  Constraints.MinHeight = 804
+  Constraints.MinWidth = 1280
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWhite
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  FormStyle = fsStayOnTop
+  KeyPreview = True
+  Position = poOwnerFormCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnClose = FormClose
+  OnHide = FormHide
+  OnKeyDown = FormKeyDown
+  OnShow = FormShow
+  PixelsPerInch = 96
+  object pnlPlannerClient: TPanel
+    Hint = 'Arrange playlists into a sequence or a clock-based schedule.'
+    Left = 0
+    Top = 0
+    Width = 1264
+    Height = 670
+    Align = alClient
+    BevelOuter = bvNone
+    Color = 5850948
+    ParentColor = False
+    TabOrder = 0
+    object pnlPlannerToolbar: TPanel
+      Hint = 'Select, save, check and control a plan.'
+      Left = 0
+      Top = 0
+      Width = 1264
+      Height = 136
+      Align = alTop
+      BevelOuter = bvNone
+      Color = 5850948
+      ParentColor = False
+      TabOrder = 0
+      object PlannerPlans: TComboBox
+        Hint = 'Open a saved plan. Save your changes before choosing another plan.'
+        Left = 10
+        Top = 14
+        Width = 230
+        Height = 24
+        Style = csOwnerDrawFixed
+        Color = 9216
+        Font.Color = clAqua
+        Font.Height = -13
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        OnChange = SelectPlan
+      end
+      object PlannerName: TEdit
+        Hint = 'Enter the name used to save and identify this plan.'
+        Left = 250
+        Top = 14
+        Width = 300
+        Height = 24
+        Color = 9216
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        ParentFont = False
+        Text = 'New plan'
+        OnChange = Changed
+      end
+      object btnNewPlan: TMPxpButton
+        Hint = 'Create a new plan. You will be asked before unsaved changes are discarded.'
+        Left = 560
+        Top = 6
+        Width = 70
+        Height = 40
+        Alignment = taCenter
+        AllowAllUp = True
+        Caption = 'New'
+        Color = 6303744
+        ColorWhenDown = 11363625
+        ColorWhenUp = 6303744
+        ColorStyle = lcsQuicken
+        Behavior = bbPushButton
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        HotTrackColor = 5850948
+        LightColor = 12348265
+        ParentColor = False
+        ParentFont = False
+        ShadowColor = clSkyBlue
+        Style = bsModern
+        OnClick = NewPlan
+      end
+      object btnSavePlan: TMPxpButton
+        Hint = 'Save this plan and pending entry edits. A running plan uses the changes after you restart or rearm it.'
+        Left = 640
+        Top = 6
+        Width = 70
+        Height = 40
+        Alignment = taCenter
+        AllowAllUp = True
+        Caption = 'Save'
+        Color = 6303744
+        ColorWhenDown = 11363625
+        ColorWhenUp = 6303744
+        ColorStyle = lcsQuicken
+        Behavior = bbPushButton
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        HotTrackColor = 5850948
+        LightColor = 12348265
+        ParentColor = False
+        ParentFont = False
+        ShadowColor = clSkyBlue
+        Style = bsModern
+        OnClick = SavePlan
+      end
+      object btnDeletePlan: TMPxpButton
+        Hint = 'Delete this saved plan after confirmation. Source playlists and media files are preserved.'
+        Left = 720
+        Top = 6
+        Width = 70
+        Height = 40
+        Alignment = taCenter
+        AllowAllUp = True
+        Caption = 'Delete'
+        Color = 6303744
+        ColorWhenDown = 11363625
+        ColorWhenUp = 6303744
+        ColorStyle = lcsQuicken
+        Behavior = bbPushButton
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        HotTrackColor = 5850948
+        LightColor = 12348265
+        ParentColor = False
+        ParentFont = False
+        ShadowColor = clSkyBlue
+        Style = bsModern
+        OnClick = DeletePlan
+      end
+      object btnCheckPlan: TMPxpButton
+        Hint = 'Check plan settings, playlist contents and bumper/artwork file references. This does not save the plan or test every audio file.'
+        Left = 800
+        Top = 6
+        Width = 100
+        Height = 40
+        Alignment = taCenter
+        AllowAllUp = True
+        Caption = 'Check plan'
+        Color = 6303744
+        ColorWhenDown = 11363625
+        ColorWhenUp = 6303744
+        ColorStyle = lcsQuicken
+        Behavior = bbPushButton
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        HotTrackColor = 5850948
+        LightColor = 12348265
+        ParentColor = False
+        ParentFont = False
+        ShadowColor = clSkyBlue
+        Style = bsModern
+        OnClick = CheckPlan
+      end
+      object PlannerChannels: TComboBox
+        Hint = 'Choose the channel this plan controls. Its existing output, volume and shuffle settings apply.'
+        Left = 10
+        Top = 54
+        Width = 130
+        Height = 24
+        Style = csOwnerDrawFixed
+        Color = 9216
+        Font.Color = clAqua
+        Font.Height = -13
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        OnChange = Changed
+      end
+      object btnStartNow: TMPxpButton
+        Hint = 'Timed: join today''s active slot, then repeat on selected weekdays. A 00:00 first entry restarts at midnight if the next day is selected. Untimed: play once from entry 1.'
+        Left = 150
+        Top = 46
+        Width = 120
+        Height = 40
+        Alignment = taCenter
+        AllowAllUp = True
+        Caption = 'Start now'
+        Color = 6303744
+        ColorWhenDown = 11363625
+        ColorWhenUp = 6303744
+        ColorStyle = lcsQuicken
+        Behavior = bbPushButton
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        HotTrackColor = 5850948
+        LightColor = 12348265
+        ParentColor = False
+        ParentFont = False
+        ShadowColor = clSkyBlue
+        Style = bsModern
+        OnClick = StartNow
+      end
+      object btnArmSchedule: TMPxpButton
+        Hint = 'Follow the clock and selected weekdays from the first run. A 00:00 first entry restarts at midnight on selected days. No days selected means one run today.'
+        Left = 280
+        Top = 46
+        Width = 120
+        Height = 40
+        Alignment = taCenter
+        AllowAllUp = True
+        Caption = 'Arm schedule'
+        Color = 6303744
+        ColorWhenDown = 11363625
+        ColorWhenUp = 6303744
+        ColorStyle = lcsQuicken
+        Behavior = bbPushButton
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        HotTrackColor = 5850948
+        LightColor = 12348265
+        ParentColor = False
+        ParentFont = False
+        ShadowColor = clSkyBlue
+        Style = bsModern
+        OnClick = ArmSchedule
+      end
+      object btnStopPlan: TMPxpButton
+        ParentShowHint = False
+        ShowHint = True
+        Hint = 'Cancel the plan and future runs. An active DJ break-in continues until its toggle is released. During a planned live show, live audio stays under DJ control.'
+        Left = 410
+        Top = 46
+        Width = 100
+        Height = 40
+        Alignment = taCenter
+        AllowAllUp = True
+        Caption = 'Stop plan'
+        Color = 6303744
+        ColorWhenDown = 11363625
+        ColorWhenUp = 6303744
+        ColorStyle = lcsQuicken
+        Behavior = bbPushButton
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        HotTrackColor = 5850948
+        LightColor = 12348265
+        ParentColor = False
+        ParentFont = False
+        ShadowColor = clSkyBlue
+        Style = bsModern
+        OnClick = StopPlan
+      end
+      object btnSkipEntry: TMPxpButton
+        ParentShowHint = False
+        ShowHint = True
+        Hint = 'Release DJ break-in before skipping. Leaving live for automation stops live sources immediately; the next timed entry still waits for its start.'
+        Left = 520
+        Top = 46
+        Width = 120
+        Height = 40
+        Alignment = taCenter
+        AllowAllUp = True
+        Caption = 'Skip entry'
+        Color = 6303744
+        ColorWhenDown = 11363625
+        ColorWhenUp = 6303744
+        ColorStyle = lcsQuicken
+        Behavior = bbPushButton
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        HotTrackColor = 5850948
+        LightColor = 12348265
+        ParentColor = False
+        ParentFont = False
+        ShadowColor = clSkyBlue
+        Style = bsModern
+        OnClick = SkipEntry
+      end
+      object btnRefreshPlaylists: TMPxpButton
+        Hint = 'Reload available library playlists, then select the playlist you want to use.'
+        Left = 650
+        Top = 46
+        Width = 140
+        Height = 40
+        Alignment = taCenter
+        AllowAllUp = True
+        Caption = 'Refresh playlists'
+        Color = 6303744
+        ColorWhenDown = 11363625
+        ColorWhenUp = 6303744
+        ColorStyle = lcsQuicken
+        Behavior = bbPushButton
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        HotTrackColor = 5850948
+        LightColor = 12348265
+        ParentColor = False
+        ParentFont = False
+        ShadowColor = clSkyBlue
+        Style = bsModern
+        OnClick = RefreshPlaylists
+      end
+      object lblRepeatDays: TLabel
+        Hint = 'Select future repeat days for timed plans. Start now also starts today even if today is unchecked. A 00:00 first entry starts at midnight on each selected day.'
+        Left = 10
+        Top = 103
+        Width = 95
+        Height = 18
+        AutoSize = False
+        Caption = 'Repeat on:'
+      end
+      object PlannerMon: TCheckBox
+        Hint = 'Repeat the timed plan on Monday. If its first entry starts at 00:00, it restarts at that day''s midnight. Overnight shows belong to their start day.'
+        Left = 110
+        Top = 100
+        Width = 65
+        Height = 24
+        Caption = 'Mon'
+        OnClick = Changed
+      end
+      object PlannerTue: TCheckBox
+        Hint = 'Repeat the timed plan on Tuesday. If its first entry starts at 00:00, it restarts at that day''s midnight. Overnight shows belong to their start day.'
+        Left = 180
+        Top = 100
+        Width = 65
+        Height = 24
+        Caption = 'Tue'
+        OnClick = Changed
+      end
+      object PlannerWed: TCheckBox
+        Hint = 'Repeat the timed plan on Wednesday. If its first entry starts at 00:00, it restarts at that day''s midnight. Overnight shows belong to their start day.'
+        Left = 250
+        Top = 100
+        Width = 65
+        Height = 24
+        Caption = 'Wed'
+        OnClick = Changed
+      end
+      object PlannerThu: TCheckBox
+        Hint = 'Repeat the timed plan on Thursday. If its first entry starts at 00:00, it restarts at that day''s midnight. Overnight shows belong to their start day.'
+        Left = 320
+        Top = 100
+        Width = 65
+        Height = 24
+        Caption = 'Thu'
+        OnClick = Changed
+      end
+      object PlannerFri: TCheckBox
+        Hint = 'Repeat the timed plan on Friday. If its first entry starts at 00:00, it restarts at that day''s midnight. Overnight shows belong to their start day.'
+        Left = 390
+        Top = 100
+        Width = 65
+        Height = 24
+        Caption = 'Fri'
+        OnClick = Changed
+      end
+      object PlannerSat: TCheckBox
+        Hint = 'Repeat the timed plan on Saturday. If its first entry starts at 00:00, it restarts at that day''s midnight. Overnight shows belong to their start day.'
+        Left = 460
+        Top = 100
+        Width = 65
+        Height = 24
+        Caption = 'Sat'
+        OnClick = Changed
+      end
+      object PlannerSun: TCheckBox
+        Hint = 'Repeat the timed plan on Sunday. If its first entry starts at 00:00, it restarts at that day''s midnight. Overnight shows belong to their start day.'
+        Left = 530
+        Top = 100
+        Width = 65
+        Height = 24
+        Caption = 'Sun'
+        OnClick = Changed
+      end
+      object lblRecurrenceHint: TLabel
+        Hint = 'Timed plans keep weekday recurrence after Start now or Arm schedule. A selected next day restarts a 00:00 first entry at midnight. No days selected means one run.'
+        Left = 610
+        Top = 103
+        Width = 550
+        Height = 18
+        AutoSize = False
+        Caption = 'No days selected: once today. Timed plans repeat on selected days.'
+      end
+    end
+    object pnlEntryDetails: TPanel
+      Hint = 'Edit the selected entry, then click Apply entry; Add entry creates a new row.'
+      Left = 0
+      Top = 333
+      Width = 1264
+      Height = 282
+      Align = alBottom
+      BevelOuter = bvNone
+      Color = 5850948
+      ParentColor = False
+      TabOrder = 2
+      object lblEntryKind: TLabel
+        Left = 10
+        Top = 14
+        Width = 70
+        Height = 18
+        Caption = 'Entry type:'
+        Hint = 'Choose Playlist for automation or Live show for a fixed DJ slot. The MDI memo warns five minutes before each handover.'
+        ParentShowHint = False
+        ShowHint = True
+      end
+      object cbEntryKind: TComboBox
+        Left = 90
+        Top = 10
+        Width = 170
+        Height = 24
+        Style = csDropDownList
+        Color = 9216
+        Font.Color = clAqua
+        Font.Height = -13
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        ItemIndex = 0
+        Items.Strings = (
+          'Playlist'
+          'Live show')
+        Hint = 'Live show needs start/end times. DJ TAKEOVER warns before it starts; PLANNER TAKEOVER warns before live sources stop and automation resumes.'
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 0
+        OnChange = EntryKindChanged
+      end
+      object PlannerPlaylist: TComboBox
+        Hint = 'Choose the saved library playlist for this entry. The same playlist can appear more than once in a plan.'
+        Left = 10
+        Top = 72
+        Width = 250
+        Height = 24
+        Style = csOwnerDrawFixed
+        Color = 9216
+        Font.Color = clAqua
+        Font.Height = -13
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        OnChange = Changed
+      end
+      object lblStartTime: TLabel
+        ParentShowHint = False
+        ShowHint = True
+        Hint = 'Start in HH:MM. For a live show, the memo gives a five-minute DJ TAKEOVER countdown before automation stops.'
+        Left = 270
+        Top = 53
+        Width = 130
+        Height = 18
+        AutoSize = False
+        Caption = 'Start (HH:MM / blank)'
+      end
+      object edtStartTime: TEdit
+        ParentShowHint = False
+        ShowHint = True
+        Hint = 'Start in HH:MM. Live shows warn the DJ five minutes before this time. The DJ starts live inputs manually. Enter both times or leave both blank for an untimed playlist.'
+        Left = 270
+        Top = 72
+        Width = 130
+        Height = 24
+        Color = 9216
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        ParentFont = False
+        Text = ''
+        OnChange = Changed
+      end
+      object lblEndTime: TLabel
+        ParentShowHint = False
+        ShowHint = True
+        Hint = 'End in HH:MM; 00:00 is midnight. A live slot gives a five-minute warning before its automatic handover.'
+        Left = 410
+        Top = 53
+        Width = 130
+        Height = 18
+        AutoSize = False
+        Caption = 'End (HH:MM / blank)'
+      end
+      object edtEndTime: TEdit
+        ParentShowHint = False
+        ShowHint = True
+        Hint = 'End in HH:MM; an earlier end belongs to the next day. At a live deadline, microphone, loopback and manual channels stop. The memo warns five minutes beforehand.'
+        Left = 410
+        Top = 72
+        Width = 130
+        Height = 24
+        Color = 9216
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        ParentFont = False
+        Text = ''
+        OnChange = Changed
+      end
+      object cbEndPolicy: TComboBox
+        ParentShowHint = False
+        ShowHint = True
+        Hint = 'Playlist entries only: finish the track or fade at the slot end. Live shows use a fixed deadline with a five-minute PLANNER TAKEOVER warning.'
+        Left = 550
+        Top = 72
+        Width = 220
+        Height = 24
+        Style = csOwnerDrawFixed
+        Color = 9216
+        Font.Color = clAqua
+        Font.Height = -13
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        OnChange = Changed
+        ItemIndex = 0
+        Text = 'Finish current track'
+        Items.Strings = (
+          'Finish current track'
+          'Fade at exact end time')
+      end
+      object lblFadeSeconds: TLabel
+        Hint = 'Length of the fade before a timed entry ends, from 1 to 60 seconds.'
+        Left = 780
+        Top = 53
+        Width = 90
+        Height = 18
+        AutoSize = False
+        Caption = 'Fade seconds'
+      end
+      object edtFadeSeconds: TEdit
+        Hint = 'Enter 1 to 60 seconds. Used by Fade at exact end time; keep a valid value for either end policy.'
+        Left = 780
+        Top = 72
+        Width = 90
+        Height = 24
+        Color = 9216
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        ParentFont = False
+        Text = '3'
+        OnChange = Changed
+      end
+      object chkEnabled: TCheckBox
+        Hint = 'Include this entry in playback. Uncheck to keep the entry saved but skip it.'
+        Left = 890
+        Top = 72
+        Width = 100
+        Height = 24
+        Caption = 'Enabled'
+        Checked = True
+        State = cbChecked
+        OnClick = Changed
+      end
+      object chkRepeatToFill: TCheckBox
+        Hint = 'Repeat the playlist within its time slot; the bumper plays once. Weekday checkboxes control future daily runs. This option has no effect on untimed entries.'
+        Left = 995
+        Top = 72
+        Width = 240
+        Height = 24
+        Caption = 'Repeat playlist to fill time slot'
+        Checked = True
+        State = cbChecked
+        OnClick = Changed
+      end
+      object lblShowTitle: TLabel
+        Hint = 'Publish this show title when the entry starts. Blank keeps the current title.'
+        Left = 10
+        Top = 113
+        Width = 330
+        Height = 18
+        AutoSize = False
+        Caption = 'Show title (blank keeps current)'
+      end
+      object edtShowTitle: TEdit
+        ParentShowHint = False
+        ShowHint = True
+        Hint = 'Show name used in handover notices and published when the entry starts. Blank keeps the current published title.'
+        Left = 10
+        Top = 132
+        Width = 330
+        Height = 24
+        Color = 9216
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        ParentFont = False
+        Text = ''
+        OnChange = Changed
+      end
+      object lblDjTitle: TLabel
+        Hint = 'Publish this DJ or host name when the entry starts. Blank keeps the current value.'
+        Left = 350
+        Top = 113
+        Width = 280
+        Height = 18
+        AutoSize = False
+        Caption = 'DJ / host title (blank keeps current)'
+      end
+      object edtDjTitle: TEdit
+        ParentShowHint = False
+        ShowHint = True
+        Hint = 'DJ or host name shown in live takeover notices and published when the entry starts. Blank keeps the current published value.'
+        Left = 350
+        Top = 132
+        Width = 280
+        Height = 24
+        Color = 9216
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        ParentFont = False
+        Text = ''
+        OnChange = Changed
+      end
+      object lblBumperFile: TLabel
+        Hint = 'Optional recorded introduction played before this playlist and counted within its time slot.'
+        Left = 640
+        Top = 113
+        Width = 470
+        Height = 18
+        AutoSize = False
+        Caption = 'Introduction bumper (optional audio file)'
+      end
+      object edtBumperFile: TEdit
+        Hint = 'Path to an optional audio introduction. It plays before this playlist and counts towards the entry time slot.'
+        Left = 640
+        Top = 132
+        Width = 470
+        Height = 24
+        Color = 9216
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        ParentFont = False
+        Text = ''
+        OnChange = Changed
+      end
+      object btnBrowseBumper: TMPxpButton
+        Hint = 'Choose a recorded audio introduction for this entry.'
+        Left = 1120
+        Top = 130
+        Width = 100
+        Height = 40
+        Alignment = taCenter
+        AllowAllUp = True
+        Caption = 'Browse...'
+        Color = 6303744
+        ColorWhenDown = 11363625
+        ColorWhenUp = 6303744
+        ColorStyle = lcsQuicken
+        Behavior = bbPushButton
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        HotTrackColor = 5850948
+        LightColor = 12348265
+        ParentColor = False
+        ParentFont = False
+        ShadowColor = clSkyBlue
+        Style = bsModern
+        OnClick = BrowseBumper
+      end
+      object lblArtworkFile: TLabel
+        Hint = 'Show artwork to publish when the entry starts. Blank keeps the current artwork.'
+        Left = 10
+        Top = 170
+        Width = 1100
+        Height = 18
+        AutoSize = False
+        Caption = 'Artwork (blank keeps current)'
+      end
+      object edtArtworkFile: TEdit
+        Hint = 'Path to the show artwork image. Blank keeps the currently published artwork.'
+        Left = 10
+        Top = 189
+        Width = 1100
+        Height = 24
+        Color = 9216
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        ParentFont = False
+        Text = ''
+        OnChange = Changed
+      end
+      object btnBrowseArtwork: TMPxpButton
+        Hint = 'Choose the artwork image to publish for this entry.'
+        Left = 1120
+        Top = 187
+        Width = 100
+        Height = 40
+        Alignment = taCenter
+        AllowAllUp = True
+        Caption = 'Browse...'
+        Color = 6303744
+        ColorWhenDown = 11363625
+        ColorWhenUp = 6303744
+        ColorStyle = lcsQuicken
+        Behavior = bbPushButton
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        HotTrackColor = 5850948
+        LightColor = 12348265
+        ParentColor = False
+        ParentFont = False
+        ShadowColor = clSkyBlue
+        Style = bsModern
+        OnClick = BrowseArtwork
+      end
+      object btnAddEntry: TMPxpButton
+        Hint = 'Append a new entry using the current fields. Does not replace the selected row.'
+        Left = 10
+        Top = 236
+        Width = 120
+        Height = 40
+        Alignment = taCenter
+        AllowAllUp = True
+        Caption = 'Add entry'
+        Color = 6303744
+        ColorWhenDown = 11363625
+        ColorWhenUp = 6303744
+        ColorStyle = lcsQuicken
+        Behavior = bbPushButton
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        HotTrackColor = 5850948
+        LightColor = 12348265
+        ParentColor = False
+        ParentFont = False
+        ShadowColor = clSkyBlue
+        Style = bsModern
+        OnClick = AddEntry
+      end
+      object btnApplyEntry: TMPxpButton
+        Hint = 'Apply the current fields to the selected row. Click Save to store the plan.'
+        Left = 140
+        Top = 236
+        Width = 120
+        Height = 40
+        Alignment = taCenter
+        AllowAllUp = True
+        Caption = 'Apply entry'
+        Color = 6303744
+        ColorWhenDown = 11363625
+        ColorWhenUp = 6303744
+        ColorStyle = lcsQuicken
+        Behavior = bbPushButton
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        HotTrackColor = 5850948
+        LightColor = 12348265
+        ParentColor = False
+        ParentFont = False
+        ShadowColor = clSkyBlue
+        Style = bsModern
+        OnClick = UpdateEntry
+      end
+      object btnRemoveEntry: TMPxpButton
+        Hint = 'Remove the selected entry from this plan only. Its source playlist and media files are preserved.'
+        Left = 270
+        Top = 236
+        Width = 120
+        Height = 40
+        Alignment = taCenter
+        AllowAllUp = True
+        Caption = 'Remove entry'
+        Color = 6303744
+        ColorWhenDown = 11363625
+        ColorWhenUp = 6303744
+        ColorStyle = lcsQuicken
+        Behavior = bbPushButton
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        HotTrackColor = 5850948
+        LightColor = 12348265
+        ParentColor = False
+        ParentFont = False
+        ShadowColor = clSkyBlue
+        Style = bsModern
+        OnClick = RemoveEntry
+      end
+      object btnMoveUp: TMPxpButton
+        Hint = 'Move the selected entry one position earlier in the sequence.'
+        Left = 400
+        Top = 236
+        Width = 100
+        Height = 40
+        Alignment = taCenter
+        AllowAllUp = True
+        Caption = 'Move up'
+        Color = 6303744
+        ColorWhenDown = 11363625
+        ColorWhenUp = 6303744
+        ColorStyle = lcsQuicken
+        Behavior = bbPushButton
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        HotTrackColor = 5850948
+        LightColor = 12348265
+        ParentColor = False
+        ParentFont = False
+        ShadowColor = clSkyBlue
+        Style = bsModern
+        OnClick = MoveUp
+      end
+      object btnMoveDown: TMPxpButton
+        Hint = 'Move the selected entry one position later in the sequence.'
+        Left = 510
+        Top = 236
+        Width = 100
+        Height = 40
+        Alignment = taCenter
+        AllowAllUp = True
+        Caption = 'Move down'
+        Color = 6303744
+        ColorWhenDown = 11363625
+        ColorWhenUp = 6303744
+        ColorStyle = lcsQuicken
+        Behavior = bbPushButton
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        HotTrackColor = 5850948
+        LightColor = 12348265
+        ParentColor = False
+        ParentFont = False
+        ShadowColor = clSkyBlue
+        Style = bsModern
+        OnClick = MoveDown
+      end
+    end
+    object mmoHistory: TMemo
+      Hint = 'Recent planner activity, including starts, waits, skipped entries and errors. This is not a permanent history.'
+      Left = 0
+      Top = 571
+      Width = 1264
+      Height = 75
+      Align = alBottom
+      Color = 5850948
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 3
+    end
+    object lblStatus: TLabel
+      Hint = 'Current playback or scheduling status. The selected grid row is the entry being edited, not necessarily the one playing.'
+      Left = 0
+      Top = 646
+      Width = 1264
+      Height = 24
+      Align = alBottom
+      AutoSize = False
+      Caption = 'Select playlists and save the plan. Starting or arming uses the selected channel.'
+    end
+    object PlannerGrid: TStringGrid
+      ParentShowHint = False
+      ShowHint = False
+      Left = 0
+      Top = 136
+      Width = 1264
+      Height = 197
+      Align = alClient
+      ColCount = 10
+      Color = 5850948
+      DefaultRowHeight = 20
+      FixedColor = 5850948
+      FixedCols = 0
+      RowCount = 2
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRowSelect, goColSizing]
+      TabOrder = 1
+      OnSelectCell = GridSelect
+      ColWidths = (
+        50
+        65
+        190
+        70
+        70
+        155
+        180
+        180
+        180
+        180)
+    end
+  end
+  object pnlBottom: TPanel
+    Hint = 'Close hides this window; use Stop plan to cancel playback and scheduling.'
+    Left = 0
+    Top = 670
+    Width = 1264
+    Height = 50
+    Align = alBottom
+    BevelOuter = bvNone
+    Color = 5850948
+    TabOrder = 0
+    object btnClose: TMPxpButton
+      Hint = 'Hide the planner window. Playback and armed schedules continue; use Stop plan to cancel them.'
+      Left = 1154
+      Top = 5
+      Width = 100
+      Height = 40
+      Anchors = [akTop, akRight]
+      Alignment = taCenter
+      AllowAllUp = True
+      Caption = 'Close'
+      Color = 6303744
+      ColorWhenDown = 11363625
+      ColorWhenUp = 6303744
+      ColorStyle = lcsQuicken
+      Behavior = bbPushButton
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWhite
+      Font.Height = -13
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      HotTrackColor = 5850948
+      LightColor = 12348265
+      ParentColor = False
+      ParentFont = False
+      ShadowColor = clSkyBlue
+      Style = bsModern
+      OnClick = btnCloseClick
+    end
+  end
+  object tmrRefresh: TTimer
+    Enabled = False
+    Interval = 250
+    OnTimer = TimerTick
+    Left = 1048
+    Top = 680
+  end
+  object FileBrowser: TMfLWFileBrowser
+    Title = 'Select introduction bumper'
+    Left = 1088
+    Top = 680
+  end
+end

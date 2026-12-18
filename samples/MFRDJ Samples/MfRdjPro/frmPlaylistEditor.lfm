@@ -1,13 +1,14 @@
 object frmPlaylistEditor: TfrmPlaylistEditor
+  ShowHint = True
   Left = 0
   Top = 0
   BorderIcons = []
   BorderStyle = bsSizeToolWin
   Caption = 'Playlist Composer'
-  ClientHeight = 721
+  ClientHeight = 767
   ClientWidth = 1264
   Color = clWindow
-  Constraints.MinHeight = 760
+  Constraints.MinHeight = 806
   Constraints.MinWidth = 1280
   DefaultMonitor = dmDesktop
   Font.Charset = DEFAULT_CHARSET
@@ -22,34 +23,43 @@ object frmPlaylistEditor: TfrmPlaylistEditor
   OnShow = FormShow
   PixelsPerInch = 96
   object pnlClient: TPanel
+    Hint = 'Browse the library and arrange tracks in the selected playlist.'
+    ParentShowHint = False
+    ShowHint = True
     Left = 0
     Top = 163
     Width = 1264
-    Height = 529
+    Height = 575
     Align = alClient
     BevelOuter = bvNone
     TabOrder = 2
     object splLeft: TSplitter
+      Hint = 'Drag to resize the library and playlist areas.'
+      ParentShowHint = False
+      ShowHint = True
       Left = 520
       Top = 0
       Width = 5
-      Height = 529
+      Height = 575
       Color = clGray
       MinSize = 5
       ParentColor = False
     end
     object pnlLibrary: TPanel
+      Hint = 'Library search results. Select a track and click Add to append it to the current playlist.'
+      ParentShowHint = False
+      ShowHint = True
       Left = 0
       Top = 0
       Width = 520
-      Height = 529
+      Height = 575
       Align = alLeft
       TabOrder = 0
       object grdLibrary: TStringGrid
         Left = 1
         Top = 1
         Width = 518
-        Height = 527
+        Height = 573
         BorderSpacing.Left = 0
         BorderSpacing.Top = 0
         BorderSpacing.Right = 0
@@ -75,14 +85,20 @@ object frmPlaylistEditor: TfrmPlaylistEditor
       end
     end
     object pnlActions: TPanel
+      Hint = 'Add, remove and arrange playlist tracks, manage the library or open the planner.'
+      ParentShowHint = False
+      ShowHint = True
       Left = 525
       Top = 0
       Width = 119
-      Height = 529
+      Height = 575
       Align = alLeft
       Color = 5850948
       TabOrder = 1
       object btnAddToPlaylist: TMPxpButton
+        Hint = 'Append the selected library track to the current playlist and save the playlist.'
+        ParentShowHint = False
+        ShowHint = True
         Left = 10
         Top = 101
         Width = 100
@@ -132,6 +148,9 @@ object frmPlaylistEditor: TfrmPlaylistEditor
         OnClick = btnAddToPlaylistClick
       end
       object btnRemoveFromPlaylist: TMPxpButton
+        Hint = 'Remove the selected entry from the current playlist and save. The library track and media file are preserved.'
+        ParentShowHint = False
+        ShowHint = True
         Left = 10
         Top = 147
         Width = 100
@@ -180,6 +199,9 @@ object frmPlaylistEditor: TfrmPlaylistEditor
         OnClick = btnRemoveFromPlaylistClick
       end
       object btnMoveUp: TMPxpButton
+        Hint = 'Move the selected playlist entry one position up and save the new order.'
+        ParentShowHint = False
+        ShowHint = True
         Left = 10
         Top = 200
         Width = 100
@@ -229,6 +251,9 @@ object frmPlaylistEditor: TfrmPlaylistEditor
         OnClick = btnMoveUpClick
       end
       object btnMoveDown: TMPxpButton
+        Hint = 'Move the selected playlist entry one position down and save the new order.'
+        ParentShowHint = False
+        ShowHint = True
         Left = 10
         Top = 246
         Width = 100
@@ -278,6 +303,9 @@ object frmPlaylistEditor: TfrmPlaylistEditor
         OnClick = btnMoveDownClick
       end
       object MPxpButton1: TMPxpButton
+        Hint = 'Open the Tag Editor for the selected library track.'
+        ParentShowHint = False
+        ShowHint = True
         Left = 10
         Top = 10
         Width = 100
@@ -314,13 +342,13 @@ object frmPlaylistEditor: TfrmPlaylistEditor
         OnClick = btnTagEditorClick
       end
       object btnScanFolder: TMPxpButton
+        Hint = 'Scan a folder and its subfolders in the background, adding new tracks while preserving the existing library.'
+        ParentShowHint = False
+        ShowHint = True
         Left = 10
         Top = 342
         Width = 100
         Height = 40
-        Hint = 
-          'Scan folder inc. subfolders. Note: The database will be preserve' +
-          'd, new items will be added.'
         BorderSpacing.Left = 2
         BorderSpacing.Top = 2
         BorderSpacing.Right = 2
@@ -348,13 +376,14 @@ object frmPlaylistEditor: TfrmPlaylistEditor
         LightColor = 12348265
         ParentColor = False
         ParentFont = False
-        ParentShowHint = False
         ShadowColor = clSkyBlue
-        ShowHint = True
         Style = bsModern
         OnClick = btnScanFolderClick
       end
       object btnCancelScan: TMPxpButton
+        Hint = 'Request cancellation of the current background library scan.'
+        ParentShowHint = False
+        ShowHint = True
         Left = 10
         Top = 388
         Width = 100
@@ -391,6 +420,9 @@ object frmPlaylistEditor: TfrmPlaylistEditor
         OnClick = btnCancelScanClick
       end
       object btnClearLibrary: TMPxpButton
+        Hint = 'After confirmation, clear the entire library database, including tracks and playlist entries that reference them. Media files are preserved.'
+        ParentShowHint = False
+        ShowHint = True
         Left = 10
         Top = 434
         Width = 100
@@ -427,13 +459,13 @@ object frmPlaylistEditor: TfrmPlaylistEditor
         OnClick = btnClearLibraryClick
       end
       object btnClearMissingTracks: TMPxpButton
+        Hint = 'Remove entries marked missing, no audio or unsupported from the selected playlist only. Wait for audio checks to finish. Library tracks and files are preserved.'
+        ParentShowHint = False
+        ShowHint = True
         Left = 10
         Top = 480
         Width = 100
         Height = 40
-        Hint = 
-          'Remove entries marked missing, no audio, or unsupported from the' +
-          ' selected playlist only. Library and files are preserved.'
         BorderSpacing.Left = 2
         BorderSpacing.Top = 2
         BorderSpacing.Right = 2
@@ -461,19 +493,59 @@ object frmPlaylistEditor: TfrmPlaylistEditor
         LightColor = 12348265
         ParentColor = False
         ParentFont = False
-        ParentShowHint = False
         ShadowColor = clSkyBlue
-        ShowHint = True
         Style = bsModern
         WordWrap = True
         OnClick = btnClearMissingTracksClick
+      end
+      object btnPlaylistPlanner: TMPxpButton
+        Hint = 'Show or hide the Playlist Planner. Hiding it does not stop a running plan or cancel an armed schedule.'
+        ParentShowHint = False
+        ShowHint = True
+        Left = 10
+        Top = 526
+        Width = 100
+        Height = 40
+        BorderSpacing.Left = 2
+        BorderSpacing.Top = 2
+        BorderSpacing.Right = 2
+        BorderSpacing.Bottom = 2
+        Alignment = taCenter
+        AllowAllUp = True
+        Behavior = bbCheckBox
+        Checked = False
+        Caption = 'Planner'
+        Color = 5914932
+        ColorWhenDown = 11363625
+        ColorWhenUp = 5914932
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        GlyphTransparentColor = clFuchsia
+        GlyphTransparent = True
+        HotTrackColor = 5850948
+        HotTrackFont.Charset = DEFAULT_CHARSET
+        HotTrackFont.Color = clWindowText
+        HotTrackFont.Height = -18
+        HotTrackFont.Name = 'Segoe UI'
+        HotTrackFont.Style = []
+        Layout = blGlyphRight
+        LightColor = 12348265
+        ParentColor = False
+        ParentFont = False
+        ShadowColor = clSkyBlue
+        Style = bsModern
+        WordWrap = True
+        OnClick = btnPlaylistPlannerClick
       end
     end
     object grdPlaylist: TStringGrid
       Left = 644
       Top = 0
       Width = 620
-      Height = 529
+      Height = 575
       BorderSpacing.Left = 0
       BorderSpacing.Top = 0
       BorderSpacing.Right = 0
@@ -497,6 +569,9 @@ object frmPlaylistEditor: TfrmPlaylistEditor
     end
   end
   object pnlTop: TPanel
+    Hint = 'Search the library, select a file and manage saved playlists.'
+    ParentShowHint = False
+    ShowHint = True
     Left = 0
     Top = 37
     Width = 1264
@@ -506,11 +581,13 @@ object frmPlaylistEditor: TfrmPlaylistEditor
     Color = 5850948
     TabOrder = 0
     object lblSearch: TLabel
+      Hint = 'Enter text to search the library for an artist, title or other track information.'
+      ParentShowHint = False
+      ShowHint = True
       Left = 15
       Top = 21
       Width = 81
       Height = 21
-      Hint = 'Search for a name, title etc.'
       Alignment = taRightJustify
       AutoSize = False
       Caption = 'Search for:'
@@ -520,15 +597,15 @@ object frmPlaylistEditor: TfrmPlaylistEditor
       Font.Name = 'Tahoma'
       Font.Style = [fsBold]
       ParentFont = False
-      ParentShowHint = False
-      ShowHint = True
     end
     object Label1: TLabel
+      Hint = 'File selected using Open File. Right-click the file field for available actions.'
+      ParentShowHint = False
+      ShowHint = True
       Left = 15
       Top = 71
       Width = 81
       Height = 21
-      Hint = 'Search for a name, title etc.'
       Alignment = taRightJustify
       AutoSize = False
       Caption = 'File:'
@@ -538,15 +615,15 @@ object frmPlaylistEditor: TfrmPlaylistEditor
       Font.Name = 'Tahoma'
       Font.Style = [fsBold]
       ParentFont = False
-      ParentShowHint = False
-      ShowHint = True
     end
     object edtSearch: TEdit
+      Hint = 'Enter search text, then click Search to filter the library.'
+      ParentShowHint = False
+      ShowHint = True
       Left = 102
       Top = 18
       Width = 320
       Height = 27
-      Hint = 'Search for a name, title etc.'
       Alignment = taCenter
       AutoSize = False
       Color = 9216
@@ -556,16 +633,16 @@ object frmPlaylistEditor: TfrmPlaylistEditor
       Font.Name = 'Tahoma'
       Font.Style = []
       ParentFont = False
-      ParentShowHint = False
-      ShowHint = True
       TabOrder = 0
     end
     object btnSearch: TMPxpButton
+      Hint = 'Search the library using the text in the search field.'
+      ParentShowHint = False
+      ShowHint = True
       Left = 428
       Top = 8
       Width = 100
       Height = 40
-      Hint = 'Search in the database for an artist, title etc.'
       Alignment = taCenter
       AllowAllUp = True
       Caption = 'Search'
@@ -593,18 +670,18 @@ object frmPlaylistEditor: TfrmPlaylistEditor
       LightColor = 12348265
       ParentColor = False
       ParentFont = False
-      ParentShowHint = False
       ShadowColor = clSkyBlue
-      ShowHint = True
       Style = bsModern
       OnClick = btnSearchClick
     end
     object btnClearSearch: TMPxpButton
+      Hint = 'Clear the search and selected file fields, and show the full library again.'
+      ParentShowHint = False
+      ShowHint = True
       Left = 535
       Top = 9
       Width = 100
       Height = 40
-      Hint = 'Clear searchfield'
       Alignment = taCenter
       AllowAllUp = True
       Caption = 'Clear'
@@ -632,13 +709,14 @@ object frmPlaylistEditor: TfrmPlaylistEditor
       LightColor = 12348265
       ParentColor = False
       ParentFont = False
-      ParentShowHint = False
       ShadowColor = clSkyBlue
-      ShowHint = True
       Style = bsModern
       OnClick = btnClearSearchClick
     end
     object pnlPlaylist: TPanel
+      Hint = 'Select, create, delete, import or export a saved playlist.'
+      ParentShowHint = False
+      ShowHint = True
       Left = 644
       Top = -1
       Width = 619
@@ -646,6 +724,9 @@ object frmPlaylistEditor: TfrmPlaylistEditor
       Color = 5850948
       TabOrder = 3
       object lblPlaylist: TLabel
+        Hint = 'Choose a saved playlist. Double-click the playlist selector for channel actions.'
+        ParentShowHint = False
+        ShowHint = True
         Left = 4
         Top = 19
         Width = 62
@@ -662,6 +743,9 @@ object frmPlaylistEditor: TfrmPlaylistEditor
         Layout = tlCenter
       end
       object lblPlayListDuration: TLabel
+        Hint = 'Total duration of the currently loaded playlist.'
+        ParentShowHint = False
+        ShowHint = True
         Left = 15
         Top = 104
         Width = 576
@@ -676,11 +760,13 @@ object frmPlaylistEditor: TfrmPlaylistEditor
         Layout = tlCenter
       end
       object cbPlaylists: TComboBox
+        Hint = 'Select a saved playlist to load it and check its audio in the background. Double-click for channel actions.'
+        ParentShowHint = False
+        ShowHint = True
         Left = 72
         Top = 19
         Width = 329
         Height = 22
-        Hint = 'Select a playlist'
         Style = csOwnerDrawFixed
         Color = 9216
         Font.Charset = DEFAULT_CHARSET
@@ -689,18 +775,18 @@ object frmPlaylistEditor: TfrmPlaylistEditor
         Font.Name = 'Tahoma'
         Font.Style = [fsBold]
         ParentFont = False
-        ParentShowHint = False
-        ShowHint = True
         TabOrder = 0
         OnChange = cbPlaylistsChange
         OnDblClick = cbPlaylistsDblClick
       end
       object btnDeletePlaylist: TMPxpButton
+        Hint = 'Delete the selected playlist after confirmation. Library tracks and media files are preserved.'
+        ParentShowHint = False
+        ShowHint = True
         Left = 512
         Top = 9
         Width = 100
         Height = 40
-        Hint = 'Delete current playlist'
         Alignment = taCenter
         AllowAllUp = True
         Caption = 'Delete'
@@ -728,18 +814,18 @@ object frmPlaylistEditor: TfrmPlaylistEditor
         LightColor = 12348265
         ParentColor = False
         ParentFont = False
-        ParentShowHint = False
         ShadowColor = clSkyBlue
-        ShowHint = True
         Style = bsModern
         OnClick = btnDeletePlaylistClick
       end
       object btnNewPlaylist: TMPxpButton
+        Hint = 'Enter a name to create and select a new empty playlist.'
+        ParentShowHint = False
+        ShowHint = True
         Left = 407
         Top = 9
         Width = 100
         Height = 40
-        Hint = 'Add a new playlist'
         Alignment = taCenter
         AllowAllUp = True
         Caption = 'New'
@@ -767,13 +853,14 @@ object frmPlaylistEditor: TfrmPlaylistEditor
         LightColor = 12348265
         ParentColor = False
         ParentFont = False
-        ParentShowHint = False
         ShadowColor = clSkyBlue
-        ShowHint = True
         Style = bsModern
         OnClick = btnNewPlaylistClick
       end
       object btnImportM3u8: TMPxpButton
+        Hint = 'Import an M3U8 file into the playlist library. Review the imported entries and their Audio Status before playback.'
+        ParentShowHint = False
+        ShowHint = True
         Left = 406
         Top = 54
         Width = 100
@@ -811,6 +898,9 @@ object frmPlaylistEditor: TfrmPlaylistEditor
         OnClick = btnImportM3u8Click
       end
       object btnExportM3u8: TMPxpButton
+        Hint = 'Export the selected playlist to an M3U8 file. Media files are not copied.'
+        ParentShowHint = False
+        ShowHint = True
         Left = 512
         Top = 54
         Width = 100
@@ -849,11 +939,13 @@ object frmPlaylistEditor: TfrmPlaylistEditor
       end
     end
     object btnOpenFile: TMPxpButton
+      Hint = 'Choose a file, then right-click its name in the file field to add it to a playlist or use channel actions.'
+      ParentShowHint = False
+      ShowHint = True
       Left = 535
       Top = 59
       Width = 100
       Height = 40
-      Hint = 'Search for an audiofile'
       Alignment = taCenter
       AllowAllUp = True
       Caption = 'Open File'
@@ -881,18 +973,18 @@ object frmPlaylistEditor: TfrmPlaylistEditor
       LightColor = 12348265
       ParentColor = False
       ParentFont = False
-      ParentShowHint = False
       ShadowColor = clSkyBlue
-      ShowHint = True
       Style = bsModern
       OnClick = btnOpenFileClick
     end
     object edFileName: TEdit
+      Hint = 'Selected file: use Open File to choose a file, then right-click here for available actions.'
+      ParentShowHint = False
+      ShowHint = True
       Left = 101
       Top = 68
       Width = 427
       Height = 26
-      Hint = 'Search for an audiofile'
       Alignment = taCenter
       AutoSize = False
       Color = 9216
@@ -902,16 +994,17 @@ object frmPlaylistEditor: TfrmPlaylistEditor
       Font.Name = 'Tahoma'
       Font.Style = []
       ParentFont = False
-      ParentShowHint = False
       ReadOnly = True
-      ShowHint = True
       TabOrder = 5
       OnMouseDown = edFileNameMouseDown
     end
   end
   object pnlBottom: TPanel
+    Hint = 'Current editor activity and operation results.'
+    ParentShowHint = False
+    ShowHint = True
     Left = 0
-    Top = 692
+    Top = 738
     Width = 1264
     Height = 29
     Align = alBottom
@@ -925,6 +1018,9 @@ object frmPlaylistEditor: TfrmPlaylistEditor
     ParentFont = False
     TabOrder = 1
     object lblStatus: TLabel
+      Hint = 'Current operation, scan progress, audio-check progress or result message.'
+      ParentShowHint = False
+      ShowHint = True
       Left = 8
       Top = 7
       Width = 35
@@ -939,6 +1035,9 @@ object frmPlaylistEditor: TfrmPlaylistEditor
     end
   end
   object pnlCaption: TPanel
+    Hint = 'Playlist Composer window title and window controls.'
+    ParentShowHint = False
+    ShowHint = True
     Left = 0
     Top = 0
     Width = 1264
@@ -954,11 +1053,13 @@ object frmPlaylistEditor: TfrmPlaylistEditor
     TabOrder = 3
     OnMouseDown = pnlCaptionMouseDown
     object lblCaption: TLabel
+      Hint = 'Playlist Composer: manage your library and build saved playlists.'
+      ParentShowHint = False
+      ShowHint = True
       Left = 8
       Top = 11
       Width = 114
       Height = 16
-      Hint = 'Channel number'
       BorderSpacing.Left = 2
       BorderSpacing.Top = 2
       BorderSpacing.Right = 2
@@ -970,12 +1071,13 @@ object frmPlaylistEditor: TfrmPlaylistEditor
       Font.Name = 'Tahoma'
       Font.Style = [fsBold]
       ParentFont = False
-      ParentShowHint = False
-      ShowHint = True
       Layout = tlCenter
       OnMouseDown = pnlCaptionMouseDown
     end
     object btnMinimize: TMPxpButton
+      Hint = 'Minimize the Playlist Composer window.'
+      ParentShowHint = False
+      ShowHint = True
       Left = 1130
       Top = 1
       Width = 67
@@ -1028,6 +1130,9 @@ object frmPlaylistEditor: TfrmPlaylistEditor
       OnClick = btnMinimizeClick
     end
     object btnMaxNormal: TMPxpButton
+      Hint = 'Switch the Playlist Composer between maximized and normal size.'
+      ParentShowHint = False
+      ShowHint = True
       Left = 1063
       Top = 1
       Width = 67
@@ -1080,6 +1185,9 @@ object frmPlaylistEditor: TfrmPlaylistEditor
       OnClick = btnMaxNormalClick
     end
     object btnExit: TMPxpButton
+      Hint = 'Close the Playlist Composer. A running or armed plan continues; use Stop plan in the planner to cancel it.'
+      ParentShowHint = False
+      ShowHint = True
       Left = 1197
       Top = 1
       Width = 66
