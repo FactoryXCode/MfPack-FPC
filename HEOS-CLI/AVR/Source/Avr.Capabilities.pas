@@ -59,7 +59,7 @@
 //
 //==============================================================================
 unit Avr.Capabilities;
-{$I ../../compat/Heos.Fpc.inc}
+{$I ../../Source/Heos.Fpc.inc}
 
 interface
 

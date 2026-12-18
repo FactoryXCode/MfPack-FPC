@@ -1,4 +1,4 @@
-﻿// FactoryX
+// FactoryX
 //
 // Copyright: FactoryX. All rights reserved.
 //
@@ -59,7 +59,7 @@
 //
 //==============================================================================
 unit Avr.Commands;
-{$I ../../compat/Heos.Fpc.inc}
+{$I ../../Source/Heos.Fpc.inc}
 {$POINTERMATH ON}
 
 interface

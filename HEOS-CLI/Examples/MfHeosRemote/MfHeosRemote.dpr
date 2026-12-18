@@ -1,17 +1,17 @@
-﻿program MfHeosRemote;
+program MfHeosRemote;
 {$I Heos.Fpc.inc}
 {$POINTERMATH ON}
 {$APPTYPE GUI}
 
 uses Interfaces,Windows,SysUtils,Math,ComObj,ActiveX,ExtCtrls,
 Forms,
-  frmHeosRemote in 'frmHeosRemote.pas' {HeosRemoteFrm},
-  MfHeosAudioServer in 'MfHeosAudioServer.pas',
-  Heos.Cli in '..\..\Source\Heos.Cli.pas',
-  Heos.Commands in '..\..\Source\Heos.Commands.pas',
-  Heos.Sockets in '..\..\Source\Heos.Sockets.pas',
-  Heos.Discovery in '..\..\Source\Heos.Discovery.pas';
-
+  frmHeosRemote {HeosRemoteFrm},
+  MfHeosAudioServer,
+  Heos.Cli,
+  Heos.Commands,
+  Heos.Sockets,
+  Heos.Discovery;
+
 procedure SmokeLog(const Text:UnicodeString);
 var Bytes:UTF8String;Written:DWORD;OutputHandle:THandle;
 begin
@@ -39,7 +39,7 @@ begin
  finally
   CoUninitialize;
   ClearExceptions(False);SetExceptionMask(SavedMask);
- end;
+ end;
  if ParamStr(1)='--smoke' then SmokeLog('PASS: forms loaded and cleanup completed');
  except on E:Exception do
   begin

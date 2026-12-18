@@ -157,7 +157,8 @@ type
                         const AExtraHeaderValue: string = '');
 
     procedure SendViewerSnapshot(ASocket: TSocket;
-                                 const AMethod: string);
+                                 const AMethod: string;
+                                 const AStreamListeners: Boolean = False);
 
     procedure ServeStatic(ASocket: TSocket;
                           const AMethod,
@@ -1023,14 +1024,18 @@ end;
 
 
 procedure TFxServeServer.SendViewerSnapshot(ASocket: TSocket;
-                                            const AMethod: string);
+                                            const AMethod: string;
+                                            const AStreamListeners: Boolean);
 var
   Body: UTF8String;
   Header: UTF8String;
 
 begin
 
-  Body := WebCamViewerSnapshotJson();
+  if AStreamListeners then
+    Body := StreamListenerSnapshotJson()
+  else
+    Body := WebCamViewerSnapshotJson();
   Header := UTF8String(Format('HTTP/1.1 200 OK'#13#10 +
     'Content-Type: application/json; charset=utf-8'#13#10 +
     'Content-Length: %d'#13#10 +
@@ -1163,6 +1168,8 @@ begin
     if SameText(Path, '/WebCam/live.json') then
       TouchWebCamViewer(Target,
                         APeerAddress);
+    if SameText(Path, '/stream/live.json') and (MethodName = 'GET') then
+      TouchStreamListener(Target, APeerAddress);
 
     if IsBlockedPath(Path) then
       begin
@@ -1192,6 +1199,12 @@ begin
           'Access-Control-Allow-Methods: GET, HEAD, OPTIONS'#13#10 +
           'Access-Control-Allow-Headers: Content-Type, Accept-Encoding, Range'#13#10 +
           'Content-Length: 0'#13#10'Connection: close'#13#10#13#10);
+        Exit;
+      end;
+
+    if SameText(Path, '/listeners.json') then
+      begin
+        SendViewerSnapshot(ASocket, MethodName, True);
         Exit;
       end;
 

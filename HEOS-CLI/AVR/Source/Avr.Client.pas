@@ -59,7 +59,7 @@
 //
 //==============================================================================
 unit Avr.Client;
-{$I ../../compat/Heos.Fpc.inc}
+{$I ../../Source/Heos.Fpc.inc}
 {$POINTERMATH ON}
 
 interface

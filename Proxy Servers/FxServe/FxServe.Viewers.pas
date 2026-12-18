@@ -73,6 +73,8 @@ uses
 procedure TouchWebCamViewer(const ATarget,
                             AAddress: string);
 function WebCamViewerSnapshotJson(): UTF8String;
+procedure TouchStreamListener(const ATarget, AAddress: string);
+function StreamListenerSnapshotJson(): UTF8String;
 
 implementation
 
@@ -112,10 +114,12 @@ type
     procedure Touch(const AId,
                     AAddress: string);
     function SnapshotJson(): UTF8String;
+    function CountJson(): UTF8String;
   end;
 
 var
   ViewerRegistry: TWebCamViewerRegistry;
+  ListenerRegistry: TWebCamViewerRegistry;
 
 
 function QueryValue(const ATarget,
@@ -374,10 +378,37 @@ begin
 end;
 
 
+function TWebCamViewerRegistry.CountJson(): UTF8String;
+begin
+  FLock.Acquire();
+  try
+    RemoveExpired(GetTickCount());
+    Result := UTF8String(Format('{"count":%d}', [FItems.Count]));
+  finally
+    FLock.Release();
+  end;
+end;
+
+procedure TouchStreamListener(const ATarget, AAddress: string);
+var
+  ListenerId: string;
+begin
+  ListenerId := SafeViewerId(QueryValue(ATarget, 'listener'));
+  if ListenerId <> '' then
+    ListenerRegistry.Touch(ListenerId, AAddress);
+end;
+
+function StreamListenerSnapshotJson(): UTF8String;
+begin
+  Result := ListenerRegistry.CountJson();
+end;
+
 initialization
   ViewerRegistry := TWebCamViewerRegistry.Create();
+  ListenerRegistry := TWebCamViewerRegistry.Create();
 
 finalization
+  ListenerRegistry.Free();
   ViewerRegistry.Free();
 
 end.

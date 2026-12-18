@@ -1076,6 +1076,8 @@ begin
     if SameText(Path, '/WebCam/live.json') then
       TouchWebCamViewer(ATarget,
                         APeerAddress);
+    if SameText(Path, '/stream/live.json') and (AMethod = 'GET') then
+      TouchStreamListener(ATarget, APeerAddress);
 
     // ACME HTTP-01 validators always enter on plain HTTP port 80. Everything
     // except an active in-memory challenge is redirected normally.
